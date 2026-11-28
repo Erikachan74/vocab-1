@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bangun index.html (daftar isi) dari struktur: <jenis>/<YYYY-MM>/<jenis>_<hari>_<tanggal>_<tahun>.html"""
+"""Bangun index.html (daftar isi) dari struktur: <jenis>/<YYYY-MM>/<jenis>_<hari>_<tanggal>_<bulan>_<tahun>.html"""
 import os, re, html
 BULAN = ["","Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"]
 root = os.path.dirname(os.path.abspath(__file__))
@@ -16,8 +16,8 @@ for jenis in sorted(os.listdir(root)):
             data.setdefault(jenis, {})[bln] = files
 
 def label(f):
-    m = re.fullmatch(r"(.+)_([a-z']+)_(\d+)_(\d{4})\.html", f)
-    return f"{m.group(2).capitalize()}, {m.group(3)}" if m else f
+    m = re.fullmatch(r"(.+)_([a-z']+)_(\d+)_(\d{2})_(\d{4})\.html", f)
+    return f"{m.group(2).capitalize()}, {int(m.group(3))}" if m else f
 
 out = []
 for jenis, bulans in data.items():
@@ -25,7 +25,7 @@ for jenis, bulans in data.items():
     for bln, files in bulans.items():
         y, m = bln.split("-")
         out.append(f"<h3>{BULAN[int(m)]} {y}</h3><ul>")
-        for f in sorted(files, key=lambda x: int(re.search(r'_(\d+)_\d{4}\.html$', x).group(1)) if re.search(r'_(\d+)_\d{4}\.html$', x) else 0, reverse=True):
+        for f in sorted(files, key=lambda x: int(re.search(r'_(\d+)_\d{2}_\d{4}\.html$', x).group(1)) if re.search(r'_(\d+)_\d{2}_\d{4}\.html$', x) else 0, reverse=True):
             out.append(f'<li><a href="{jenis}/{bln}/{f}">{html.escape(label(f))}</a></li>')
         out.append("</ul>")
 
