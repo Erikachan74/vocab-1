@@ -26,7 +26,9 @@ for jenis, bulans in data.items():
         y, m = bln.split("-")
         out.append(f"<h3>{BULAN[int(m)]} {y}</h3><ul>")
         for f in sorted(files, key=lambda x: int(re.search(r'_(\d+)_\d{2}_\d{4}\.html$', x).group(1)) if re.search(r'_(\d+)_\d{2}_\d{4}\.html$', x) else 0, reverse=True):
-            out.append(f'<li><a href="{jenis}/{bln}/{f}">{html.escape(label(f))}</a></li>')
+            pdf = f[:-5] + ".pdf"
+            pl = f' · <a href="{jenis}/{bln}/{pdf}">PDF</a>' if os.path.exists(os.path.join(jp_ := os.path.join(root, jenis, bln), pdf)) else ""
+            out.append(f'<li><a href="{jenis}/{bln}/{f}">{html.escape(label(f))}</a>{pl}</li>')
         out.append("</ul>")
 
 page = f"""<!DOCTYPE html>
