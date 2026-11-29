@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening 4 Short Conversation · Inggris A1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; sticky tabs pick a lesson and language; each pack runs audio, quiz, summary, transcript, grammar, vocabulary. */
+:root{
+  --bg:#E8F0FC; --surface:#ffffff; --ink:#14204a; --muted:#56638a;
+  --head:#1C3275; --fill:#1C3275; --on-fill:#ffffff; --gold:#F5A623; --line:#cfdaf0;
+  --good:#17724a; --good-bg:#e0f3e8; --bad:#a8231b; --bad-bg:#fbe6e4; --soft:#f3f7fe; --zebra:#f1f3f7;
+  --f-body:'Noto Sans','Noto Sans SC','Noto Sans JP','Noto Sans CJK SC','Noto Sans CJK JP','Noto Sans CJK TC',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+    --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+    --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+  --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+  --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:1.7rem;line-height:1.2;color:var(--head);text-wrap:balance}
+h2{margin:0;font-size:1.25rem;line-height:1.3;color:var(--head);text-wrap:balance}
+h3{margin:0;font-size:1.05rem;color:var(--head)}
+h4{margin:0;font-size:1rem;color:var(--head)}
+p{margin:0}
+.sub{color:var(--muted)}
+.how{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gl{font-size:.8rem;font-weight:700;color:var(--muted);width:100%}
+.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--head);text-decoration:none;font-weight:500;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current="page"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill);font-weight:700}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pack{display:flex;flex-direction:column;gap:20px}
+.pack[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;gap:16px}
+.card header{display:flex;flex-direction:column;gap:4px}
+audio{width:100%;color-scheme:light dark}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;counter-reset:q}
+.q{counter-increment:q;display:flex;flex-direction:column;gap:10px}
+.qt{font-weight:700;display:flex;gap:10px}
+.qt::before{content:counter(q);flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-size:.85rem;font-weight:700;margin-top:2px}
+.qx{flex:1;min-width:0}
+.opts{display:flex;flex-direction:column;gap:8px;padding-left:2.5rem}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.ot{flex:1;min-width:0}
+.o:hover{border-color:var(--head)}
+.o .L{flex:none;width:1.5rem;height:1.5rem;border-radius:6px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--head);margin-top:1px}
+.q.answered .o{cursor:default}
+.q.answered .o:hover{border-color:var(--line)}
+.o.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.o.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.ex{margin-left:2.5rem;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0;font-size:.93rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.score{font-weight:700;color:var(--head)}
+.btn{font:inherit;font-weight:500;background:transparent;color:var(--head);border:1px solid var(--head);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.btn[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.seg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quizbox{display:flex;flex-direction:column;gap:16px}
+.summary{background:var(--soft);border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0}
+/* stacked foreign text over reading */
+.g{display:inline-block;white-space:nowrap;margin-block:3px;vertical-align:top}
+.c{display:inline-flex;flex-direction:column;align-items:center;padding:0 1px;vertical-align:top}
+.h{font-size:1.28em;line-height:1.3}
+.p{font-size:.6em;line-height:1.15;color:var(--muted);font-weight:500;letter-spacing:.01em}
+.zhq{font-size:1.05rem}
+.o .zhq,.qt.zhq{font-size:1rem}
+.pack.ja-r .pk{display:none}
+.pack:not(.ja-r) .pr{display:none}
+.turns{display:flex;flex-direction:column;gap:10px}
+.turn{display:grid;grid-template-columns:4.6rem 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--soft);border-left:5px solid var(--line)}
+.turn.m{border-left-color:var(--gold)}
+.turn.l{border-left-color:var(--fill)}
+.turn.n .say{color:var(--muted)}
+.who{font-weight:700;color:var(--head);text-align:center}
+.say{line-height:1.45}
+.gp{background:var(--soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.gp .mean{font-weight:500}
+.gp .note{font-size:.92rem;color:var(--muted)}
+.exs{display:flex;flex-direction:column;gap:8px}
+.exl{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--surface);border-radius:8px;border:1px solid var(--line)}
+.exl .gloss{font-size:.9rem;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--fill);color:var(--on-fill);text-align:left;font-weight:700;padding:8px 12px;white-space:nowrap}
+td{padding:6px 12px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+td.w{font-weight:700;font-size:1.02rem;white-space:nowrap}
+td.mn{min-width:9rem}
+.gph{display:block;line-height:1.5}
+.kw{display:flex;flex-direction:column;gap:6px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.kwr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kw .eq{color:var(--muted)}
+.ir{color:var(--muted);font-size:.88em}
+.pill{font-weight:700;color:var(--head)}
+@media (max-width:420px){.turn{grid-template-columns:1fr;gap:4px}.who{text-align:left}.opts,.ex{padding-left:0;margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.chip{display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--fill);color:var(--on-fill);font-size:.85rem;font-weight:700}
+.qa[hidden],.shared[hidden]{display:none}
+.qa{display:flex;flex-direction:column;gap:12px}
+.qb{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.qb:first-of-type{border-top:0;padding-top:0}
+.qline{font-weight:700;font-size:1.05rem;display:flex;gap:10px}
+.qline .qx{flex:1;min-width:0}
+.qn{flex:none;background:var(--fill);color:var(--on-fill);border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:700;height:fit-content;margin-top:3px}
+.res{font-weight:700}
+.res.good{color:var(--good)}.res.bad{color:var(--bad)}
+.blk{display:flex;flex-direction:column;gap:6px}
+.blk ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.pill{font-weight:700;color:var(--head)}
+.shared{display:flex;flex-direction:column;gap:20px}
+
+.nopy .p{display:none}
+.notr .tr{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card h3{margin-top:4px}
+.instr{color:var(--muted);font-size:.93rem}
+.scoreline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+.fillrow input[type=text]{flex:1;min-width:8rem;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+.fillrow input.good{border-color:var(--good);background:var(--good-bg)}
+.fillrow input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.blank{display:inline-block;min-width:3em;border-bottom:2px dotted var(--muted);margin:0 2px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--soft);border:1px dashed var(--line);border-radius:10px}
+.bank span{padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.det summary{cursor:pointer;color:var(--head);font-weight:700;min-height:32px}
+.det ul{margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.prow .top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.prow .pw{font-size:1.15rem;font-weight:700}
+.dl{font-size:.85rem;color:var(--head)}
+.chk{display:flex;flex-direction:column;gap:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;min-height:36px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+textarea.wr{width:100%;min-height:150px;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ck li::before{content:"○ ";color:var(--muted)}
+.ck li.ok::before{content:"✓ ";color:var(--good);font-weight:700}
+.ck li.no::before{content:"✗ ";color:var(--bad);font-weight:700}
+.mdl{background:var(--soft);border-left:4px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0}
+.tw table{min-width:520px}
+.fp{display:flex;flex-direction:column;gap:2px}
+.cn{font-size:.82rem;color:var(--muted)}
+footer.ft{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.fillrow .btn{white-space:nowrap}
+.hanw{font-size:1.3rem}
+.tabs a{cursor:pointer}
+.vcs{display:flex;flex-direction:column;gap:10px}
+.vc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.vh{min-width:4.2rem;font-size:1.15rem;font-weight:700}
+.vb{flex:1;min-width:11rem;display:flex;flex-direction:column;gap:4px}
+.vc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+@media (max-width:480px){.vc2{grid-template-columns:1fr}}
+.sumbar{position:static}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h1>Listening 4: Short Conversation · Inggris A1</h1>
+    <p class="sub" lang="id">Fase 1, Senin 30 November 2026. Satu percakapan pendek tentang perkenalan diri (A1), lima soal. Terjemahan Indonesia ada di transkrip.</p>
+    <ol class="how" lang="id">
+      <li>Putar audio, lalu jawab lima soal. Boleh diputar ulang.</li>
+      <li>Setelah menjawab, pembahasan terbuka: alasan pilihanmu bila salah, jawaban benar, contoh, dan tip. Transkrip, grammar, dan vocabulary terbuka setelah semua soal dijawab.</li>
+    </ol>
+    <div class="tools"><button type="button" class="btn" data-tog="notr" data-l="Terjemahan" aria-pressed="true">Terjemahan: On</button></div>
+  </div>
+<section class="pack" id="l4-en" lang="en"><div class="card quizbox2"><header><h2 lang="id">Short conversation · Inggris A1</h2><p class="sub" lang="id">Perkenalan diri: nama, pekerjaan, asal, tempat tinggal. Audio sekitar 1,5 menit: percakapan diputar dua kali, lalu lima pertanyaan dibacakan.</p></header><audio controls preload="metadata" src="audio/l4-en.mp3"></audio><p><a href="audio/l4-en.mp3" download lang="id">Unduh mp3</a></p><div class="qb" data-why='[&quot;Ben adalah nama si laki-laki, bukan perempuan. Contoh: “My name is Ben.” = Nama saya Ben.&quot;, &quot;Benar.&quot;, &quot;Amy tidak disebut di dialog. Contoh: “Her name is Amy.” = Namanya Amy. (hanya pengecoh)&quot;, &quot;Tina tidak disebut di dialog. Contoh: “Her name is Tina.” = Namanya Tina. (hanya pengecoh)&quot;]' data-ans="1"><p class="qline"><span class="qn" lang="id">Soal 1</span><span class="qx">What is the woman&#x27;s name?</span></p><div class="opts" style="padding-left:0"><button type="button" class="o" data-i="0"><span class="L">A</span><span class="ot">Ben</span></button><button type="button" class="o" data-i="1"><span class="L">B</span><span class="ot">Anna</span></button><button type="button" class="o" data-i="2"><span class="L">C</span><span class="ot">Amy</span></button><button type="button" class="o" data-i="3"><span class="L">D</span><span class="ot">Tina</span></button></div><span class="res" aria-live="polite" lang="id">Belum dijawab</span><div class="qa" lang="id" hidden><span class="chip">Jenis soal: detail: informasi disebut langsung</span><div class="blk mine" hidden><p class="pill">Kenapa pilihanmu salah</p><p class="minetx"></p></div><div class="blk"><p class="pill">Jawaban benar</p><p>Si perempuan berkata “My name is Anna.” Jawaban benar: B.</p></div><div class="blk"><p class="pill">Contoh</p><ul><li>My name is Anna. = Nama saya Anna.</li><li>What is your name? = Siapa namamu?</li></ul></div><div class="blk"><p class="pill">Tip</p><ul><li>My name is + nama: nama ada tepat sesudahnya.</li><li>Dua orang bicara bergantian; catat siapa yang menyebut nama itu.</li></ul></div></div></div><div class="qb" data-why='[&quot;Benar.&quot;, &quot;“Student” adalah pekerjaan Anna, bukan Ben. Contoh: “I am a student.” = Saya pelajar.&quot;, &quot;Doctor tidak disebut. Contoh: “She is a doctor.” = Dia dokter. (hanya pengecoh)&quot;, &quot;Driver tidak disebut (kata baru, pengecoh). Contoh: “He is a driver.” = Dia pengemudi.&quot;]' data-ans="0"><p class="qline"><span class="qn" lang="id">Soal 2</span><span class="qx">What is Ben&#x27;s job?</span></p><div class="opts" style="padding-left:0"><button type="button" class="o" data-i="0"><span class="L">A</span><span class="ot">He is a teacher.</span></button><button type="button" class="o" data-i="1"><span class="L">B</span><span class="ot">He is a student.</span></button><button type="button" class="o" data-i="2"><span class="L">C</span><span class="ot">He is a doctor.</span></button><button type="button" class="o" data-i="3"><span class="L">D</span><span class="ot">He is a driver.</span></button></div><span class="res" aria-live="polite" lang="id">Belum dijawab</span><div class="qa" lang="id" hidden><span class="chip">Jenis soal: detail: informasi disebut langsung</span><div class="blk mine" hidden><p class="pill">Kenapa pilihanmu salah</p><p class="minetx"></p></div><div class="blk"><p class="pill">Jawaban benar</p><p>Ben berkata “No, I am not. I am a teacher.” Jawaban benar: A.</p></div><div class="blk"><p class="pill">Contoh</p><ul><li>I am a teacher. = Saya guru.</li><li>He is a teacher. = Dia guru.</li></ul></div><div class="blk"><p class="pill">Tip</p><ul><li>Jawaban “No, I am not.” berarti bukan pelajar; dengarkan kalimat sesudahnya.</li><li>Awas pengecoh: pekerjaan Anna (student) disebut juga.</li></ul></div></div></div><div class="qb" data-why='[&quot;Canada adalah asal Ben, bukan Anna. Contoh: “I am from Canada.” = Saya dari Kanada.&quot;, &quot;Japan tidak disebut. Contoh: “I am from Japan.” = Saya dari Jepang. (pengecoh)&quot;, &quot;Benar.&quot;, &quot;China tidak disebut. Contoh: “She is from China.” = Dia dari Tiongkok. (pengecoh)&quot;]' data-ans="2"><p class="qline"><span class="qn" lang="id">Soal 3</span><span class="qx">Where is Anna from?</span></p><div class="opts" style="padding-left:0"><button type="button" class="o" data-i="0"><span class="L">A</span><span class="ot">Canada</span></button><button type="button" class="o" data-i="1"><span class="L">B</span><span class="ot">Japan</span></button><button type="button" class="o" data-i="2"><span class="L">C</span><span class="ot">Indonesia</span></button><button type="button" class="o" data-i="3"><span class="L">D</span><span class="ot">China</span></button></div><span class="res" aria-live="polite" lang="id">Belum dijawab</span><div class="qa" lang="id" hidden><span class="chip">Jenis soal: detail: informasi disebut langsung</span><div class="blk mine" hidden><p class="pill">Kenapa pilihanmu salah</p><p class="minetx"></p></div><div class="blk"><p class="pill">Jawaban benar</p><p>Anna berkata “I am from Indonesia.” Jawaban benar: C.</p></div><div class="blk"><p class="pill">Contoh</p><ul><li>I am from Indonesia. = Saya dari Indonesia.</li><li>Where are you from? = Kamu dari mana?</li></ul></div><div class="blk"><p class="pill">Tip</p><ul><li>from + negara = asal.</li><li>Dua negara disebut (Indonesia dan Canada); perhatikan siapa yang menjawab.</li></ul></div></div></div><div class="qb" data-why='[&quot;Canada adalah asal Ben (from), bukan tempat tinggalnya sekarang. Contoh: “I am from Canada, but I live in Jakarta.”&quot;, &quot;Bandung tidak disebut. Contoh: “I live in Bandung.” = Saya tinggal di Bandung. (pengecoh)&quot;, &quot;Tokyo tidak disebut. Contoh: “I live in Tokyo.” = Saya tinggal di Tokyo. (pengecoh)&quot;, &quot;Benar.&quot;]' data-ans="3"><p class="qline"><span class="qn" lang="id">Soal 4</span><span class="qx">Where does Ben live now?</span></p><div class="opts" style="padding-left:0"><button type="button" class="o" data-i="0"><span class="L">A</span><span class="ot">Canada</span></button><button type="button" class="o" data-i="1"><span class="L">B</span><span class="ot">Bandung</span></button><button type="button" class="o" data-i="2"><span class="L">C</span><span class="ot">Tokyo</span></button><button type="button" class="o" data-i="3"><span class="L">D</span><span class="ot">Jakarta</span></button></div><span class="res" aria-live="polite" lang="id">Belum dijawab</span><div class="qa" lang="id" hidden><span class="chip">Jenis soal: detail: informasi disebut langsung</span><div class="blk mine" hidden><p class="pill">Kenapa pilihanmu salah</p><p class="minetx"></p></div><div class="blk"><p class="pill">Jawaban benar</p><p>Ben berkata “I live in Jakarta now.” Jawaban benar: D.</p></div><div class="blk"><p class="pill">Contoh</p><ul><li>I live in Jakarta. = Saya tinggal di Jakarta.</li><li>Where do you live? = Kamu tinggal di mana?</li></ul></div><div class="blk"><p class="pill">Tip</p><ul><li>from = asal, live in = tempat tinggal. Keduanya berbeda.</li><li>Kata but (tetapi) menandai kontras: asal vs tempat tinggal sekarang.</li></ul></div></div></div><div class="qb" data-why='[&quot;Old friends tidak benar: mereka bertanya nama dan asal, tanda belum saling kenal. Contoh: “Ben is my old friend.” (kalimat lain)&quot;, &quot;Benar.&quot;, &quot;Brother and sister tidak benar: kakak-adik sudah tahu nama dan asal masing-masing. Contoh: “She is my sister.” = Dia saudara perempuanku.&quot;, &quot;Hanya Ben guru; Anna pelajar. Contoh: “We are both students.” = Kami berdua pelajar.&quot;]' data-ans="1"><p class="qline"><span class="qn" lang="id">Soal 5</span><span class="qx">What do we know about Anna and Ben?</span></p><div class="opts" style="padding-left:0"><button type="button" class="o" data-i="0"><span class="L">A</span><span class="ot">They are old friends.</span></button><button type="button" class="o" data-i="1"><span class="L">B</span><span class="ot">They meet for the first time.</span></button><button type="button" class="o" data-i="2"><span class="L">C</span><span class="ot">They are brother and sister.</span></button><button type="button" class="o" data-i="3"><span class="L">D</span><span class="ot">They are both teachers.</span></button></div><span class="res" aria-live="polite" lang="id">Belum dijawab</span><div class="qa" lang="id" hidden><span class="chip">Jenis soal: pesan tersirat: disimpulkan dari konteks</span><div class="blk mine" hidden><p class="pill">Kenapa pilihanmu salah</p><p class="minetx"></p></div><div class="blk"><p class="pill">Jawaban benar</p><p>Mereka saling bertanya nama dan asal, dan Ben berkata “Nice to meet you.” Itu tanda pertemuan pertama. Jawaban benar: B.</p></div><div class="blk"><p class="pill">Contoh</p><ul><li>Nice to meet you. = Senang bertemu denganmu.</li><li>What is your name? = Siapa namamu?</li></ul></div><div class="blk"><p class="pill">Tip</p><ul><li>Soal tersirat: jawabannya tidak diucapkan langsung, tapi bisa disimpulkan.</li><li>Pertanyaan dasar (nama, asal) menandakan orang baru kenal.</li></ul></div></div></div><div class="bar"><span class="score" aria-live="polite" lang="id">Belum dijawab</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn peek" lang="id">Lihat semua pembahasan</button><button type="button" class="btn reset" lang="id">Ulangi</button></span></div></div><div class="shared" hidden><div class="card"><h3 lang="id">Transkrip</h3><div class="turns"><div class="turn n"><div class="who">Narrator</div><div class="say">Please listen to a conversation.</div></div><div class="turn m"><div class="who">Anna</div><div class="say">Hello! My name is Anna. What is your name?<div class="gloss tr" lang="id">Halo! Nama saya Anna. Siapa namamu?</div></div></div><div class="turn l"><div class="who">Ben</div><div class="say">Hi, Anna. My name is Ben. Nice to meet you.<div class="gloss tr" lang="id">Hai, Anna. Nama saya Ben. Senang bertemu denganmu.</div></div></div><div class="turn m"><div class="who">Anna</div><div class="say">Nice to meet you, too. Are you a student?<div class="gloss tr" lang="id">Senang bertemu denganmu juga. Apakah kamu pelajar?</div></div></div><div class="turn l"><div class="who">Ben</div><div class="say">No, I am not. I am a teacher. Where are you from?<div class="gloss tr" lang="id">Bukan. Saya guru. Kamu dari mana?</div></div></div><div class="turn m"><div class="who">Anna</div><div class="say">I am from Indonesia. I am a student. And you?<div class="gloss tr" lang="id">Saya dari Indonesia. Saya pelajar. Kalau kamu?</div></div></div><div class="turn l"><div class="who">Ben</div><div class="say">I am from Canada, but I live in Jakarta now.<div class="gloss tr" lang="id">Saya dari Kanada, tetapi sekarang saya tinggal di Jakarta.</div></div></div></div></div><div class="card"><h3 lang="id">Grammar</h3><div class="exs" style="gap:12px"><article class="gp"><h4 class="gph">I am … / You are … / He is …</h4><p class="mean" lang="id">Verb to be: am / are / is.</p><div class="exs"><div class="exl"><div>I am a teacher.</div><div class="gloss tr" lang="id">Saya guru.</div></div><div class="exl"><div>Are you a student?</div><div class="gloss tr" lang="id">Apakah kamu pelajar?</div></div></div><p class="note" lang="id">Subjek I → am; you/we/they → are; he/she/it → is. Formal: <i>I am a teacher.</i> Sehari-hari: <i>I'm a teacher.</i> Jawaban pendek: <i>No, I'm not.</i></p></article><article class="gp"><h4 class="gph">What is your name? / Where are you from?</h4><p class="mean" lang="id">Dua pertanyaan perkenalan yang paling dasar.</p><div class="exs"><div class="exl"><div>What is your name? — My name is Ben.</div><div class="gloss tr" lang="id">Siapa namamu? — Nama saya Ben.</div></div><div class="exl"><div>Where are you from? — I am from Indonesia.</div><div class="gloss tr" lang="id">Kamu dari mana? — Saya dari Indonesia.</div></div></div><p class="note" lang="id">Formal: <i>What is your name?</i> Sehari-hari: <i>What's your name?</i> atau <i>You from Jakarta?</i> (akrab). Tempat tinggal: <i>I live in Jakarta.</i></p></article><article class="gp"><h4 class="gph">Nice to meet you.</h4><p class="mean" lang="id">Ungkapan tetap saat berkenalan.</p><div class="exs"><div class="exl"><div>Nice to meet you. — Nice to meet you, too.</div><div class="gloss tr" lang="id">Senang bertemu denganmu. — Senang bertemu denganmu juga.</div></div></div><p class="note" lang="id">Formal: <i>Nice to meet you.</i> Sehari-hari: <i>Nice to meet you!</i> atau <i>Good to meet you!</i> Balasan: <i>Nice to meet you, too.</i></p></article></div></div><div class="card"><h3 lang="id">Vocabulary</h3><div class="tw"><table><thead><tr><th>Word</th><th>IPA</th><th>Arti</th></tr></thead><tbody><tr><td class="w">name</td><td>/neɪm/</td><td class="mn" lang="id">nama</td></tr><tr><td class="w">student</td><td>/ˈstuː.dənt/</td><td class="mn" lang="id">pelajar</td></tr><tr><td class="w">teacher</td><td>/ˈtiː.tʃɚ/</td><td class="mn" lang="id">guru</td></tr><tr><td class="w">from</td><td>/frʌm/</td><td class="mn" lang="id">dari</td></tr><tr><td class="w">live</td><td>/lɪv/</td><td class="mn" lang="id">tinggal</td></tr><tr><td class="w">nice</td><td>/naɪs/</td><td class="mn" lang="id">menyenangkan</td></tr><tr><td class="w">meet</td><td>/miːt/</td><td class="mn" lang="id">bertemu</td></tr><tr><td class="w">country</td><td>/ˈkʌn.tri/</td><td class="mn" lang="id">negara</td></tr></tbody></table></div></div></div></section>
+  <footer class="ft" lang="id">Sumber/acuan: CEFR A1 (Cambridge English Profile, topik personal information). Dialog dibuat sendiri dengan bantuan Claude. Audio: Kokoro TTS (suara Kokoro bawaan: af_heart narator, af_sarah, am_adam; Listening 4 bernomor genap memakai suara Kokoro biasa).</footer>
+</main>
+<script>
+(function(){
+  var LET='ABCD';
+  var packs=document.querySelectorAll('.pack'), tabs=document.querySelectorAll('.tabs a');
+  function show(scroll){
+    var id=(location.hash||'').replace('#','');
+    var ok=false; packs.forEach(function(p){ if(p.id===id) ok=true; });
+    if(!ok) id='l4-en';
+    packs.forEach(function(p){ p.hidden=(p.id!==id); });
+    tabs.forEach(function(a){ if(a.getAttribute('data-t')===id){a.setAttribute('aria-current','page');} else {a.removeAttribute('aria-current');} });
+    if(scroll){ window.scrollTo(0,0); }
+  }
+  window.addEventListener('hashchange',function(){show(true);});
+  show(false);
+  packs.forEach(function(pack){
+    var qbs=pack.querySelectorAll('.qb'), total=qbs.length, score=0, done=0;
+    var sc=pack.querySelector('.score'), shared=pack.querySelector('.shared');
+    function upd(){
+      sc.textContent = done===0 ? 'Belum dijawab' : 'Skor '+score+' dari '+total+(done<total?' ('+done+' dijawab)':'');
+      if(done===total) shared.hidden=false;
+    }
+    function finish(qb,pick){
+      if(qb.classList.contains('answered')) return;
+      qb.classList.add('answered'); done++;
+      var ans=parseInt(qb.getAttribute('data-ans'),10), os=qb.querySelectorAll('.o'), res=qb.querySelector('.res');
+      os[ans].classList.add('good');
+      if(pick===ans){ score++; res.textContent='Benar. Jawaban: '+LET.charAt(ans)+'.'; res.className='res good'; }
+      else if(pick>=0){ os[pick].classList.add('bad'); res.textContent='Kurang tepat. Jawaban yang benar: '+LET.charAt(ans)+'.'; res.className='res bad'; }
+      else { res.textContent='Jawaban yang benar: '+LET.charAt(ans)+'.'; res.className='res'; }
+      qb.querySelector('.qa').hidden=false;
+      var mine=qb.querySelector('.mine');
+      if(pick>=0 && pick!==ans){ try{ var why=JSON.parse(qb.getAttribute('data-why')); qb.querySelector('.minetx').textContent='('+LET.charAt(pick)+') '+why[pick]; mine.hidden=false; }catch(e){} }
+      upd();
+    }
+    qbs.forEach(function(qb){
+      qb.querySelectorAll('.o').forEach(function(b){
+        b.addEventListener('click',function(){ finish(qb,parseInt(b.getAttribute('data-i'),10)); });
+      });
+    });
+    pack.querySelector('.peek').addEventListener('click',function(){
+      qbs.forEach(function(qb){ finish(qb,-1); }); shared.hidden=false;
+    });
+    pack.querySelector('.reset').addEventListener('click',function(){
+      score=0; done=0; shared.hidden=true;
+      qbs.forEach(function(qb){
+        qb.classList.remove('answered');
+        qb.querySelectorAll('.o').forEach(function(b){b.classList.remove('good','bad');});
+        var r=qb.querySelector('.res'); r.textContent='Belum dijawab'; r.className='res';
+        qb.querySelector('.qa').hidden=true; var mm=qb.querySelector('.mine'); if(mm) mm.hidden=true;
+      });
+      sc.textContent='Belum dijawab';
+    });
+  });
+  document.querySelectorAll('.rd-toggle').forEach(function(box){
+    var pack=box.closest('.pack'), bs=box.querySelectorAll('button');
+    bs.forEach(function(b){
+      b.addEventListener('click',function(){
+        var r=b.getAttribute('data-m')==='r';
+        pack.classList.toggle('ja-r',r);
+        bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      });
+    });
+  });
+})();
+
+document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){var c=b.getAttribute('data-tog');var on=document.body.classList.toggle(c);b.setAttribute('aria-pressed',on?'false':'true');b.textContent=b.getAttribute('data-l')+': '+(on?'Off':'On');});});
+</script>
+</body>
+</html>

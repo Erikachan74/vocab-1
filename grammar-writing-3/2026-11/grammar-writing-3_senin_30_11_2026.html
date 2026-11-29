@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar+Writing 3 · Inggris A1 · Verb to be</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; sticky tabs pick a lesson and language; each pack runs audio, quiz, summary, transcript, grammar, vocabulary. */
+:root{
+  --bg:#E8F0FC; --surface:#ffffff; --ink:#14204a; --muted:#56638a;
+  --head:#1C3275; --fill:#1C3275; --on-fill:#ffffff; --gold:#F5A623; --line:#cfdaf0;
+  --good:#17724a; --good-bg:#e0f3e8; --bad:#a8231b; --bad-bg:#fbe6e4; --soft:#f3f7fe; --zebra:#f1f3f7;
+  --f-body:'Noto Sans','Noto Sans SC','Noto Sans JP','Noto Sans CJK SC','Noto Sans CJK JP','Noto Sans CJK TC',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+    --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+    --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+  --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+  --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:1.7rem;line-height:1.2;color:var(--head);text-wrap:balance}
+h2{margin:0;font-size:1.25rem;line-height:1.3;color:var(--head);text-wrap:balance}
+h3{margin:0;font-size:1.05rem;color:var(--head)}
+h4{margin:0;font-size:1rem;color:var(--head)}
+p{margin:0}
+.sub{color:var(--muted)}
+.how{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gl{font-size:.8rem;font-weight:700;color:var(--muted);width:100%}
+.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--head);text-decoration:none;font-weight:500;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current="page"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill);font-weight:700}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pack{display:flex;flex-direction:column;gap:20px}
+.pack[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;gap:16px}
+.card header{display:flex;flex-direction:column;gap:4px}
+audio{width:100%;color-scheme:light dark}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;counter-reset:q}
+.q{counter-increment:q;display:flex;flex-direction:column;gap:10px}
+.qt{font-weight:700;display:flex;gap:10px}
+.qt::before{content:counter(q);flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-size:.85rem;font-weight:700;margin-top:2px}
+.qx{flex:1;min-width:0}
+.opts{display:flex;flex-direction:column;gap:8px;padding-left:2.5rem}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.ot{flex:1;min-width:0}
+.o:hover{border-color:var(--head)}
+.o .L{flex:none;width:1.5rem;height:1.5rem;border-radius:6px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--head);margin-top:1px}
+.q.answered .o{cursor:default}
+.q.answered .o:hover{border-color:var(--line)}
+.o.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.o.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.ex{margin-left:2.5rem;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0;font-size:.93rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.score{font-weight:700;color:var(--head)}
+.btn{font:inherit;font-weight:500;background:transparent;color:var(--head);border:1px solid var(--head);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.btn[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.seg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quizbox{display:flex;flex-direction:column;gap:16px}
+.summary{background:var(--soft);border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0}
+/* stacked foreign text over reading */
+.g{display:inline-block;white-space:nowrap;margin-block:3px;vertical-align:top}
+.c{display:inline-flex;flex-direction:column;align-items:center;padding:0 1px;vertical-align:top}
+.h{font-size:1.28em;line-height:1.3}
+.p{font-size:.6em;line-height:1.15;color:var(--muted);font-weight:500;letter-spacing:.01em}
+.zhq{font-size:1.05rem}
+.o .zhq,.qt.zhq{font-size:1rem}
+.pack.ja-r .pk{display:none}
+.pack:not(.ja-r) .pr{display:none}
+.turns{display:flex;flex-direction:column;gap:10px}
+.turn{display:grid;grid-template-columns:4.6rem 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--soft);border-left:5px solid var(--line)}
+.turn.m{border-left-color:var(--gold)}
+.turn.l{border-left-color:var(--fill)}
+.turn.n .say{color:var(--muted)}
+.who{font-weight:700;color:var(--head);text-align:center}
+.say{line-height:1.45}
+.gp{background:var(--soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.gp .mean{font-weight:500}
+.gp .note{font-size:.92rem;color:var(--muted)}
+.exs{display:flex;flex-direction:column;gap:8px}
+.exl{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--surface);border-radius:8px;border:1px solid var(--line)}
+.exl .gloss{font-size:.9rem;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--fill);color:var(--on-fill);text-align:left;font-weight:700;padding:8px 12px;white-space:nowrap}
+td{padding:6px 12px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+td.w{font-weight:700;font-size:1.02rem;white-space:nowrap}
+td.mn{min-width:9rem}
+.gph{display:block;line-height:1.5}
+.kw{display:flex;flex-direction:column;gap:6px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.kwr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kw .eq{color:var(--muted)}
+.ir{color:var(--muted);font-size:.88em}
+.pill{font-weight:700;color:var(--head)}
+@media (max-width:420px){.turn{grid-template-columns:1fr;gap:4px}.who{text-align:left}.opts,.ex{padding-left:0;margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.chip{display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--fill);color:var(--on-fill);font-size:.85rem;font-weight:700}
+.qa[hidden],.shared[hidden]{display:none}
+.qa{display:flex;flex-direction:column;gap:12px}
+.qb{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.qb:first-of-type{border-top:0;padding-top:0}
+.qline{font-weight:700;font-size:1.05rem;display:flex;gap:10px}
+.qline .qx{flex:1;min-width:0}
+.qn{flex:none;background:var(--fill);color:var(--on-fill);border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:700;height:fit-content;margin-top:3px}
+.res{font-weight:700}
+.res.good{color:var(--good)}.res.bad{color:var(--bad)}
+.blk{display:flex;flex-direction:column;gap:6px}
+.blk ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.pill{font-weight:700;color:var(--head)}
+.shared{display:flex;flex-direction:column;gap:20px}
+
+.nopy .p{display:none}
+.notr .tr{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card h3{margin-top:4px}
+.instr{color:var(--muted);font-size:.93rem}
+.scoreline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+.fillrow input[type=text]{flex:1;min-width:8rem;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+.fillrow input.good{border-color:var(--good);background:var(--good-bg)}
+.fillrow input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.blank{display:inline-block;min-width:3em;border-bottom:2px dotted var(--muted);margin:0 2px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--soft);border:1px dashed var(--line);border-radius:10px}
+.bank span{padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.det summary{cursor:pointer;color:var(--head);font-weight:700;min-height:32px}
+.det ul{margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.prow .top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.prow .pw{font-size:1.15rem;font-weight:700}
+.dl{font-size:.85rem;color:var(--head)}
+.chk{display:flex;flex-direction:column;gap:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;min-height:36px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+textarea.wr{width:100%;min-height:150px;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ck li::before{content:"○ ";color:var(--muted)}
+.ck li.ok::before{content:"✓ ";color:var(--good);font-weight:700}
+.ck li.no::before{content:"✗ ";color:var(--bad);font-weight:700}
+.mdl{background:var(--soft);border-left:4px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0}
+.tw table{min-width:520px}
+.fp{display:flex;flex-direction:column;gap:2px}
+.cn{font-size:.82rem;color:var(--muted)}
+footer.ft{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.fillrow .btn{white-space:nowrap}
+.hanw{font-size:1.3rem}
+.tabs a{cursor:pointer}
+.vcs{display:flex;flex-direction:column;gap:10px}
+.vc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.vh{min-width:4.2rem;font-size:1.15rem;font-weight:700}
+.vb{flex:1;min-width:11rem;display:flex;flex-direction:column;gap:4px}
+.vc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+@media (max-width:480px){.vc2{grid-template-columns:1fr}}
+.sumbar{position:static}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h1>Grammar+Writing 3: Inggris A1 · Verb to be, my/your, a/an</h1>
+    <p class="sub" lang="id">Fase 1, Senin 30 November 2026. Pola utama verb to be (am/is/are), pola pendukung my/your/his/her dan a/an; tema perkenalan diri. Latihan lalu tugas Writing.</p>
+    <ol class="how" lang="id"><li>Baca tab Pola dulu. Ada bentuk Formal dan Sehari-hari (bentuk singkat).</li><li>Kerjakan Latihan (pilihan ganda dan isian). Jawaban salah dibahas lengkap.</li><li>Tulis di tab Writing, cek mandiri, lalu salin untuk dikoreksi Claude di Project khusus.</li></ol>
+    <div class="tools"><span class="score" id="sumscore">Skor total 0 dari 0</span><button type="button" class="btn" data-tog="notr" data-l="Terjemahan" aria-pressed="true">Terjemahan: On</button></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Bagian kelas"><div class="grp"></div></nav>
+  <div id="main" style="display:flex;flex-direction:column;gap:20px"></div>
+  <footer class="ft" lang="id">Sumber/acuan: CEFR A1 (Cambridge English Profile, grammar dasar: verb to be, possessive adjectives, a/an). Kata yang dipakai hanya dari Listening 4 dan Vocab 3 hari ini. Kelas dibuat dengan bantuan Claude.</footer>
+</main>
+<script type="application/json" id="data">{"tabs": [{"id": "pola", "label": "1 · Pola", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">Pola utama: verb to be (am / is / are)<\/h3><p class=\"instr\" lang=\"id\">Berbeda dengan bahasa Indonesia (“Saya guru”), kalimat Inggris selalu butuh kata kerja. Untuk “adalah / berada”, pakai am, is, atau are sesuai subjek.<\/p><div class=\"tw\"><table><thead><tr><th>Subjek<\/th><th>to be<\/th><th>Singkat<\/th><th>Negatif<\/th><\/tr><\/thead><tbody><tr><td>I<\/td><td>am<\/td><td>I'm<\/td><td>I am not / I'm not<\/td><\/tr><tr><td>you, we, they<\/td><td>are<\/td><td>you're, we're, they're<\/td><td>are not / aren't<\/td><\/tr><tr><td>he, she, it<\/td><td>is<\/td><td>he's, she's, it's<\/td><td>is not / isn't<\/td><\/tr><\/tbody><\/table><\/div><div class=\"exs\" style=\"gap:12px;margin-top:12px\"><article class=\"gp\"><h4 class=\"gph\">Kalimat positif, negatif, dan pertanyaan<\/h4><p class=\"mean\" lang=\"id\">Subjek + be (+ not) + benda; pertanyaan: be + subjek.<\/p><div class=\"exs\"><div class=\"exl\"><div>I am a student.<\/div><div class=\"gloss tr\" lang=\"id\">Saya pelajar.<\/div><\/div><div class=\"exl\"><div>He is not a teacher. (He isn't a teacher.)<\/div><div class=\"gloss tr\" lang=\"id\">Dia bukan guru.<\/div><\/div><div class=\"exl\"><div>Are you a student?<\/div><div class=\"gloss tr\" lang=\"id\">Apakah kamu pelajar?<\/div><\/div><\/div><p class=\"note\" lang=\"id\">Pertanyaan: tukar urutan, <i>You are<\/i> → <i>Are you<\/i>. Jawaban pendek: <i>Yes, I am.<\/i> / <i>No, I'm not.<\/i> (tidak ada <i>No, I amn't<\/i>). Formal: <i>I am from Indonesia.<\/i> Sehari-hari: <i>I'm from Indonesia.<\/i> (bentuk singkat, lisan dan chat).<\/p><\/article><article class=\"gp\"><h4 class=\"gph\">Pendukung 1: my / your / his / her<\/h4><p class=\"mean\" lang=\"id\">Kata sifat kepemilikan: sebelum kata benda.<\/p><div class=\"exs\"><div class=\"exl\"><div>My name is Anna.<\/div><div class=\"gloss tr\" lang=\"id\">Nama saya Anna.<\/div><\/div><div class=\"exl\"><div>What is your name?<\/div><div class=\"gloss tr\" lang=\"id\">Siapa namamu?<\/div><\/div><div class=\"exl\"><div>His name is Ben. Her name is Anna.<\/div><div class=\"gloss tr\" lang=\"id\">Namanya (laki-laki) Ben. Namanya (perempuan) Anna.<\/div><\/div><\/div><p class=\"note\" lang=\"id\">Selalu diikuti kata benda: <i>my friend<\/i>, <i>your city<\/i>. Jangan pakai <i>I name<\/i> atau <i>me name<\/i>. Sehari-hari: <i>What's your name?<\/i><\/p><\/article><article class=\"gp\"><h4 class=\"gph\">Pendukung 2: a / an<\/h4><p class=\"mean\" lang=\"id\">a sebelum bunyi konsonan, an sebelum bunyi vokal.<\/p><div class=\"exs\"><div class=\"exl\"><div>I am a teacher.<\/div><div class=\"gloss tr\" lang=\"id\">Saya guru.<\/div><\/div><div class=\"exl\"><div>She is a doctor.<\/div><div class=\"gloss tr\" lang=\"id\">Dia dokter.<\/div><\/div><div class=\"exl\"><div>He is an artist.<\/div><div class=\"gloss tr\" lang=\"id\">Dia seniman. (artist = kata tambahan)<\/div><\/div><\/div><p class=\"note\" lang=\"id\">Yang dihitung adalah <b>bunyi<\/b>, bukan huruf: <i>a student<\/i>, <i>an artist<\/i>. Pekerjaan perlu a/an: <i>I am a student<\/i> (bukan <i>I am student<\/i>).<\/p><\/article><\/div>"}]}, {"id": "latihan", "label": "2 · Latihan", "blocks": [{"t": "mcq", "title": "Pilihan ganda: grammar", "instr": "Pilih satu jawaban.", "qs": [{"q": "I ___ a student.", "opts": ["am", "is", "are", "be"], "ans": 0, "why": ["Benar. I selalu berpasangan dengan <i>am<\/i>. Contoh: I am from Indonesia. = Saya dari Indonesia.", "<i>is<\/i> untuk he/she/it. Contoh benar: She is a doctor. = Dia dokter.", "<i>are<\/i> untuk you/we/they. Contoh benar: You are a student. = Kamu pelajar.", "<i>be<\/i> adalah bentuk dasar, tidak dipakai langsung sesudah I. Contoh benar: I am a teacher. = Saya guru."], "tip": "I → am (hanya I). You/we/they → are. He/she/it → is."}, {"q": "She ___ a doctor.", "opts": ["is", "am", "are", "do"], "ans": 0, "why": ["Benar. she → is. Contoh: He is a teacher. = Dia guru.", "<i>am<\/i> hanya untuk I. Contoh benar: I am a doctor. = Saya dokter.", "<i>are<\/i> untuk you/we/they. Contoh benar: They are doctors. = Mereka dokter.", "<i>do<\/i> adalah kata bantu kata kerja, bukan to be. Contoh benar untuk do (nanti): Do you live here?"], "tip": "he, she, it → is."}, {"q": "They ___ from Indonesia.", "opts": ["are", "is", "am", "be"], "ans": 0, "why": ["Benar. they → are. Contoh: We are friends. = Kami berteman.", "<i>is<\/i> untuk tunggal he/she/it. Contoh benar: She is from Indonesia. = Dia dari Indonesia.", "<i>am<\/i> hanya untuk I. Contoh benar: I am from Indonesia. = Saya dari Indonesia.", "<i>be<\/i> bukan bentuk yang tepat sesudah they. Contoh benar: They are students. = Mereka pelajar."], "tip": "Jamak (we, you, they) → are."}, {"q": "“Dia bukan guru.” = He ___ a teacher.", "opts": ["is not", "not is", "does not", "no is"], "ans": 0, "why": ["Benar. be + not: is not / isn't. Contoh: I am not a doctor. = Saya bukan dokter.", "Urutan terbalik: not setelah be. Contoh benar: She is not a student. = Dia bukan pelajar.", "<i>does not<\/i> dipakai dengan kata kerja biasa, bukan be. Contoh benar: He does not work here. (pola nanti)", "<i>no is<\/i> bukan bentuk negatif yang benar. Contoh benar: They are not friends. = Mereka bukan teman."], "tip": "Negatif to be: tambahkan <i>not<\/i> tepat setelah am/is/are."}, {"q": "___ you a student?", "opts": ["Are", "Is", "Am", "Do"], "ans": 0, "why": ["Benar. Pertanyaan: be di depan subjek; you → Are you. Contoh: Are they friends? = Apakah mereka berteman?", "<i>Is<\/i> untuk he/she/it. Contoh benar: Is she a doctor? = Apakah dia dokter?", "<i>Am<\/i> hanya dengan I. Contoh benar: Am I late? (kata baru)", "<i>Do<\/i> untuk kata kerja biasa, bukan be. Contoh benar: Do you live in Jakarta? (pola nanti)"], "tip": "Pertanyaan be: tukar posisi be dan subjek."}, {"q": "“Are you from Canada?”  “No, ___.”", "opts": ["I'm not", "I don't", "I amn't", "I'm no"], "ans": 0, "why": ["Benar. Jawaban pendek memakai be lagi: No, I'm not. Contoh: Is she a doctor? — Yes, she is.", "<i>I don't<\/i> memakai do, bukan be. Contoh benar: Do you live here? — No, I don't.", "<i>amn't<\/i> tidak dipakai dalam bahasa Inggris baku. Contoh benar: I'm not a teacher.", "<i>I'm no<\/i> tidak lengkap. Contoh benar: No, I'm not."], "tip": "Pertanyaan dengan be dijawab dengan be."}, {"q": "Ben is my friend. ___ name is Ben.", "opts": ["His", "He", "Him", "Her"], "ans": 0, "why": ["Benar. <i>His<\/i> = miliknya (laki-laki), sebelum kata benda. Contoh: His friend is a teacher. = Temannya guru.", "<i>He<\/i> adalah subjek, bukan kepemilikan. Contoh benar: He is a teacher. = Dia guru.", "<i>Him<\/i> adalah bentuk objek, tidak dipakai sebelum kata benda seperti ini. Contoh benar: This is his name.", "<i>Her<\/i> = miliknya (perempuan); Ben laki-laki. Contoh benar: Her name is Anna. = Namanya Anna."], "tip": "my, your, his, her + kata benda."}, {"q": "She is ___ artist.", "opts": ["an", "a", "the", "—"], "ans": 0, "why": ["Benar. <i>artist<\/i> diawali bunyi vokal /ɑː/, jadi an. Contoh: an apple. = sebuah apel.", "<i>a<\/i> dipakai sebelum bunyi konsonan: a student. Contoh benar: a teacher.", "<i>the<\/i> untuk benda yang sudah diketahui, bukan untuk pekerjaan umum. Contoh benar: She is a doctor.", "Pekerjaan butuh a/an; tanpa artikel salah. Contoh benar: I am a student. (bukan I am student)"], "tip": "Dengar bunyi pertama: a/e/i/o/u → an."}]}, {"t": "fill", "title": "Isian", "instr": "Ketik jawaban lalu tekan Periksa.", "qs": [{"q": "I ___ from Indonesia.", "ans": ["am"], "show": "<b>am<\/b>", "e": "I → am. Contoh: I am from Indonesia. = Saya dari Indonesia.", "hint": "am / is / are"}, {"q": "Anna ___ a doctor.", "ans": ["is"], "show": "<b>is<\/b>", "e": "Anna = she → is. Contoh: Anna is a doctor. = Anna dokter.", "hint": "am / is / are"}, {"q": "We ___ friends.", "ans": ["are"], "show": "<b>are<\/b>", "e": "we → are. Contoh: We are friends. = Kami berteman.", "hint": "am / is / are"}, {"q": "He is ___ a student. (bukan)", "ans": ["not"], "show": "<b>not<\/b>", "e": "is + not = tidak/bukan. Contoh: He is not a student. = Dia bukan pelajar.", "hint": "1 kata"}, {"q": "___ your name Ben?", "ans": ["is"], "show": "<b>Is<\/b>", "e": "name (it) → is; pertanyaan: Is your name Ben? Contoh: Is your name Ben? — Yes, it is.", "hint": "am / is / are"}, {"q": "Tulis bentuk singkat dari “She is”.", "ans": ["she's", "shes"], "show": "<b>She's<\/b>", "e": "She is → She's (lisan dan chat). Contoh: She's a doctor. = Dia dokter.", "hint": "dengan apostrof"}]}]}, {"id": "writing", "label": "3 · Writing", "blocks": [{"t": "writing", "title": "Writing: Introduce yourself", "level": "A1: 3 sampai 5 kalimat", "prompt": "Write 3 to 5 sentences to introduce yourself: your name (My name is …), your country (I am from …), your city (I live in …), your job (I am a student / teacher / doctor …), and one sentence about a friend (My friend … is …). Start every sentence with a capital letter and end it with a full stop.", "placeholder": "My name is …", "checks": [{"label": "3 sampai 5 kalimat", "kind": "sent", "min": 3, "max": 5}, {"label": "Memakai My name is / I am / I'm", "kind": "re", "re": "my name is|\\bI am\\b|\\bI'm\\b"}, {"label": "Ada asal: from", "kind": "re", "re": "\\bfrom\\b"}, {"label": "Ada tempat tinggal: live", "kind": "re", "re": "\\blive\\b"}, {"label": "Ada pekerjaan: student / teacher / doctor / work", "kind": "re", "re": "student|teacher|doctor|\\bwork"}, {"label": "Tiap kalimat diawali huruf kapital", "kind": "cap"}, {"label": "Diakhiri tanda baca . ! ?", "kind": "end"}], "model": "My name is Anna. I am from Indonesia. I live in Jakarta. I am a student. My friend Ben is a teacher.<br><span class=\"tr\" lang=\"id\">Nama saya Anna. Saya dari Indonesia. Saya tinggal di Jakarta. Saya pelajar. Temanku Ben adalah guru.<\/span>", "rubric": ["Content (2): nama, negara, kota, pekerjaan, teman.", "Grammar (2): am/is/are, my/his/her, a/an benar.", "Vocabulary (1): memakai kata dari kelas hari ini.", "Mechanics (1): huruf kapital dan tanda titik."], "copy": "Level: A1 (Inggris, Fase 1)\nKelas: Grammar+Writing 3, Senin 30 November 2026\nSoal: Write 3 to 5 sentences to introduce yourself: your name (My name is …), your country (I am from …), your city (I live in …), your job (I am a student / teacher / doctor …), and one sentence about a friend (My friend … is …). Start every sentence with a capital letter and end it with a full stop.\n\nMy answer:\n<span class=\"g\"><span class=\"c\"><span class=\"h\">A<\/span><span class=\"p\">&nbsp;<\/span><\/span><span class=\"c\"><span class=\"h\">N<\/span><span class=\"p\">&nbsp;<\/span><\/span><span class=\"c\"><span class=\"h\">S<\/span><span class=\"p\">&nbsp;<\/span><\/span><span class=\"c\"><span class=\"h\">W<\/span><span class=\"p\">&nbsp;<\/span><\/span><span class=\"c\"><span class=\"h\">E<\/span><span class=\"p\">&nbsp;<\/span><\/span><span class=\"c\"><span class=\"h\">R<\/span><span class=\"p\">&nbsp;<\/span><\/span><\/span>\n\nTolong koreksi tulisan saya: tunjukkan kesalahan dan alasannya (dalam bahasa Indonesia santai), beri versi perbaikan, skor per kriteria (content, grammar: am/is/are, my/your/his/her, a/an, vocabulary, capital letters and full stops), dan 3 catatan prioritas untuk latihan berikutnya."}]}]}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var LET='ABCD';
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var main=document.getElementById('main'),tabsEl=document.getElementById('tabs');
+var totals={}, scores={}, sumEl=document.getElementById('sumscore');
+function updSum(){var a=0,b=0;Object.keys(totals).forEach(function(k){a+=scores[k]||0;b+=totals[k]});sumEl.textContent='Skor total '+a+' dari '+b}
+function norm(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[\s。，、！？,.!?~'’"“”]+/g,'')}
+function mcq(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q+'</span></p>';
+    var os=el('div','opts');os.style.paddingLeft='0';
+    q.opts.forEach(function(o,i){var bt=el('button','o','<span class="L">'+LET[i]+'</span><span class="ot">'+o+'</span>');bt.type='button';os.appendChild(bt)});
+    qb.appendChild(os);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    os.querySelectorAll('.o').forEach(function(bt,i){bt.addEventListener('click',function(){
+      if(done)return;done=true;dn++;
+      var ok=(i===q.ans);if(ok){sc++;scores[key]=sc}
+      os.children[q.ans].classList.add('good');
+      var h='';
+      if(ok){res.textContent='Benar. Jawaban: '+LET[q.ans]+'.';res.className='res good';
+        h+='<div class="blk"><p class="pill">Kenapa benar</p><p>'+q.why[q.ans]+'</p></div>';
+      }else{os.children[i].classList.add('bad');res.textContent='Kurang tepat. Jawaban yang benar: '+LET[q.ans]+'.';res.className='res bad';
+        h+='<div class="blk"><p class="pill">Kenapa pilihanmu salah ('+LET[i]+')</p><p>'+q.why[i]+'</p></div>';
+        h+='<div class="blk"><p class="pill">Jawaban benar ('+LET[q.ans]+')</p><p>'+q.why[q.ans]+'</p></div>';
+      }
+      if(q.tip)h+='<div class="blk"><p class="pill">Tip</p><p>'+q.tip+'</p></div>';
+      h+='<details class="det"><summary>Alasan semua opsi</summary><ul>'+q.why.map(function(w,k){return '<li><b>'+LET[k]+'.</b> '+w+'</li>'}).join('')+'</ul></details>';
+      qa.innerHTML=h;qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    })});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){mcq(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function fill(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  if(b.bank)card.appendChild(el('div','bank',b.bank.map(function(w){return '<span>'+w+'</span>'}).join('')));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q.replace(/___/g,'<span class="blank"></span>')+(q.hint?' <span class="ir">('+q.hint+')</span>':'')+'</span></p>';
+    var row=el('div','fillrow');
+    var inp=el('input');inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','none');inp.setAttribute('aria-label','Jawaban soal '+(qi+1));
+    var bt=el('button','btn','Periksa');bt.type='button';
+    row.appendChild(inp);row.appendChild(bt);qb.appendChild(row);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    function check(){
+      if(done)return;if(!inp.value.trim()){res.textContent='Isi jawabannya dulu.';return}
+      done=true;dn++;
+      var ok=q.ans.some(function(a){return norm(a)===norm(inp.value)});
+      if(ok){sc++;scores[key]=sc;res.textContent='Benar.';res.className='res good';inp.className='good'}
+      else{res.textContent='Belum tepat. Jawaban: '+q.ans[0];res.className='res bad';inp.className='bad'}
+      inp.disabled=true;bt.disabled=true;
+      qa.innerHTML='<div class="blk"><p class="pill">Jawaban benar</p><p>'+q.show+'</p></div><div class="blk"><p class="pill">Alasan dan contoh</p><p>'+q.e+'</p></div>'+(ok?'':'<div class="blk"><p class="pill">Tip</p><p>'+(q.tip||'Baca lagi catatan pola di tab sebelumnya, lalu coba ulang.')+'</p></div>');
+      qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    }
+    bt.addEventListener('click',check);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){fill(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function pron(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  var chk=null;
+  (b.items||[]).forEach(function(it){
+    var r=el('div','prow');
+    r.innerHTML='<div class="top"><span class="pw">'+it.w+'</span><span class="ir">'+it.m+'</span></div>'+(it.n?'<p class="cn">'+it.n+'</p>':'')+
+      '<audio controls preload="metadata" src="'+it.a+'"></audio><a class="dl" href="'+it.a+'" download>Unduh mp3</a>';
+    card.appendChild(r);
+  });
+  if(b.check){
+    card.appendChild(el('h3',null,'Daftar periksa pelafalan (dicentang sendiri)'));
+    card.appendChild(el('p','instr','Ini penilaian mandiri, bukan penilaian suara otomatis. Dengarkan, tirukan dengan suara keras, lalu centang yang sudah terasa pas.'));
+    chk=el('div','chk');
+    b.check.forEach(function(t,i){var l=el('label',null,'<input type="checkbox"><span>'+t+'</span>');chk.appendChild(l)});
+    card.appendChild(chk);
+    var cnt=el('p','score','0 dari '+b.check.length+' tercentang');
+    chk.addEventListener('change',function(){cnt.textContent=chk.querySelectorAll('input:checked').length+' dari '+b.check.length+' tercentang'});
+    card.appendChild(cnt);
+  }
+}
+function writing(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  card.appendChild(el('div','blk','<p class="pill">Tingkat</p><p>'+b.level+'</p>'));
+  card.appendChild(el('div','blk','<p class="pill">Soal</p><p>'+b.prompt+'</p>'));
+  var ta=el('textarea','wr');ta.setAttribute('aria-label','Tulisanmu');ta.placeholder=b.placeholder||'Tulis di sini...';card.appendChild(ta);
+  var cnt=el('p','sub','');card.appendChild(cnt);
+  card.appendChild(el('p','pill','Cek mandiri otomatis (hanya memeriksa hal yang bisa dihitung)'));
+  var ul=el('ul','ck');b.checks.forEach(function(c){ul.appendChild(el('li',null,c.label))});card.appendChild(ul);
+  function sentences(t){return (t.match(/[^.!?。！？]+[.!?。！？]+|[^.!?。！？]+$/g)||[]).filter(function(x){return x.trim()}).length}
+  function words(t){return (t.trim().match(/\S+/g)||[]).length}
+  function run(){
+    var t=ta.value;cnt.textContent=sentences(t)+' kalimat · '+words(t)+' kata · '+t.length+' karakter';
+    b.checks.forEach(function(c,i){
+      var ok=false;
+      if(c.kind==='sent')ok=sentences(t)>=c.min&&sentences(t)<=c.max;
+      else if(c.kind==='re')ok=new RegExp(c.re,'i').test(t);
+      else if(c.kind==='cap'){var ss=(t.match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim()}).filter(Boolean);ok=ss.length>0&&ss.every(function(x){return /^[A-Z]/.test(x)})}
+      else if(c.kind==='end')ok=/[.!?。！？]\s*$/.test(t.trim());
+      var li=ul.children[i];li.className=t.trim()?(ok?'ok':'no'):'';
+    });
+  }
+  ta.addEventListener('input',run);run();
+  var inst=el('div','summary','<b>Koreksi oleh Claude.</b> Halaman ini tidak bisa mengoreksi tulisan bebas. Tekan tombol di bawah, lalu tempel hasilnya di Project khusus (mis. “Koreksi Writing”) di aplikasi Claude. Claude akan membalas dengan kesalahan beserta alasan, versi perbaikan, skor per kriteria, dan 3 catatan prioritas.');
+  card.appendChild(inst);
+  var cb=el('button','btn','Salin untuk dikoreksi Claude');cb.type='button';
+  var msg=el('p','sub','');msg.setAttribute('aria-live','polite');
+  cb.addEventListener('click',function(){
+    var txt=b.copy.replace('{{ANSWER}}',ta.value.trim()||'(belum ditulis)');
+    function ok(){msg.textContent='Tersalin. Tempel di Project koreksi Writing.'}
+    function fb(){var t=el('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){msg.textContent='Gagal menyalin. Blok teksnya manual.'}document.body.removeChild(t)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb)}else{fb()}
+  });
+  card.appendChild(cb);card.appendChild(msg);
+  var det=el('details','det','<summary>Contoh jawaban model dan rubrik</summary>'+'<div class="mdl" style="margin-top:8px">'+b.model+'</div><div class="blk" style="margin-top:8px"><p class="pill">Rubrik</p><ul>'+b.rubric.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul></div>');
+  card.appendChild(det);
+}
+var tabs=D.tabs;
+tabs.forEach(function(t){
+  var a=el('a',null,t.label);a.href='#'+t.id;a.setAttribute('data-t',t.id);tabsEl.querySelector('.grp').appendChild(a);
+  var pack=el('section','pack');pack.id=t.id;main.appendChild(pack);
+  t.blocks.forEach(function(b,bi){
+    var card=el('div','card');pack.appendChild(card);
+    var key=t.id+'-'+bi;
+    if(b.t==='html')card.innerHTML=b.html;
+    else if(b.t==='mcq')mcq(card,b,key);
+    else if(b.t==='fill')fill(card,b,key);
+    else if(b.t==='pron')pron(card,b);
+    else if(b.t==='writing')writing(card,b);
+  });
+});
+var packs=document.querySelectorAll('.pack'),ta=document.querySelectorAll('#tabs a');
+function show(sc){var id=(location.hash||'').replace('#','');var ok=false;packs.forEach(function(p){if(p.id===id)ok=true});if(!ok)id=tabs[0].id;
+  packs.forEach(function(p){p.hidden=(p.id!==id)});ta.forEach(function(a){if(a.getAttribute('data-t')===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sc)window.scrollTo(0,0)}
+window.addEventListener('hashchange',function(){show(true)});show(false);
+document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){
+  var c=b.getAttribute('data-tog');var on=document.body.classList.toggle(c);
+  b.setAttribute('aria-pressed',on?'false':'true');b.textContent=b.getAttribute('data-l')+': '+(on?'Off':'On');});});
+updSum();
+})();
+</script>
+</body>
+</html>
