@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Reading 2 · Inggris A1</title>
+<style>
+:root{--bg:#E8F0FC;--surface:#fff;--soft:#F3F7FE;--line:#D5E0F2;--ink:#1C2540;--muted:#5B6785;--head:#1C3275;--gold:#F5A623;--goldsoft:#FFF4DC;--good:#157A3E;--goodbg:#E3F5EA;--bad:#B3261E;--badbg:#FCE8E6;--focus:#2D4FA8}
+@media (prefers-color-scheme:dark){:root{--bg:#10162B;--surface:#1A2240;--soft:#212B4F;--line:#2E3A66;--ink:#E8ECF8;--muted:#9AA6C9;--head:#BCCBFF;--gold:#F5A623;--goldsoft:#3A3020;--good:#6FD39A;--goodbg:#173626;--bad:#FF9A92;--badbg:#3E1E22;--focus:#7E9BFF}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.55;font-size:16px}
+header{padding:20px 16px 8px;max-width:760px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.35rem;color:var(--head)}
+.sub{margin:0;color:var(--muted);font-size:.9rem}
+.passage{overflow-wrap:anywhere;font-size:1.02rem;line-height:1.85;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.pane.f .passage{line-height:2.4}
+.ro,.tr{font-size:.92rem;line-height:1.7;color:var(--muted);margin:8px 0 0;padding:10px 12px;border-left:3px solid var(--gold);background:var(--soft);border-radius:0 10px 10px 0}
+body.no-tr .tr,body.no-tr .pi{display:none}
+body.no-ro .ro{display:none}
+.rd-set{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.rd-set .rd-toggle{margin:0}
+.rd-set .lb{font-size:.8rem;color:var(--muted);align-self:center;margin-right:-2px}
+.why{margin:8px 0 0;padding:8px 10px;background:var(--soft);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;font-size:.92rem}
+.pi{display:block;font-size:.84rem;color:var(--muted);font-style:italic;margin-top:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:760px;margin:0 auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.88rem;cursor:pointer;min-height:40px}
+.tab small{color:var(--muted);margin-right:4px;font-weight:600}
+.tab[aria-selected=true]{background:var(--head);color:#fff;border-color:var(--head)}
+.tab[aria-selected=true] small{color:var(--gold)}
+@media (prefers-color-scheme:dark){.tab[aria-selected=true]{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}.tab[aria-selected=true] small{color:#1a1a1a}}
+main{max-width:760px;margin:0 auto;padding:12px 16px 56px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.card h2{margin:0 0 6px;font-size:1.1rem;color:var(--head)}
+.instr{margin:0 0 8px;font-style:italic;color:var(--muted);font-size:.92rem}
+.how{margin:0;font-size:.92rem;padding:8px 10px;background:var(--goldsoft);border-left:4px solid var(--gold);border-radius:6px}
+.score{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);margin:10px 0 0}
+.bar{flex:1;height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:0 10px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.sec{margin:18px 0 6px;font-weight:700;color:var(--head)}
+.exline{font-size:.88rem;color:var(--muted);margin:0 0 8px}
+.exline b{color:var(--head)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px;padding:10px;background:var(--soft);border:1px dashed var(--line);border-radius:10px}
+.chip{padding:3px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.9rem}
+.chip.used{text-decoration:line-through;opacity:.5}
+.q{padding:12px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qn{display:flex;gap:10px;align-items:flex-start}
+.n{flex:0 0 auto;min-width:1.9rem;height:1.9rem;border-radius:50%;background:var(--head);color:#fff;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme:dark){.n{background:var(--gold);color:#1a1a1a}}
+.qt{flex:1;min-width:0;font-size:1rem}
+.blank{display:inline-block;min-width:3.5em;border-bottom:2px dotted var(--muted);margin:0 2px}
+.hint{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:6px;background:var(--goldsoft);border:1px solid var(--gold);font-size:.8rem;font-weight:700;letter-spacing:.04em}
+.row{display:flex;gap:8px;margin:10px 0 0 2.9rem}
+input[type=text]{flex:1;min-width:0;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+input[type=text]:focus,button:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.btn{font:inherit;font-size:.9rem;border:0;border-radius:10px;background:var(--head);color:#fff;padding:0 16px;min-height:44px;cursor:pointer}
+@media (prefers-color-scheme:dark){.btn{background:var(--gold);color:#1a1a1a}}
+.btn.alt{background:var(--soft);color:var(--head);border:1px solid var(--line)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0 2.9rem}
+.opt{font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 12px;min-height:44px;cursor:pointer}
+.opt b{color:var(--muted);margin-right:6px}
+.opt:hover:not(:disabled){border-color:var(--focus)}
+.opt.good,input.good{border-color:var(--good);background:var(--goodbg)}
+.opt.bad,input.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled,input:disabled{cursor:default;opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.res{margin:10px 0 0 2.9rem;padding:10px 12px;border-radius:10px;font-size:.93rem;border-left:4px solid var(--line);background:var(--soft)}
+.res.good{border-left-color:var(--good)}
+.res.bad{border-left-color:var(--bad)}
+.res .v{display:block;font-weight:700;margin-bottom:2px}
+.res.good .v{color:var(--good)}
+.res.bad .v{color:var(--bad)}
+.hide{display:none}
+.shared{margin-top:14px}
+.tipbox{padding:10px 14px;border-left:4px solid var(--gold);background:var(--goldsoft);border-radius:8px;font-size:.93rem}
+.tipbox h3,.shared h3{margin:0 0 6px;font-size:1rem;color:var(--head)}
+.tipbox ul{margin:0;padding-left:18px}
+.tipbox li{margin:3px 0}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--head);color:#fff;font-size:.82rem}
+@media (prefers-color-scheme:dark){th{background:var(--gold);color:#1a1a1a}}
+tbody tr:nth-child(even){background:var(--soft)}
+td:first-child{font-weight:700;color:var(--head)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.done{padding:12px;border-radius:10px;background:var(--goodbg);color:var(--ink);margin-top:14px;font-weight:600}
+
+/* language bar */
+.langs{display:flex;gap:6px;padding:8px 16px 0;max-width:760px;margin:0 auto}
+.lang{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 6px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;min-height:40px}
+.lang[aria-pressed=true]{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
+.tab.hide{display:none}
+/* stacked foreign text over reading */
+.g{display:inline-block;white-space:nowrap;margin-block:3px;vertical-align:top}
+.c{display:inline-flex;flex-direction:column;align-items:center;padding:0 1px;vertical-align:top}
+.h{font-size:1.28em;line-height:1.3}
+.p{font-size:.6em;line-height:1.15;color:var(--muted);font-weight:500}
+.pane.f .qt{font-size:1.02rem}
+.pane.f .exline .h{font-size:1.1em}
+.chip .g{margin-block:0}
+.chip .h{font-size:1.05em}
+.ir{color:var(--muted);font-size:.88em}
+.pack.ja-r .pk{display:none}
+.pack:not(.ja-r) .pr{display:none}
+.rd-toggle{display:inline-flex;gap:0;margin:10px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.rd-toggle button{font:inherit;font-size:.85rem;border:0;background:var(--surface);color:var(--ink);padding:0 14px;min-height:36px;cursor:pointer}
+.rd-toggle button[aria-pressed=true]{background:var(--head);color:#fff}
+@media (prefers-color-scheme:dark){.rd-toggle button[aria-pressed=true]{background:var(--gold);color:#1a1a1a}}
+.opts.one{grid-template-columns:1fr}
+td .g{margin-block:1px}
+.res .g{margin-block:1px}
+
+
+/* writing */
+.wbox{margin:10px 0 0}
+textarea.wa{display:block;width:100%;font:inherit;line-height:1.6;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical;min-height:120px}
+textarea.wa:focus{outline:3px solid var(--focus);outline-offset:1px}
+.pane.f textarea.wa{font-size:1.1rem}
+.wc{margin:6px 2px 0;font-size:.82rem;color:var(--muted)}
+.wc.ok{color:var(--good);font-weight:600}
+.wc.err{color:var(--bad);font-weight:600}
+.wact{margin-top:8px}
+.wres{margin-left:0}
+.wres .mdl{padding:8px 10px;margin:4px 0 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:1rem}
+.pane.f .wres .mdl{font-size:1.02rem}
+.wres .v{margin-top:4px}
+ul.chk{list-style:none;margin:6px 0 0;padding:0}
+ul.chk li{margin:6px 0}
+ul.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:32px}
+ul.chk input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--head)}
+.chs{margin-top:6px;font-size:.85rem;color:var(--muted);font-weight:600}
+.wnote{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+ <h1>Reading 2 · Inggris A1</h1>
+ <p class="sub">Fase 1, Senin 30 November 2026. Tiga teks pendek (perkenalan diri, keluarga, rutinitas harian), tiap teks 5 soal. Tombol Terjemahan On/Off ada di tiap teks; pilihan jawaban tetap dalam bahasa Inggris.</p>
+</header>
+<nav><div class="langs" id="langs"></div><div class="tabs" role="tablist" id="tabs"></div></nav>
+<main id="main"></main>
+<script>
+const DATA_ALL = {"en": [{"id": "r1", "label": "Text 1", "num": "01", "title": "Hello, I&#x27;m Rani (introducing yourself)", "instr": "Hello! My name is Rani. I am 24 years old. I am from Indonesia, and I live in Tangerang. I work in an office. I am an accountant. My office is near my house, so I walk to work.<br><br>I like my job, but I like music more. I play the guitar every weekend.", "how": "Baca perkenalan diri ini, lalu jawab 5 soal. Semua jawaban ada di teks. Formal: <i>My name is Rani.</i> Sehari-hari: <i>I'm Rani.</i>", "tips": ["Baca pertanyaan dulu, lalu cari kata kuncinya di teks (kota, pekerjaan, angka).", "Jawaban A1 hampir selalu ada persis di satu kalimat. Tandai kalimat itu.", "Hati-hati dengan pilihan yang masuk akal tetapi tidak ada di teks.", "Formal vs sehari-hari: <i>I am 24 years old</i> = <i>I'm 24</i>."], "vocab": [["name", "noun", "nama", "My name is Rani."], ["live", "verb", "tinggal", "I live in Tangerang."], ["work", "verb", "bekerja", "I work in an office."], ["accountant", "noun", "akuntan", "She is an accountant."], ["near", "preposition", "dekat", "The office is near my house."], ["walk", "verb", "berjalan kaki", "I walk to work."], ["guitar", "noun", "gitar", "He plays the guitar."], ["weekend", "noun", "akhir pekan", "I rest at the weekend."]], "tr": "Halo! Nama saya Rani. Umur saya 24 tahun. Saya berasal dari Indonesia dan tinggal di Tangerang. Saya bekerja di sebuah kantor. Saya seorang akuntan. Kantor saya dekat rumah, jadi saya berjalan kaki ke tempat kerja.<br><br>Saya suka pekerjaan saya, tetapi saya lebih suka musik. Saya bermain gitar setiap akhir pekan.", "sections": [{"title": "Questions 1 to 5", "items": [{"p": "Where does Rani live?", "pi": "Di mana Rani tinggal?", "o": ["In Jakarta", "In Tangerang", "In Bandung", "In Bali"], "i": 1, "x": ["Jakarta tidak disebut di teks. Teks hanya menyebut Indonesia dan Tangerang. <i>She lives in Jakarta.</i> = Dia tinggal di Jakarta (kalimat benar untuk orang lain).", "Benar: Tangerang.", "Bandung tidak ada di teks. <i>My sister studies in Bandung.</i> = Kakak saya kuliah di Bandung.", "Bali tidak ada di teks. <i>We go to Bali in July.</i> = Kami pergi ke Bali bulan Juli."], "e": "Kalimat kedua: <i>I live in Tangerang.</i> Indonesia adalah negara asalnya (<i>I am from Indonesia</i>), Tangerang kota tempat tinggalnya. <b>Tip:</b> <i>be from</i> = asal, <i>live in</i> = tempat tinggal."}, {"p": "What is Rani's job?", "pi": "Apa pekerjaan Rani?", "o": ["She is a teacher", "She is a musician", "She is an accountant", "She is a student"], "i": 2, "x": ["Teacher (guru) tidak ada di teks. <i>My father is a teacher.</i> = Ayah saya seorang guru.", "Rani bermain gitar untuk hobi, bukan pekerjaan. <i>He is a musician.</i> = Dia seorang musisi.", "Benar: accountant.", "Student (pelajar) tidak ada di teks. <i>I am a student.</i> = Saya seorang pelajar."], "e": "Teks: <i>I am an accountant.</i> Pakai <i>an</i> sebelum bunyi vokal (an accountant, an engineer). <b>Tip:</b> hobi (<i>I play the guitar</i>) berbeda dari pekerjaan (<i>I am an accountant</i>)."}, {"p": "How does Rani go to work?", "pi": "Bagaimana Rani pergi ke tempat kerja?", "o": ["By bus", "By motorbike", "On foot", "By train"], "i": 2, "x": ["Bus tidak disebut. <i>I go to school by bus.</i> = Saya pergi ke sekolah naik bus.", "Motor tidak disebut. <i>He goes to work by motorbike.</i> = Dia berangkat kerja naik motor.", "Benar: on foot (berjalan kaki).", "Kereta tidak disebut. <i>She goes to Jakarta by train.</i> = Dia ke Jakarta naik kereta."], "e": "Teks: <i>I walk to work.</i> <i>On foot</i> artinya berjalan kaki, sama maknanya dengan <i>walk</i>. <b>Tip:</b> kendaraan memakai <i>by</i> (by bus), tetapi jalan kaki memakai <i>on foot</i>."}, {"p": "When does Rani play the guitar?", "pi": "Kapan Rani bermain gitar?", "o": ["Every morning", "Every evening", "Every weekend", "Every day"], "i": 2, "x": ["Pagi tidak disebut. <i>I drink tea every morning.</i> = Saya minum teh setiap pagi.", "Malam tidak disebut. <i>We eat dinner every evening.</i> = Kami makan malam setiap malam.", "Benar: every weekend.", "Teks tidak mengatakan setiap hari. <i>I study English every day.</i> = Saya belajar bahasa Inggris setiap hari."], "e": "Kalimat terakhir: <i>I play the guitar every weekend.</i> <b>Tip:</b> perhatikan kata waktu: <i>every morning / evening / weekend / day</i> menunjukkan seberapa sering."}, {"p": "How old is Rani? Write the number.", "pi": "Berapa umur Rani? Tulis angkanya.", "a": ["24", "twenty-four", "twentyfour", "twenty four"], "ah": "24", "e": "Teks: <i>I am 24 years old.</i> Jawaban <b>24</b> (twenty-four). <b>Tip:</b> umur dikatakan <i>I am 24 years old</i> (formal) atau cukup <i>I'm 24</i> (sehari-hari).", "hint": "Tulis angka atau huruf"}]}]}, {"id": "r2", "label": "Text 2", "num": "02", "title": "My Family (family and jobs)", "instr": "This is my family. There are five people in my family: my father, my mother, my older sister, my younger brother and me. My father is a teacher. He is 52. My mother is a nurse. She works at a hospital.<br><br>My sister, Lina, is a student. She studies at a university in Bandung. My brother, Dimas, is ten years old. He likes football. On Sundays, we eat lunch together at home.", "how": "Teks tentang keluarga. Perhatikan siapa melakukan apa (ayah, ibu, kakak, adik). Formal: <i>There are five people in my family.</i> Sehari-hari: <i>We're a family of five.</i>", "tips": ["Pada teks keluarga, buat daftar kecil: siapa = pekerjaan / kegiatan.", "Angka bisa menjebak: bedakan jumlah orang dan umur.", "Hari dan waktu memakai <i>on</i> (on Sundays), <i>at</i> (at six), <i>in</i> (in the morning).", "Kata ganti: he (laki-laki), she (perempuan), we (kami)."], "vocab": [["family", "noun", "keluarga", "This is my family."], ["nurse", "noun", "perawat", "My mother is a nurse."], ["hospital", "noun", "rumah sakit", "She works at a hospital."], ["student", "noun", "pelajar, mahasiswa", "Lina is a student."], ["university", "noun", "universitas", "She studies at a university."], ["older sister", "noun", "kakak perempuan", "My older sister lives in Bandung."], ["younger brother", "noun", "adik laki-laki", "My younger brother likes football."], ["together", "adverb", "bersama-sama", "We eat together."]], "tr": "Ini keluarga saya. Ada lima orang dalam keluarga saya: ayah, ibu, kakak perempuan, adik laki-laki, dan saya. Ayah saya seorang guru. Ia berumur 52 tahun. Ibu saya seorang perawat. Ia bekerja di rumah sakit.<br><br>Kakak saya, Lina, seorang mahasiswa. Ia kuliah di universitas di Bandung. Adik saya, Dimas, berumur sepuluh tahun. Ia suka sepak bola. Pada hari Minggu, kami makan siang bersama di rumah.", "sections": [{"title": "Questions 6 to 10", "items": [{"p": "How many people are in the family?", "pi": "Berapa orang dalam keluarga itu?", "o": ["Four", "Five", "Six", "Ten"], "i": 1, "x": ["Four (empat) salah: ayah, ibu, kakak, adik, dan penulis berjumlah lima. <i>There are four chairs.</i> = Ada empat kursi.", "Benar: five.", "Six (enam) terlalu banyak; teks menyebut lima orang. <i>There are six eggs.</i> = Ada enam telur.", "Ten adalah umur Dimas, bukan jumlah orang. <i>He is ten years old.</i>"], "e": "Kalimat kedua: <i>There are five people in my family</i>, lalu dirinci: ayah, ibu, kakak, adik, dan saya = 5. <b>Tip:</b> hitung orang yang dirinci, jangan tertukar dengan angka umur."}, {"p": "What is the mother's job?", "pi": "Apa pekerjaan ibu?", "o": ["She is a teacher", "She is a nurse", "She is a student", "She is an accountant"], "i": 1, "x": ["Teacher adalah pekerjaan ayah. <i>My father is a teacher.</i>", "Benar: nurse (perawat).", "Student adalah Lina, kakaknya. <i>Lina is a student.</i>", "Accountant tidak ada di teks. <i>Rani is an accountant.</i> (teks lain)."], "e": "Teks: <i>My mother is a nurse. She works at a hospital.</i> <b>Tip:</b> <i>He/She is a ...</i> dipakai untuk menyebut pekerjaan; kalimat berikutnya biasanya menambah tempat kerja."}, {"p": "Where does Lina study?", "pi": "Di mana Lina kuliah?", "o": ["At a school in Jakarta", "At a hospital", "At a university in Bandung", "At home"], "i": 2, "x": ["School (sekolah) di Jakarta tidak ada di teks. Lina kuliah di universitas. <i>My brother goes to school.</i>", "Hospital adalah tempat kerja ibu. <i>My mother works at a hospital.</i>", "Benar: university in Bandung.", "Home (rumah) adalah tempat makan siang bersama hari Minggu, bukan tempat kuliah."], "e": "Teks: <i>She studies at a university in Bandung.</i> <b>Tip:</b> <i>study at + tempat</i> = belajar/kuliah di tempat itu.", "w": 1}, {"p": "What does Dimas like?", "pi": "Apa yang disukai Dimas?", "o": ["Music", "Books", "Cooking", "Football"], "i": 3, "x": ["Music disukai Rani di teks 1, bukan Dimas. <i>She likes music.</i>", "Books tidak disebut. <i>I like books.</i> = Saya suka buku.", "Cooking tidak disebut. <i>My mother likes cooking.</i> (contoh lain).", "Benar: football."], "e": "Teks: <i>He likes football.</i> <b>Tip:</b> <i>like + kata benda</i> = menyukai sesuatu (I like tea, he likes football)."}, {"p": "When does the family eat lunch together? Write two words or one word from the text.", "pi": "Kapan keluarga makan siang bersama? Tulis jawaban dari teks.", "a": ["on sundays", "sundays", "sunday", "on sunday"], "ah": "on sundays", "e": "Teks: <i>On Sundays, we eat lunch together at home.</i> Jawaban <b>on Sundays</b>. <b>Tip:</b> hari dengan <i>on</i> (on Monday, on Sundays); <i>Sundays</i> jamak = setiap hari Minggu.", "hint": "Jawab dengan hari"}]}]}, {"id": "r3", "label": "Text 3", "num": "03", "title": "Sam&#x27;s Day (daily routine and time)", "instr": "Sam gets up at six o&#x27;clock every morning. He takes a shower and has breakfast at half past six. He usually eats rice and eggs and drinks tea. Then he takes the train to school at seven. The train ride takes thirty minutes.<br><br>School starts at eight and finishes at three. After school, Sam plays basketball with his friends for one hour. He goes home at five and does his homework. He has dinner with his family at seven and goes to bed at ten.", "how": "Teks tentang rutinitas harian. Perhatikan jam dan urutan kegiatan. Formal: <i>half past six</i> (6.30). Sehari-hari: <i>six thirty</i>.", "tips": ["Pada rutinitas, buat garis waktu: 6.00 bangun, 6.30 sarapan, 7.00 kereta, 8.00 sekolah...", "Kata urutan: <i>then, after, before, at last</i>.", "Jam: <i>at six</i> (6.00), <i>half past six</i> (6.30), <i>at seven o'clock</i>.", "Kegiatan rutin memakai simple present: he <b>gets</b>, he <b>plays</b> (huruf -s untuk he/she/it)."], "vocab": [["get up", "verb phrase", "bangun (dari tidur)", "I get up at six."], ["breakfast", "noun", "sarapan", "He has breakfast at home."], ["usually", "adverb", "biasanya", "He usually drinks tea."], ["train", "noun", "kereta", "He takes the train."], ["finish", "verb", "selesai", "School finishes at three."], ["homework", "noun", "pekerjaan rumah", "She does her homework."], ["dinner", "noun", "makan malam", "We have dinner at seven."], ["go to bed", "verb phrase", "pergi tidur", "I go to bed at ten."]], "tr": "Sam bangun pukul enam setiap pagi. Ia mandi dan sarapan pukul setengah tujuh. Ia biasanya makan nasi dan telur dan minum teh. Lalu ia naik kereta ke sekolah pukul tujuh. Perjalanan kereta memakan waktu tiga puluh menit.<br><br>Sekolah mulai pukul delapan dan selesai pukul tiga. Setelah sekolah, Sam bermain basket dengan teman-temannya selama satu jam. Ia pulang pukul lima dan mengerjakan PR. Ia makan malam bersama keluarganya pukul tujuh dan tidur pukul sepuluh.", "sections": [{"title": "Questions 11 to 15", "items": [{"p": "What time does Sam get up?", "pi": "Pukul berapa Sam bangun?", "o": ["At five o'clock", "At six o'clock", "At seven o'clock", "At eight o'clock"], "i": 1, "x": ["Five tidak ada di teks. Pukul lima Sam sudah pulang sekolah. <i>He goes home at five.</i>", "Benar: six o'clock.", "Seven adalah waktu naik kereta dan makan malam, bukan bangun. <i>He takes the train at seven.</i>", "Eight adalah jam sekolah mulai. <i>School starts at eight.</i>"], "e": "Kalimat pertama: <i>Sam gets up at six o'clock every morning.</i> <b>Tip:</b> tiap kegiatan punya jam sendiri; cari kegiatan yang ditanyakan (get up), baru baca jamnya."}, {"p": "How does Sam go to school?", "pi": "Bagaimana Sam pergi ke sekolah?", "o": ["By bus", "By train", "By motorbike", "On foot"], "i": 1, "x": ["Bus tidak disebut. <i>I go to work by bus.</i>", "Benar: by train.", "Motor tidak disebut. <i>My uncle goes by motorbike.</i>", "Berjalan kaki tidak disebut untuk Sam (itu cara Rani di teks 1). <i>Rani walks to work.</i>"], "e": "Teks: <i>he takes the train to school at seven.</i> <b>Tip:</b> <i>take the train</i> sama dengan <i>go by train</i>."}, {"p": "When does school finish?", "pi": "Kapan sekolah selesai?", "o": ["At two o'clock", "At three o'clock", "At four o'clock", "At five o'clock"], "i": 1, "x": ["Two tidak ada di teks. <i>The class starts at two.</i> (contoh lain).", "Benar: three o'clock.", "Four tidak ada di teks. <i>The shop closes at four.</i>", "Five adalah jam Sam pulang ke rumah, setelah main basket."], "e": "Teks: <i>School starts at eight and finishes at three.</i> <b>Tip:</b> <i>start</i> = mulai, <i>finish</i> = selesai; keduanya sering muncul pada satu kalimat."}, {"p": "What does Sam do after school?", "pi": "Apa yang Sam lakukan setelah sekolah?", "o": ["He goes to bed", "He plays basketball", "He has dinner", "He takes a shower"], "i": 1, "x": ["Tidur pukul sepuluh malam, jauh sesudahnya.", "Benar: plays basketball.", "Makan malam pukul tujuh, setelah pulang dan mengerjakan PR.", "Mandi dilakukan pagi hari sebelum sarapan."], "e": "Teks: <i>After school, Sam plays basketball with his friends for one hour.</i> <b>Tip:</b> kata <i>after</i> (setelah) dan <i>then</i> (lalu) menandai urutan kejadian."}, {"p": "What time does Sam go to bed? Write the number.", "pi": "Pukul berapa Sam tidur? Tulis angkanya.", "a": ["10", "ten", "10oclock", "10o'clock", "teno'clock", "tenoclock", "10pm", "ten pm", "10:00", "22:00"], "ah": "10", "e": "Teks: <i>goes to bed at ten.</i> Jawaban <b>10</b> (ten o'clock). <b>Tip:</b> <i>at + jam</i> (at ten); <i>o'clock</i> dipakai untuk jam tepat (ten o'clock = 10.00).", "hint": "Tulis jam, mis. 10"}]}]}]};
+</script>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var tabsEl=$('#tabs'),langsEl=$('#langs'),main=$('#main');
+var LANGS=[['en','English']];langsEl.style.display='none';
+var state={},lastTab={};
+var SET={tr:true,ro:true};
+try{var sv=JSON.parse(localStorage.getItem('rd-set')||'{}');if(sv.tr===false)SET.tr=false;if(sv.ro===false)SET.ro=false}catch(e){}
+function applySet(){document.body.classList.toggle('no-tr',!SET.tr);document.body.classList.toggle('no-ro',!SET.ro);
+  document.querySelectorAll('.rd-set [data-k]').forEach(function(b){b.setAttribute('aria-pressed',String(SET[b.dataset.k]===(b.dataset.v==='1')))})}
+function onoff(label,k){
+  var w=el('div','rd-toggle');w.setAttribute('role','group');w.setAttribute('aria-label',label);
+  [['On','1'],['Off','0']].forEach(function(p){
+    var b=el('button',null,label+' '+p[0]);b.type='button';b.dataset.k=k;b.dataset.v=p[1];
+    b.addEventListener('click',function(){SET[k]=p[1]==='1';try{localStorage.setItem('rd-set',JSON.stringify(SET))}catch(e){}applySet()});
+    w.appendChild(b)});
+  return w}
+
+function norm(s){return String(s).toLowerCase().replace(/[\s。，、！？,.!?~〜「」]+/g,'')}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function blankify(p){return p.replace(/___/g,'<span class="blank"></span>')}
+function total(t){var n=0;t.sections.forEach(function(s){s.items.forEach(function(it){if(!it.wr)n++})});return n}
+function wtotal(t){var n=0;t.sections.forEach(function(s){s.items.forEach(function(it){if(it.wr)n++})});return n}
+
+LANGS.forEach(function(L){
+  var lang=L[0];
+  var lb=el('button','lang',L[1]);lb.type='button';lb.dataset.lang=lang;lb.setAttribute('aria-pressed','false');
+  lb.addEventListener('click',function(){location.hash='#'+lang+'-'+lastTab[lang]});
+  langsEl.appendChild(lb);
+  lastTab[lang]=DATA_ALL[lang][0].id;
+  DATA_ALL[lang].forEach(function(t){
+    var key=lang+'-'+t.id;
+    state[key]={n:0,ok:0,w:0};
+    var b=el('button','tab hide','<small>'+t.num+'</small>'+t.label);
+    b.type='button';b.setAttribute('role','tab');b.id='tab-'+key;b.dataset.lang=lang;
+    b.addEventListener('click',function(){location.hash='#'+key});
+    tabsEl.appendChild(b);
+    var pane=el('section','pane hide'+(lang!=='en'?' f':'')+(lang==='ja'?' pack':''));
+    pane.id='p-'+key;pane.setAttribute('role','tabpanel');
+    main.appendChild(pane);
+    build(lang,t,pane);
+  });
+});
+
+function build(lang,t,pane){
+  var key=lang+'-'+t.id;
+  pane.innerHTML='';
+  state[key]={n:0,ok:0,w:0};
+  var head=el('div','card');
+  head.innerHTML='<h2>'+t.num+'. '+t.title+'</h2><p class="how">'+t.how+'</p><p class="passage">'+t.instr+'</p>'+(t.ro?'<p class="ro"><b>Romaji:</b> '+t.ro+'</p>':'')+(t.tr?'<p class="tr"><b>Bahasa Indonesia:</b><br>'+t.tr+'</p>':'');
+  var set=el('div','rd-set');
+  if(lang==='ja'){
+    var tg=el('div','rd-toggle');
+    var kb=el('button',null,'Kana');kb.type='button';kb.dataset.m='k';
+    var rb=el('button',null,'Romaji');rb.type='button';rb.dataset.m='r';
+    function sync(){var r=pane.classList.contains('ja-r');kb.setAttribute('aria-pressed',r?'false':'true');rb.setAttribute('aria-pressed',r?'true':'false')}
+    kb.addEventListener('click',function(){pane.classList.remove('ja-r');sync()});
+    rb.addEventListener('click',function(){pane.classList.add('ja-r');sync()});
+    tg.appendChild(kb);tg.appendChild(rb);sync();set.appendChild(tg);
+  }
+  set.appendChild(onoff('Terjemahan','tr'));
+  if(lang==='ja')set.appendChild(onoff('Romaji bawah','ro'));
+  head.querySelector('.how').insertAdjacentElement('afterend',set);
+  head.insertAdjacentHTML('beforeend','<div class="score"><span class="sc">Skor 0/'+total(t)+'</span><span class="bar"><i></i></span><span class="pr2">0 soal</span></div>');
+  pane.appendChild(head);
+  var qc=el('div','card');
+  var k=0;
+  t.sections.forEach(function(s){
+    if(s.title)qc.appendChild(el('div','sec',s.title));
+    if(s.ex)qc.appendChild(el('p','exline','Contoh: <b>'+s.ex+'</b>'));
+    var bank=null;
+    if(s.bank){
+      bank=el('div','bank');
+      s.bank.forEach(function(w){
+        var c=el('span','chip');
+        if(typeof w==='string'){c.textContent=w;c.dataset.w=w}else{c.innerHTML=w.h;c.dataset.w=w.w}
+        bank.appendChild(c);
+      });
+      qc.appendChild(bank);
+    }
+    s.items.forEach(function(it){k++;qc.appendChild(question(key,t,it,k,bank))});
+  });
+  pane.appendChild(qc);
+  var shared=el('div','shared hide');
+  shared.innerHTML='<div class="card"><div class="tipbox"><h3>Tips membaca</h3><ul>'+t.tips.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div>'+
+   '<div class="card"><h3>Kata penting</h3><div class="tw"><table><thead><tr><th>Kata</th><th>Jenis</th><th>Arti</th><th>Contoh</th></tr></thead><tbody>'+
+   t.vocab.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+  pane.appendChild(shared);
+  var act=el('div','actions');
+  var show=el('button','btn alt','Lihat tips & kata penting');show.type='button';
+  show.addEventListener('click',function(){shared.classList.remove('hide');show.classList.add('hide')});
+  var reset=el('button','btn alt','Ulangi teks ini');reset.type='button';
+  reset.addEventListener('click',function(){build(lang,t,pane);window.scrollTo({top:0})});
+  act.appendChild(show);act.appendChild(reset);pane.appendChild(act);
+  pane._shared=shared;pane._show=show;pane._head=head;
+}
+
+
+function question(key,t,it,num,bank){
+  if(it.wr)return writing(key,t,it,num);
+  var q=el('div','q');
+  var top=el('div','qn');
+  top.appendChild(el('span','n',String(num)));
+  top.appendChild(el('div','qt',blankify(it.p)+(it.pi?'<span class="pi">'+it.pi+'</span>':'')+(it.hint?'<span class="hint">'+it.hint+'</span>':'')));
+  q.appendChild(top);
+  var res=el('div','res hide');res.setAttribute('aria-live','polite');
+  function finish(ok,msg,pick){
+    res.className='res '+(ok?'good':'bad');
+    res.innerHTML='<span class="v">'+(ok?'Benar':'Belum tepat')+(msg||'')+'</span>'+((!ok&&it.x&&pick>=0)?'<div class="why"><b>Kenapa pilihanmu ('+'ABCD'[pick]+') belum tepat:</b> '+it.x[pick]+'</div>':'')+'<div class="why"><b>'+(ok?'Alasan':'Jawaban benar dan alasannya')+':</b> '+it.e+'</div>';
+    q.appendChild(res);
+    var st=state[key];st.n++;if(ok)st.ok++;
+    update(key,t);
+  }
+  if(it.o){
+    var wrap=el('div','opts'+(it.w?' one':''));
+    it.o.forEach(function(html,i){
+      var b=el('button','opt','<b>'+'ABCD'[i]+'.</b>'+html);b.type='button';
+      b.addEventListener('click',function(){
+        wrap.querySelectorAll('button').forEach(function(x){x.disabled=true});
+        var ok=(i===it.i);
+        b.classList.add(ok?'good':'bad');
+        if(!ok)wrap.children[it.i].classList.add('good');
+        finish(ok,ok?'':' — jawaban: '+'ABCD'[it.i]+'. '+it.o[it.i],i);
+      });
+      wrap.appendChild(b);
+    });
+    q.appendChild(wrap);
+  }else{
+    var row=el('div','row');
+    var inp=el('input');inp.type='text';inp.setAttribute('aria-label','Jawaban nomor '+num);
+    inp.autocomplete='off';inp.autocapitalize='off';inp.spellcheck=false;
+    var btn=el('button','btn','Periksa');btn.type='button';
+    function check(){
+      var v=norm(inp.value);if(!v)return;
+      var ok=it.a.some(function(a){return norm(a)===v});
+      inp.disabled=true;btn.disabled=true;inp.classList.add(ok?'good':'bad');
+      if(ok&&bank){var bk=it.bk||it.a[0];bank.querySelectorAll('.chip').forEach(function(c){if(c.dataset.w===bk)c.classList.add('used')})}
+      finish(ok,ok?'':' — jawaban: '+(it.ah||it.a[0]),-1);
+    }
+    btn.addEventListener('click',check);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+    row.appendChild(inp);row.appendChild(btn);q.appendChild(row);
+  }
+  return q;
+}
+
+
+function writing(key,t,it,num){
+  var lang=key.slice(0,2),unit=lang==='en'?'kata':'karakter';
+  var q=el('div','q wq'),top=el('div','qn');
+  top.appendChild(el('span','n',String(num)));
+  top.appendChild(el('div','qt',it.p));
+  q.appendChild(top);
+  var ta=el('textarea','wa');ta.rows=5;ta.lang=lang==='en'?'en':(lang==='zh'?'zh-CN':'ja');
+  ta.setAttribute('aria-label','Tulisan nomor '+num);ta.autocomplete='off';
+  ta.placeholder=lang==='en'?'Write here...':(lang==='zh'?'在这里写…':'ここに書いてください…');
+  if(lang!=='en'){ta.spellcheck=false}
+  var cnt=el('div','wc','0 '+unit+' · target minimal '+it.min);
+  cnt.setAttribute('aria-live','polite');
+  var btn=el('button','btn','Lihat jawaban contoh');btn.type='button';
+  var wrap=el('div','wbox');wrap.appendChild(ta);wrap.appendChild(cnt);
+  var brow=el('div','wact');brow.appendChild(btn);wrap.appendChild(brow);
+  q.appendChild(wrap);
+  function count(){var v=ta.value.trim();return lang==='en'?(v?v.split(/\s+/).length:0):v.replace(/\s+/g,'').length}
+  function showCount(){var n=count();cnt.className='wc'+(n>=it.min?' ok':'');cnt.textContent=n+' '+unit+' · target minimal '+it.min}
+  ta.addEventListener('input',showCount);
+  btn.addEventListener('click',function(){
+    if(!ta.value.trim()){cnt.className='wc err';cnt.textContent='Tulis dulu jawabanmu, baru lihat jawaban contoh.';ta.focus();return}
+    btn.disabled=true;btn.classList.add('hide');showCount();
+    var res=el('div','res good wres');
+    var h='<span class="v">Jawaban contoh</span><div class="mdl">'+it.m+'</div>'+
+      '<span class="v">Cek tulisanmu</span><ul class="chk">'+it.c.map(function(x,i){return '<li><label><input type="checkbox" data-i="'+i+'"><span>'+x+'</span></label></li>'}).join('')+'</ul>'+
+      '<div class="chs">Terpenuhi 0/'+it.c.length+'</div>';
+    if(it.e)h+='<div class="wnote">'+it.e+'</div>';
+    res.innerHTML=h;q.appendChild(res);
+    res.addEventListener('change',function(){
+      var c=res.querySelectorAll('input:checked').length;
+      res.querySelector('.chs').textContent='Terpenuhi '+c+'/'+it.c.length;
+    });
+    state[key].w++;update(key,t);
+  });
+  return q;
+}
+
+function update(key,t){
+  var pane=$('#p-'+key),st=state[key],tot=total(t),wt=wtotal(t);
+  $('.sc',pane).textContent='Skor '+st.ok+'/'+tot;
+  $('.pr2',pane).textContent=st.n+'/'+tot+' soal'+(wt?' · tulisan '+st.w+'/'+wt:'');
+  $('.bar i',pane).style.width=((st.n+st.w)/(tot+wt)*100)+'%';
+  if(st.n===tot&&st.w===wt){
+    if(!$('.done',pane)){pane._head.appendChild(el('div','done','Selesai. Skor soal '+st.ok+' dari '+tot+', dan '+wt+' tulisan. Tips dan kata penting ada di bawah.'))}
+    pane._shared.classList.remove('hide');pane._show.classList.add('hide');
+  }
+}
+
+function route(){
+  var h=(location.hash||'').replace('#','');
+  var lang='en',id=null,m=h.match(/^(en|zh|ja)-(.+)$/);
+  if(m){lang=m[1];id=m[2]}else if(h){id=h}
+  if(!DATA_ALL[lang].some(function(t){return t.id===id}))id=lastTab[lang];
+  lastTab[lang]=id;
+  LANGS.forEach(function(L){
+    DATA_ALL[L[0]].forEach(function(t){
+      var key=L[0]+'-'+t.id,on=(L[0]===lang&&t.id===id);
+      $('#p-'+key).classList.toggle('hide',!on);
+      var b=$('#tab-'+key);
+      b.classList.toggle('hide',L[0]!==lang);
+      b.setAttribute('aria-selected',on?'true':'false');
+      if(on&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'center'});
+    });
+  });
+  langsEl.querySelectorAll('.lang').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false')});
+  window.scrollTo({top:0});
+}
+window.addEventListener('hashchange',route);
+route();applySet();
+})();
+</script>
+</body>
+</html>
