@@ -32,3 +32,9 @@ Berlaku mulai 30 November 2026. Suara "Erika" dan "Nabila" TIDAK dipakai lagi (R
 - Jika VOICEVOX gagal dipasang, baru pakai Kokoro (jf_alpha) dan sebutkan di laporan akhir.
 
 - Jangan unggah model suara asli (file `.pth` atau `.index`) ke repo ini. Repo ini publik.
+
+## Level bahasa Inggris: minimal B2 (berlaku mulai 30 November 2026)
+
+- Semua materi Inggris (Listening, Reading, Vocab, Grammar+Writing, Review, evaluasi) minimal level B2 (CEFR). Jangan buat materi A1, A2, atau B1 lagi, dan abaikan rencana "A1 sampai B2 bertahap per minggu" di tugas harian.
+- Pakai kosakata, struktur kalimat, dan topik setingkat B2 atau lebih: teks lebih panjang dan padat, idiom dan phrasal verb, grammar seperti conditionals campuran, passive kompleks, reported speech, inversion, dan clause bertingkat. Level C1 boleh.
+- Pembahasan soal tetap berbahasa Indonesia dan jelas.
