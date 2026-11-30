@@ -95,3 +95,9 @@ Dipilih dari topik GitHub `japanese-language`. Hanya sebagai acuan; tidak ada ko
 - Peran: ini batas "N5" untuk kosakata dan kanji kelas Jepang. Kata kelas diprioritaskan dari 145 kata sering muncul (bagian sebelumnya), lalu dilengkapi dari daftar Tanos. Kata di luar Tanos ditandai "tambahan". Kanji di luar 79 kanji N5 ditulis dengan furigana atau kana.
 - Beberapa kata punya beberapa bacaan di daftar ini (mis. 年, 生); cek bacaan yang dipakai ke JMdict.
 - Kredit: bila daftar atau bagian daftar ditampilkan di halaman, cantumkan "Daftar JLPT: Jonathan Waller, tanos.co.uk (CC BY)" di footer. Bila hanya dipakai untuk memeriksa, kredit tidak wajib.
+
+## Cek markup mentah sebelum push (WAJIB, berlaku mulai 1 Desember 2026)
+
+- Halaman Listening menampilkan teks "Kenapa pilihanmu salah" (`data-why`) lewat `textContent`, jadi isinya WAJIB teks polos: hanzi/kana + pinyin/romaji dalam kurung. Jangan masukkan hasil `glyph()` atau `J()` (HTML) ke `why`. Di halaman Vocab dan Grammar (shell data) `why`, `show`, dan `e` dirender lewat `innerHTML`, jadi HTML boleh di sana.
+- Sebelum push, jalankan `python3 tools/cek_markup.py <path-html> ...` pada semua halaman kelas hari itu. Skrip menjawab soal dengan salah, membuka semua pembahasan, lalu gagal (exit 1) bila ada `<span`, `class="`, `&nbsp;`, `&amp;`, atau penanda `{furigana}`/`[pinyin]` yang tampil sebagai teks.
+- Tambahan: `pdftotext` PDF dan pastikan tidak ada `<span`, `class=`, atau `&nbsp;`.
