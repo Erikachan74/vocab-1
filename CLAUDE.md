@@ -38,3 +38,24 @@ Berlaku mulai 30 November 2026. Suara "Erika" dan "Nabila" TIDAK dipakai lagi (R
 - Semua materi Inggris (Listening, Reading, Vocab, Grammar+Writing, Review, evaluasi) minimal level B2 (CEFR). Jangan buat materi A1, A2, atau B1 lagi, dan abaikan rencana "A1 sampai B2 bertahap per minggu" di tugas harian.
 - Pakai kosakata, struktur kalimat, dan topik setingkat B2 atau lebih: teks lebih panjang dan padat, idiom dan phrasal verb, grammar seperti conditionals campuran, passive kompleks, reported speech, inversion, dan clause bertingkat. Level C1 boleh.
 - Pembahasan soal tetap berbahasa Indonesia dan jelas.
+
+## Mandarin: acuan daftar HSK 3.0 (silabus 2025)
+
+- Sumber acuan: repo `krmanik/HSK-3.0`, folder `New HSK (2025)/`. Ujian HSK 3.0 berlaku mulai 13 Desember 2026 dan memakai silabus 2025, yang menempatkan sekitar 41,5% kosakata di level berbeda dari standar 2021. Jadi level kata mengikuti daftar 2025, bukan ingatan atau daftar 2021.
+- Ambil data sebelum membuat materi (GitHub dapat diakses dari sesi cloud):
+  `git clone --depth 1 --filter=blob:none --sparse https://github.com/krmanik/HSK-3.0.git /tmp/hsk && cd /tmp/hsk && git sparse-checkout set "New HSK (2025)/HSK Grammar"` (file `hsk_all_words.json` ada di folder yang sama).
+- `hsk_all_words.json`: kunci `hsk1` (300 kata), `hsk2` (202), `hsk3` (506), dan seterusnya; isinya hanya hanzi, tanpa pinyin atau arti. Pinyin dan arti tetap ditulis sendiri.
+- Target sekarang HSK 1: semua kata yang diajarkan harus ada di `hsk1`, dan kalimat contoh/Listening hanya memakai kata `hsk1` (boleh `hsk2` bila ditandai sebagai kata baru). Cek otomatis dengan skrip kecil sebelum push.
+- Grammar: `HSK Grammar/HSK 1.txt` (atau `json/HSK 1.json`) memuat butir tata bahasa resmi per level. Pilih butir grammar kelas dari daftar itu dan sebut levelnya.
+- Repo itu tidak mencantumkan lisensi data selain tautan ke dokumen resmi Kemendikbud Tiongkok. Pakai sebagai acuan; jangan salin daftar lengkapnya ke repo ini.
+
+## Inggris: pola latihan ala English Exam Coach (B2)
+
+Dipakai sebagai pola, bukan disalin (repo `OleksiiDotsenko/english-exam-coach`, MIT). Soal selalu orisinal.
+
+- Tipe soal B2 (setara Cambridge B2 First) yang dipakai di Reading dan Grammar: multiple-choice cloze, open cloze (satu kata per celah), word formation, key word transformation (tulis ulang kalimat dengan kata yang diberikan, 2-5 kata, nilai 0/1/2), multiple choice teks panjang, gapped text (satu opsi lebih banyak dari jumlah celah), multiple matching, dan True/False/Not Given untuk informasi faktual (Yes/No/Not Given untuk pendapat penulis).
+- Panjang teks: cloze 150-200 kata, teks panjang 500-700, gapped text 500-600. Hitung dengan `wc -w`, jangan menaksir; teks buatan hampir selalu terlalu pendek.
+- Kunci jawaban disimpan di bagian "Pembahasan" dan semua pilihan dijelaskan, bukan hanya jawaban benar. Untuk soal Not Given, jelaskan apa persisnya yang tidak dikatakan teks.
+- Writing: topik B2 berupa isu yang dikenal dengan sikap yang harus diambil; C1 lebih abstrak. Umpan balik (lewat chat, bukan halaman statis) memakai kriteria: content, communicative achievement, organisation, language. Urutan: taksiran sebagai rentang plus level CEFR, 3-5 perbaikan berbentuk "kalimat lu -> kalimat lebih baik", lalu satu paragraf contoh satu level di atasnya. Taksiran hanya perkiraan latihan.
+- Katalog kesalahan (evaluasi Sabtu dan Minggu): catat tiap kesalahan Reza dengan tag `kategori/subtipe` (grammar: verb-form, article, preposition, word-order, clause, dst.; lexis: collocation, word-choice, register; discourse: cohesion; task: content-point, length) dan satu "poin" yang bisa diuji ulang dengan soal baru. Uji ulang poin yang sama dengan soal baru, bukan soal yang sama.
+- Aturan penutupan: poin dianggap tuntas hanya setelah empat tes bersih berturut-turut. Dua kali bersih belum tuntas. Bila muncul lagi, buka kembali.
