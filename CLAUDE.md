@@ -1,22 +1,34 @@
 # Aturan suara audio (vocab-1)
 
-Audio kelas Mandarin dan Inggris memakai suara "Erika" (Kokoro yang disetel), bukan suara Kokoro bawaan.
+Berlaku mulai 30 November 2026. Suara "Erika" dan "Nabila" TIDAK dipakai lagi (Reza menilainya aneh). Jangan pakai `tts/erika_voice.py`.
 
-- Resep suara: `tts/erika_voice.py` (membaca `tts/erika_voice.json`). Pakai: `from erika_voice import erika_voice` lalu `kok.create(teks, voice=erika_voice(kok), lang="cmn" atau "en-us", speed=0.8)`. Kecepatan Listening tetap seperti aturan sebelumnya (0,8 sampai 0,85).
-- Mandarin: suara Erika. Inggris: lihat aturan Listening Inggris di bawah. Erika dan Nabila tidak dipakai untuk Jepang.
-- Dialog dua penutur: penutur kedua pakai suara Kokoro bawaan yang berbeda (misalnya zm_yunxi untuk Mandarin, am_adam untuk Inggris), supaya terdengar dua orang.
-- Jika `erika_voice` gagal dimuat, pakai suara Kokoro bawaan dan sebutkan di laporan akhir.
-- Jangan unggah atau salin model suara asli (file `.pth` atau `.index`) ke repo ini. Repo ini publik.
+## Mandarin: Kokoro v1.1-zh (semua audio Mandarin: Listening, Pelafalan, Review)
 
-## Listening Inggris: suara Nabila selang-seling dengan Kokoro biasa
+- Kokoro v1.0 (`lang="cmn"`, zf_xiaoxiao dll.) terdengar tidak natural untuk Mandarin; jangan dipakai lagi.
+- Pakai `tts/suara.py` (cara pasang ada di docstring-nya; model dari rilis GitHub sherpa-onnx `kokoro-multi-lang-v1_1`).
+- Suara tetap: narator/guru `ZH_GURU` (sid 50), penutur wanita `ZH_WANITA` (sid 3), penutur pria `ZH_PRIA` (sid 60). Speed 0,8.
+- Kata tunggal: tulis dengan titik di akhir, mis. `zh("老师。")`.
 
-- Suara "Nabila" (Kokoro yang disetel mendekati rekaman teman Reza): `from erika_voice import nabila_voice`, lalu `voice=nabila_voice(kok)` dengan `lang="en-us"`.
-- Untuk kelas Listening Inggris, pilih suara bergantian: kelas Listening Inggris bernomor ganjil pakai Nabila, bernomor genap pakai Kokoro biasa (af_heart untuk narator). Pakai nomor Listening di nama file. Listening 2 (Inggris) = Kokoro biasa, Listening 3 = Nabila, dan seterusnya.
-- Audio Inggris selain Listening (misalnya Pelafalan di Vocab) tetap suara Erika.
-- Jika `nabila_voice` gagal, pakai Kokoro biasa dan sebutkan di laporan akhir.
+## Inggris: Kokoro v1.0 suara bawaan (semua audio Inggris)
 
-## Jepang: hanya VOICEVOX (menggantikan aturan selang-seling Kokoro/VOICEVOX di tugas)
+- Listening: narator `af_heart`, penutur kedua `am_adam`. Tidak ada lagi selang-seling Nabila.
+- Pelafalan/kata tunggal: WAJIB `en_kata(kata)` dari `tts/suara.py` (kata diucapkan dalam kalimat pembawa lalu dipotong). Jangan sintesis kata tunggal langsung: hasilnya terpotong atau ada bunyi tambahan.
+- Kalimat: `en_kalimat(teks)`, speed 0,85.
 
-- Semua audio Jepang pakai VOICEVOX saja, tidak lagi Kokoro. Kelas Jepang bernomor ganjil pakai 春日部つむぎ (style_id 8), bernomor genap pakai 四国めたん (style_id 2, ノーマル). Pasang VOICEVOX seperti di aturan tugas (unduh lewat curl dari rilis resmi di GitHub).
+## Format audio Pelafalan
+
+- Tiap kata: kata, jeda 2 detik, kata lagi, jeda 2 detik. File "semua": tiap kata sekali diikuti jeda 2,2 detik.
+- mp3 mono 24 kHz 48 kbps, dinormalisasi.
+- Footer halaman menyebut mesin suara: "Kokoro TTS v1.1-zh (suara bawaan Mandarin)" atau "Kokoro TTS, suara bawaan af_heart".
+
+## Cek otomatis sebelum push (disarankan)
+
+- Jalankan ASR SenseVoice (sherpa-onnx, rilis GitHub `asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17`) pada kalimat Listening; teksnya harus cocok dengan transkrip. Untuk suku kata Mandarin tunggal ASR tidak bisa diandalkan, jadi cukup cek kalimat.
+
+## Jepang: hanya VOICEVOX (tidak berubah)
+
+- Semua audio Jepang pakai VOICEVOX saja. Kelas Jepang bernomor ganjil pakai 春日部つむぎ (style_id 8), bernomor genap pakai 四国めたん (style_id 2, ノーマル). Pasang VOICEVOX seperti di aturan tugas (unduh lewat curl dari rilis resmi di GitHub).
 - Cantumkan kredit "VOICEVOX:春日部つむぎ" atau "VOICEVOX:四国めたん" di footer halaman dan di PDF.
 - Jika VOICEVOX gagal dipasang, baru pakai Kokoro (jf_alpha) dan sebutkan di laporan akhir.
+
+- Jangan unggah model suara asli (file `.pth` atau `.index`) ke repo ini. Repo ini publik.
