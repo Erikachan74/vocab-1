@@ -101,3 +101,8 @@ Dipilih dari topik GitHub `japanese-language`. Hanya sebagai acuan; tidak ada ko
 - Halaman Listening menampilkan teks "Kenapa pilihanmu salah" (`data-why`) lewat `textContent`, jadi isinya WAJIB teks polos: hanzi/kana + pinyin/romaji dalam kurung. Jangan masukkan hasil `glyph()` atau `J()` (HTML) ke `why`. Di halaman Vocab dan Grammar (shell data) `why`, `show`, dan `e` dirender lewat `innerHTML`, jadi HTML boleh di sana.
 - Sebelum push, jalankan `python3 tools/cek_markup.py <path-html> ...` pada semua halaman kelas hari itu. Skrip menjawab soal dengan salah, membuka semua pembahasan, lalu gagal (exit 1) bila ada `<span`, `class="`, `&nbsp;`, `&amp;`, atau penanda `{furigana}`/`[pinyin]` yang tampil sebagai teks.
 - Tambahan: `pdftotext` PDF dan pastikan tidak ada `<span`, `class=`, atau `&nbsp;`.
+
+## Pelafalan: bacaan dan arti wajib tampil (WAJIB, berlaku mulai 1 Desember 2026)
+
+- Setiap kartu audio di tab Pelafalan (blok `pron`, termasuk pasangan bunyi mirip, hitungan, dan kata pembanding) WAJIB menampilkan, selalu terlihat (tidak bergantung tombol Kana/Romaji/Pinyin), bacaan dan arti tiap kata: Jepang romaji, Mandarin pinyin, Inggris IPA atau respelling. Isi lewat field `rd` pada item: `[[kata, bacaan, arti], ...]`, satu baris per kata (kata pembanding juga). Hanya kartu "Semua kata berurutan" yang boleh tanpa `rd`.
+- Isi `rd` teks polos, bukan hasil `glyph()` atau `J()`.
