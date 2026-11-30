@@ -79,3 +79,11 @@ Dipilih dari topik GitHub `japanese-language`. Hanya sebagai acuan; tidak ada ko
 - Cocok dengan daftar `krmanik/HSK-3.0`: HSK 1 persis sama (300 kata); HSK 2 dan 3 beda tipis karena kata bermakna ganda dicatat berbeda. Bila keduanya beda, daftar repo `krmanik/HSK-3.0` yang menang untuk level kata, dan file Drive untuk pinyin dan arti.
 - Pinyin dan arti kata kelas diambil dari file Drive itu, lalu cek ulang dengan pengetahuan sendiri. Bila ada selisih, tulis catatan di laporan akhir.
 - Grammar: halaman indeks `https://mandarinbean.com/new-hsk-grammar/` punya sub-halaman per level (HSK 1: `/new-hsk-1-grammar/`, 33 topik, mis. 会 vs 能, 不 vs 没, 了, 又/还/再, 的/地, 想/要, partikel 吗/呢/吧, pola 有 dan 是, perbandingan, angka, waktu, tanggal). Halaman itu tidak menyebut tahun silabus, jadi urutan "butir resmi" tetap dari `HSK Grammar/HSK 1.txt` di repo, dan topik Mandarin Bean dipakai sebagai ide pembahasan dan perbandingan yang sering membingungkan. Penjelasan dan contoh ditulis sendiri, bukan disalin dari situs.
+
+## Jepang: rujukan level JLPT N5 (okjlpt / torresslol/jlpt-resources)
+
+- Tidak ada daftar resmi JLPT N5 (JLPT berhenti menerbitkannya sejak 2010), jadi pakai rujukan ini sebagai patokan prioritas, bukan batas mutlak.
+- `torresslol/jlpt-resources`, file `pdfs/en/JLPT-N5-High-Frequency-Vocab-145.pdf`: 145 kata N5 yang muncul di minimal 3 dari 4 ujian N5 lama (2010-2018), diurutkan menurut seringnya muncul, lengkap dengan bacaan kana, kelas kata, dan arti Inggris. Ambil dengan `git clone --depth 1 https://github.com/torresslol/jlpt-resources.git /tmp/jr`, lalu `pdftotext -layout`.
+- Kata-kata di PDF itu didahulukan di kelas Vocab Jepang, sisanya dilengkapi kosakata N5 lazim lain. Daftar lengkap kosakata dan grammar N5 ada di `https://okjlpt.com/en/n5/vocab` dan `https://okjlpt.com/en/n5/grammar` (web; baca saja, jangan disalin).
+- PDF itu hasil ekstraksi otomatis dan ada salah: entri `いる` diberi arti "to shoot (arrow)" (homograf 射る), padahal yang dimaksud N5 adalah いる "ada/berada". Selalu cek bacaan dan arti ke JMdict sebelum dipakai.
+- Repo itu tidak mencantumkan lisensi. Jangan unggah PDF atau isi daftarnya ke repo publik ini.
