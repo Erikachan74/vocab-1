@@ -6,8 +6,10 @@ Berlaku mulai 30 November 2026. Suara "Erika" dan "Nabila" TIDAK dipakai lagi (R
 
 - Kokoro v1.0 (`lang="cmn"`, zf_xiaoxiao dll.) terdengar tidak natural untuk Mandarin; jangan dipakai lagi.
 - Pakai `tts/suara.py` (cara pasang ada di docstring-nya; model dari rilis GitHub sherpa-onnx `kokoro-multi-lang-v1_1`).
-- Suara tetap: narator/guru `ZH_GURU` (sid 50), penutur wanita `ZH_WANITA` (sid 3), penutur pria `ZH_PRIA` (sid 60). Speed 0,8.
-- Kata tunggal: tulis dengan titik di akhir, mis. `zh("老师。")`.
+- Suara tetap: narator/guru `ZH_GURU` (sid 5), penutur wanita `ZH_WANITA` (sid 3), penutur pria `ZH_PRIA` (sid 60).
+- Speed WAJIB 1,0 (bawaan `zh()`). Speed 0,8 atau 0,9 membuat bunyi tambahan dan nada kabur (teruji dengan ASR). Kesan lambat dibuat dengan jeda lebih panjang, bukan speed.
+- Pelafalan Mandarin: tiap kata = kata (dengan titik, mis. `zh("老师。")`), jeda 1 detik, kalimat contoh pendek dari kartu, jeda 2,5 detik, kata lagi, jeda 2 detik. Suku kata tunggal tanpa konteks terdengar tidak jelas, jadi kalimat contoh wajib.
+- Latihan nada: pakai kata nyata (妈妈, 麻烦, 马上, 骂人), bukan suku kata ma saja.
 
 ## Inggris: Kokoro v1.0 suara bawaan (semua audio Inggris)
 
@@ -17,7 +19,7 @@ Berlaku mulai 30 November 2026. Suara "Erika" dan "Nabila" TIDAK dipakai lagi (R
 
 ## Format audio Pelafalan
 
-- Tiap kata: kata, jeda 2 detik, kata lagi, jeda 2 detik. File "semua": tiap kata sekali diikuti jeda 2,2 detik.
+- Inggris: tiap kata = kata, jeda 2 detik, kata lagi, jeda 2 detik. Mandarin: lihat format di atas. File "semua": tiap kata sekali (Mandarin: kata + kalimat contoh) diikuti jeda.
 - mp3 mono 24 kHz 48 kbps, dinormalisasi.
 - Footer halaman menyebut mesin suara: "Kokoro TTS v1.1-zh (suara bawaan Mandarin)" atau "Kokoro TTS, suara bawaan af_heart".
 

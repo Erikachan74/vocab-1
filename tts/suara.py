@@ -18,7 +18,7 @@ import os
 import numpy as np
 
 TTS_DIR = os.environ.get("TTS_DIR", "/tmp/tts")
-ZH_GURU, ZH_WANITA, ZH_PRIA = 50, 3, 60  # narator/guru, penutur wanita, penutur pria (Kokoro v1.1-zh)
+ZH_GURU, ZH_WANITA, ZH_PRIA = 5, 3, 60  # narator/guru, penutur wanita, penutur pria (Kokoro v1.1-zh)
 EN_SR = 24000
 _zh = _en = None
 
@@ -50,8 +50,9 @@ def _en_engine():
 ZH_SR = 24000
 
 
-def zh(text, sid=ZH_GURU, speed=0.8):
-    """Mandarin. Kata tunggal: beri titik di akhir ("老师。"). Listening: speed 0.8."""
+def zh(text, sid=ZH_GURU, speed=1.0):
+    """Mandarin. SELALU speed 1.0: speed di bawah 1 membuat bunyi tambahan dan nada kabur.
+    Kata tunggal: beri titik ("老师。") dan selalu ikuti dengan kalimat contoh pendek; suku kata tunggal tetap kurang jelas."""
     return np.array(_zh_engine().generate(text, sid=sid, speed=speed).samples, dtype=np.float32)
 
 
