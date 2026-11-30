@@ -70,3 +70,10 @@ Dipilih dari topik GitHub `japanese-language`. Hanya sebagai acuan; tidak ada ko
 - Pola soal (dari `SethClydesdale/genki-study-resources`, MIT; hanya jenis soalnya): isi partikel, ubah bentuk kata kerja/kata sifat, susun kalimat dari kepingan kata, pilih bacaan kanji, cocokkan kosakata. Soal dan kalimat tetap orisinal, bukan isi buku Genki.
 - Partikel: `xinwu-yang/nippon` (catatan dalam bahasa Mandarin, tanpa folder N5) boleh dibaca sebagai bahan banding untuk penjelasan partikel を/に/で/が/は; penjelasan tetap ditulis sendiri dalam bahasa Indonesia.
 - Hanya untuk inspirasi, jangan disalin: `lingdojo/kana-dojo` (AGPL-3.0, karena lisensinya menular ke repo ini).
+
+## Mandarin: rujukan tambahan Mandarin Bean (pinyin, kelas kata, arti)
+
+- Kosakata HSK 1-3 silabus 2025 dengan pinyin, kelas kata, dan arti Inggris: file `HSK_2025_kosakata_L1-L3_MandarinBean.txt` di Google Drive Reza (id `1qVnT7yZQzgqhPZLmqLx099svzVyYpOSM`; cari dengan judulnya bila id gagal). Dibuat dari PDF "New HSK Vocabulary Level 1/2/3" milik Mandarin Bean. Jangan unggah file ini atau isinya ke repo publik ini (hak cipta pihak lain).
+- Cocok dengan daftar `krmanik/HSK-3.0`: HSK 1 persis sama (300 kata); HSK 2 dan 3 beda tipis karena kata bermakna ganda dicatat berbeda. Bila keduanya beda, daftar repo `krmanik/HSK-3.0` yang menang untuk level kata, dan file Drive untuk pinyin dan arti.
+- Pinyin dan arti kata kelas diambil dari file Drive itu, lalu cek ulang dengan pengetahuan sendiri. Bila ada selisih, tulis catatan di laporan akhir.
+- Grammar: halaman indeks `https://mandarinbean.com/new-hsk-grammar/` punya sub-halaman per level (HSK 1: `/new-hsk-1-grammar/`, 33 topik, mis. 会 vs 能, 不 vs 没, 了, 又/还/再, 的/地, 想/要, partikel 吗/呢/吧, pola 有 dan 是, perbandingan, angka, waktu, tanggal). Halaman itu tidak menyebut tahun silabus, jadi urutan "butir resmi" tetap dari `HSK Grammar/HSK 1.txt` di repo, dan topik Mandarin Bean dipakai sebagai ide pembahasan dan perbandingan yang sering membingungkan. Penjelasan dan contoh ditulis sendiri, bukan disalin dari situs.
