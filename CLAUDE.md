@@ -59,3 +59,14 @@ Dipakai sebagai pola, bukan disalin (repo `OleksiiDotsenko/english-exam-coach`, 
 - Writing: topik B2 berupa isu yang dikenal dengan sikap yang harus diambil; C1 lebih abstrak. Umpan balik (lewat chat, bukan halaman statis) memakai kriteria: content, communicative achievement, organisation, language. Urutan: taksiran sebagai rentang plus level CEFR, 3-5 perbaikan berbentuk "kalimat lu -> kalimat lebih baik", lalu satu paragraf contoh satu level di atasnya. Taksiran hanya perkiraan latihan.
 - Katalog kesalahan (evaluasi Sabtu dan Minggu): catat tiap kesalahan Reza dengan tag `kategori/subtipe` (grammar: verb-form, article, preposition, word-order, clause, dst.; lexis: collocation, word-choice, register; discourse: cohesion; task: content-point, length) dan satu "poin" yang bisa diuji ulang dengan soal baru. Uji ulang poin yang sama dengan soal baru, bukan soal yang sama.
 - Aturan penutupan: poin dianggap tuntas hanya setelah empat tes bersih berturut-turut. Dua kali bersih belum tuntas. Bila muncul lagi, buka kembali.
+
+## Jepang: acuan data dan pola latihan (JLPT N5)
+
+Dipilih dari topik GitHub `japanese-language`. Hanya sebagai acuan; tidak ada kode atau isi yang disalin.
+
+- Validasi kosakata: `scriptin/jmdict-simplified` (JMdict, Kanjidic, Kradfile dalam JSON, rilis tiap Senin di halaman Releases GitHub). Sebelum push, cek tiap kata kelas: bacaan kana dan arti harus cocok dengan entri JMdict, dan kanji yang dipakai ada di Kanjidic. Kanjidic punya penanda level JLPT lama (skala 4 level; N5 kira-kira level 4), jadi cek dulu isinya sebelum dipakai sebagai batas N5.
+- Lisensi: data JMdict/Kanjidic berlisensi CC BY-SA 4.0. Bila daftar atau arti diambil langsung dari data itu, cantumkan kredit "JMdict/Kanjidic (EDRDG), CC BY-SA 4.0" di footer halaman. Bila hanya dipakai untuk memeriksa, kredit tidak wajib.
+- Level: tidak ada daftar resmi JLPT N5. Tetap di cakupan N5 yang lazim: hiragana, katakana, sekitar 100 kanji dasar, kosakata sehari-hari, partikel dasar, bentuk ます, kata sifat い/な, dan bentuk te. Tandai kata di luar N5 sebagai "tambahan".
+- Pola soal (dari `SethClydesdale/genki-study-resources`, MIT; hanya jenis soalnya): isi partikel, ubah bentuk kata kerja/kata sifat, susun kalimat dari kepingan kata, pilih bacaan kanji, cocokkan kosakata. Soal dan kalimat tetap orisinal, bukan isi buku Genki.
+- Partikel: `xinwu-yang/nippon` (catatan dalam bahasa Mandarin, tanpa folder N5) boleh dibaca sebagai bahan banding untuk penjelasan partikel を/に/で/が/は; penjelasan tetap ditulis sendiri dalam bahasa Indonesia.
+- Hanya untuk inspirasi, jangan disalin: `lingdojo/kana-dojo` (AGPL-3.0, karena lisensinya menular ke repo ini).
