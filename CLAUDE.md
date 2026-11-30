@@ -87,3 +87,11 @@ Dipilih dari topik GitHub `japanese-language`. Hanya sebagai acuan; tidak ada ko
 - Kata-kata di PDF itu didahulukan di kelas Vocab Jepang, sisanya dilengkapi kosakata N5 lazim lain. Daftar lengkap kosakata dan grammar N5 ada di `https://okjlpt.com/en/n5/vocab` dan `https://okjlpt.com/en/n5/grammar` (web; baca saja, jangan disalin).
 - PDF itu hasil ekstraksi otomatis dan ada salah: entri `いる` diberi arti "to shoot (arrow)" (homograf 射る), padahal yang dimaksud N5 adalah いる "ada/berada". Selalu cek bacaan dan arti ke JMdict sebelum dipakai.
 - Repo itu tidak mencantumkan lisensi. Jangan unggah PDF atau isi daftarnya ke repo publik ini.
+
+## Jepang: daftar N5 Tanos (batas kosakata dan kanji)
+
+- Daftar N5 yang paling umum dipakai: Tanos (tanos.co.uk/jlpt/jlpt5, Jonathan Waller, lisensi CC BY). Dipakai lewat konversi `Bluskyo/JLPT_Vocabulary` (MIT): `git clone --depth 1 https://github.com/Bluskyo/JLPT_Vocabulary.git /tmp/tanos`.
+- File: `data/vocab/parsedData/n5_vocab_cleaned.csv` (kolom Kanji, Reading; sekitar 700 kata), `data/kanji/parsedData/n5_kanji.csv` (79 kanji, kolom Kanji). Tidak ada arti, jadi arti tetap dari JMdict. Di `JLPT_vocab_ALL.json` dan `JLPT_kanji_ALL.json` level memakai skala lama: 4 = N5.
+- Peran: ini batas "N5" untuk kosakata dan kanji kelas Jepang. Kata kelas diprioritaskan dari 145 kata sering muncul (bagian sebelumnya), lalu dilengkapi dari daftar Tanos. Kata di luar Tanos ditandai "tambahan". Kanji di luar 79 kanji N5 ditulis dengan furigana atau kana.
+- Beberapa kata punya beberapa bacaan di daftar ini (mis. 年, 生); cek bacaan yang dipakai ke JMdict.
+- Kredit: bila daftar atau bagian daftar ditampilkan di halaman, cantumkan "Daftar JLPT: Jonathan Waller, tanos.co.uk (CC BY)" di footer. Bila hanya dipakai untuk memeriksa, kredit tidak wajib.
