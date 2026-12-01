@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening 8 Short Conversation · Inggris B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; sticky tabs pick a lesson and language; each pack runs audio, quiz, summary, transcript, grammar, vocabulary. */
+:root{
+  --bg:#E8F0FC; --surface:#ffffff; --ink:#14204a; --muted:#56638a;
+  --head:#1C3275; --fill:#1C3275; --on-fill:#ffffff; --gold:#F5A623; --line:#cfdaf0;
+  --good:#17724a; --good-bg:#e0f3e8; --bad:#a8231b; --bad-bg:#fbe6e4; --soft:#f3f7fe; --zebra:#f1f3f7;
+  --f-body:'Noto Sans','Noto Sans SC','Noto Sans JP','Noto Sans CJK SC','Noto Sans CJK JP','Noto Sans CJK TC',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+    --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+    --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+  --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+  --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:1.7rem;line-height:1.2;color:var(--head);text-wrap:balance}
+h2{margin:0;font-size:1.25rem;line-height:1.3;color:var(--head);text-wrap:balance}
+h3{margin:0;font-size:1.05rem;color:var(--head)}
+h4{margin:0;font-size:1rem;color:var(--head)}
+p{margin:0}
+.sub{color:var(--muted)}
+.how{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gl{font-size:.8rem;font-weight:700;color:var(--muted);width:100%}
+.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--head);text-decoration:none;font-weight:500;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current="page"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill);font-weight:700}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pack{display:flex;flex-direction:column;gap:20px}
+.pack[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;gap:16px}
+.card header{display:flex;flex-direction:column;gap:4px}
+audio{width:100%;color-scheme:light dark}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;counter-reset:q}
+.q{counter-increment:q;display:flex;flex-direction:column;gap:10px}
+.qt{font-weight:700;display:flex;gap:10px}
+.qt::before{content:counter(q);flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-size:.85rem;font-weight:700;margin-top:2px}
+.qx{flex:1;min-width:0}
+.opts{display:flex;flex-direction:column;gap:8px;padding-left:2.5rem}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.ot{flex:1;min-width:0}
+.o:hover{border-color:var(--head)}
+.o .L{flex:none;width:1.5rem;height:1.5rem;border-radius:6px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--head);margin-top:1px}
+.q.answered .o{cursor:default}
+.q.answered .o:hover{border-color:var(--line)}
+.o.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.o.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.ex{margin-left:2.5rem;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0;font-size:.93rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.score{font-weight:700;color:var(--head)}
+.btn{font:inherit;font-weight:500;background:transparent;color:var(--head);border:1px solid var(--head);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.btn[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.seg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quizbox{display:flex;flex-direction:column;gap:16px}
+.summary{background:var(--soft);border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0}
+/* stacked foreign text over reading */
+.g{display:inline-block;white-space:nowrap;margin-block:3px;vertical-align:top}
+.c{display:inline-flex;flex-direction:column;align-items:center;padding:0 1px;vertical-align:top}
+.h{font-size:1.28em;line-height:1.3}
+.p{font-size:.6em;line-height:1.15;color:var(--muted);font-weight:500;letter-spacing:.01em}
+.zhq{font-size:1.05rem}
+.o .zhq,.qt.zhq{font-size:1rem}
+.pack.ja-r .pk{display:none}
+.pack:not(.ja-r) .pr{display:none}
+.turns{display:flex;flex-direction:column;gap:10px}
+.turn{display:grid;grid-template-columns:4.6rem 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--soft);border-left:5px solid var(--line)}
+.turn.m{border-left-color:var(--gold)}
+.turn.l{border-left-color:var(--fill)}
+.turn.n .say{color:var(--muted)}
+.who{font-weight:700;color:var(--head);text-align:center}
+.say{line-height:1.45}
+.gp{background:var(--soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.gp .mean{font-weight:500}
+.gp .note{font-size:.92rem;color:var(--muted)}
+.exs{display:flex;flex-direction:column;gap:8px}
+.exl{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--surface);border-radius:8px;border:1px solid var(--line)}
+.exl .gloss{font-size:.9rem;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--fill);color:var(--on-fill);text-align:left;font-weight:700;padding:8px 12px;white-space:nowrap}
+td{padding:6px 12px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+td.w{font-weight:700;font-size:1.02rem;white-space:nowrap}
+td.mn{min-width:9rem}
+.gph{display:block;line-height:1.5}
+.kw{display:flex;flex-direction:column;gap:6px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.kwr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kw .eq{color:var(--muted)}
+.ir{color:var(--muted);font-size:.88em}
+.pill{font-weight:700;color:var(--head)}
+@media (max-width:420px){.turn{grid-template-columns:1fr;gap:4px}.who{text-align:left}.opts,.ex{padding-left:0;margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.chip{display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--fill);color:var(--on-fill);font-size:.85rem;font-weight:700}
+.qa[hidden],.shared[hidden]{display:none}
+.qa{display:flex;flex-direction:column;gap:12px}
+.qb{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.qb:first-of-type{border-top:0;padding-top:0}
+.qline{font-weight:700;font-size:1.05rem;display:flex;gap:10px}
+.qline .qx{flex:1;min-width:0}
+.qn{flex:none;background:var(--fill);color:var(--on-fill);border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:700;height:fit-content;margin-top:3px}
+.res{font-weight:700}
+.res.good{color:var(--good)}.res.bad{color:var(--bad)}
+.blk{display:flex;flex-direction:column;gap:6px}
+.blk ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.pill{font-weight:700;color:var(--head)}
+.shared{display:flex;flex-direction:column;gap:20px}
+
+.nopy .p{display:none}
+.notr .tr{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card h3{margin-top:4px}
+.instr{color:var(--muted);font-size:.93rem}
+.scoreline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+.fillrow input[type=text]{flex:1;min-width:8rem;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+.fillrow input.good{border-color:var(--good);background:var(--good-bg)}
+.fillrow input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.blank{display:inline-block;min-width:3em;border-bottom:2px dotted var(--muted);margin:0 2px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--soft);border:1px dashed var(--line);border-radius:10px}
+.bank span{padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.det summary{cursor:pointer;color:var(--head);font-weight:700;min-height:32px}
+.det ul{margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.prow .top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.prow .pw{font-size:1.15rem;font-weight:700}
+.dl{font-size:.85rem;color:var(--head)}
+.chk{display:flex;flex-direction:column;gap:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;min-height:36px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+textarea.wr{width:100%;min-height:150px;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ck li::before{content:"○ ";color:var(--muted)}
+.ck li.ok::before{content:"✓ ";color:var(--good);font-weight:700}
+.ck li.no::before{content:"✗ ";color:var(--bad);font-weight:700}
+.mdl{background:var(--soft);border-left:4px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0}
+.tw table{min-width:520px}
+.fp{display:flex;flex-direction:column;gap:2px}
+.cn{font-size:.82rem;color:var(--muted)}
+footer.ft{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.fillrow .btn{white-space:nowrap}
+.hanw{font-size:1.3rem}
+.tabs a{cursor:pointer}
+.vcs{display:flex;flex-direction:column;gap:10px}
+.vc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.vh{min-width:4.2rem;font-size:1.15rem;font-weight:700}
+.vb{flex:1;min-width:11rem;display:flex;flex-direction:column;gap:4px}
+.vc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+@media (max-width:480px){.vc2{grid-template-columns:1fr}}
+.sumbar{position:static}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h1>Listening 8: Short Conversation · Inggris B2</h1>
+    <p class="sub" lang="id">Fase 1, Rabu 2 Desember 2026. Satu percakapan tentang kerja hibrida dan batas kerja-pribadi (B2), lima soal. Terjemahan Indonesia ada di transkrip.</p>
+    <ol class="how" lang="id">
+      <li>Putar audio, lalu jawab lima soal. Boleh diputar ulang.</li>
+      <li>Setelah menjawab, pembahasan terbuka: alasan pilihanmu bila salah, jawaban benar, contoh, dan tip. Transkrip, grammar, dan vocabulary terbuka setelah semua soal dijawab.</li>
+    </ol>
+    <div class="tools"><button type="button" class="btn" data-tog="notr" data-l="Terjemahan" aria-pressed="true">Terjemahan: On</button></div>
+  </div>
+<section class="pack" id="l8-en" lang="en"><div class="card quizbox2"><header><h2 lang="id">Short conversation · Inggris B2</h2><p class="sub" lang="id">Work-life balance dan kerja hibrida: dua rekan kerja membahas kebijakan baru. Audio sekitar 3 menit: percakapan diputar dua kali, lalu lima pertanyaan dibacakan.</p></header><audio controls preload="metadata" src="audio/l8-en.mp3"></audio><p><a href="audio/l8-en.mp3" download lang="id">Unduh mp3</a></p><div class="qb" data-why="[&quot;“One day” tidak sesuai: email menyebut dua hari. Contoh pemakaian benar di konteks lain: “I go to the gym one day a week.” = Saya pergi ke gym satu hari seminggu.&quot;, &quot;Benar.&quot;, &quot;“Three days” tidak disebut; Maya berkata “only two days a week”. Contoh: “The course meets three days a week.” = Kelas itu bertemu tiga hari seminggu.&quot;, &quot;“Five days” berarti kantor penuh, padahal ini kebijakan hibrida. Contoh: “Most banks require staff to work five days a week.” = Kebanyakan bank mewajibkan staf bekerja lima hari seminggu.&quot;]" data-ans="1"><p class="qline"><span class="qn" lang="id">Soal 1</span><span class="qx">How many days a week will staff be expected to work in the office?</span></p><div class="opts" style="padding-left:0"><button type="button" class="o" data-i="0"><span class="L">A</span><span class="ot">One day</span></button><button type="button" class="o" data-i="1"><span class="L">B</span><span class="ot">Two days</span></button><button type="button" class="o" data-i="2"><span class="L">C</span><span class="ot">Three days</span></button><button type="button" class="o" data-i="3"><span class="L">D</span><span class="ot">Five days</span></button></div><span class="res" aria-live="polite" lang="id">Belum dijawab</span><div class="qa" lang="id" hidden><span class="chip">Jenis soal: detail: angka disebut langsung</span><div class="blk mine" hidden><p class="pill">Kenapa pilihanmu salah</p><p class="minetx"></p></div><div class="blk"><p class="pill">Jawaban benar</p><p>Maya berkata “We’re expected to be in the office only two days a week.” = Kita diharapkan ke kantor hanya dua hari seminggu. Jawaban benar: B.</p></div><div class="blk"><p class="pill">Contoh</p><ul><li>“We’re expected to be in the office two days a week.” = Kita diharapkan ke kantor dua hari seminggu.</li><li>“Staff are required to attend the meeting.” = Staf wajib menghadiri rapat.</li></ul></div><div class="blk"><p class="pill">Tip</p><ul><li>Kata kunci “only two days a week”: angka dan frekuensi sering diselipkan di tengah kalimat.</li><li>Perhatikan “only”; ia menegaskan jumlah yang kecil.</li></ul></div></div></div><div class="qb" data-why="[&quot;Email tengah malam terjadi “last week”, bukan sebab burnout tahun lalu; ini pengecoh waktu. Contoh: “I answered emails at midnight three times last week.” = Minggu lalu saya menjawab email tengah malam tiga kali.&quot;, &quot;Atasan tidak dikritik di dialog; Maya justru menyarankan bicara dengannya. Contoh: “My manager has always been supportive.” = Atasan saya selalu mendukung.&quot;, &quot;Benar.&quot;, &quot;Makan siang tim disebut Maya sebagai hal yang berguna, bukan sebab burnout. Contoh: “Team lunches help new staff feel welcome.” = Makan siang tim membantu staf baru merasa diterima.&quot;]" data-ans="2"><p class="qline"><span class="qn" lang="id">Soal 2</span><span class="qx">According to Daniel, what contributed most to his burnout last year?</span></p><div class="opts" style="padding-left:0"><button type="button" class="o" data-i="0"><span class="L">A</span><span class="ot">Answering emails at midnight</span></button><button type="button" class="o" data-i="1"><span class="L">B</span><span class="ot">An unsupportive manager</span></button><button type="button" class="o" data-i="2"><span class="L">C</span><span class="ot">His long daily commute</span></button><button type="button" class="o" data-i="3"><span class="L">D</span><span class="ot">Too many team lunches</span></button></div><span class="res" aria-live="polite" lang="id">Belum dijawab</span><div class="qa" lang="id" hidden><span class="chip">Jenis soal: detail dan inferensi: sebab dari kalimat kondisional</span><div class="blk mine" hidden><p class="pill">Kenapa pilihanmu salah</p><p class="minetx"></p></div><div class="blk"><p class="pill">Jawaban benar</p><p>Daniel berkata “If I hadn’t spent two hours commuting every day last year, I wouldn’t have burned out.” = Kalau saya tidak menghabiskan dua jam sehari untuk perjalanan, saya tidak akan burnout. Artinya sebabnya adalah perjalanan pulang-pergi yang panjang. Jawaban benar: C.</p></div><div class="blk"><p class="pill">Contoh</p><ul><li>“If I hadn’t worked so late, I wouldn’t have burned out.” = Kalau saya tidak bekerja selarut itu, saya tidak akan burnout.</li><li>“Her commute takes ninety minutes each way.” = Perjalanannya memakan sembilan puluh menit sekali jalan.</li></ul></div><div class="blk"><p class="pill">Tip</p><ul><li>Kalimat “If I hadn’t + V3, I wouldn’t have + V3” menyatakan sebab yang sebenarnya terjadi: ia benar-benar menghabiskan dua jam di jalan.</li><li>Waspadai pengecoh yang menyebut hal nyata tetapi di waktu berbeda (last week vs last year).</li></ul></div></div></div><div class="qb" data-why="[&quot;Benar.&quot;, &quot;Kesepian tidak disebut; Daniel justru menikmati fleksibilitasnya. Contoh: “Some people feel lonely when they work remotely.” = Sebagian orang merasa kesepian saat bekerja jarak jauh.&quot;, &quot;Koneksi internet tidak dibahas sama sekali. Contoh: “My internet connection dropped during the call.” = Koneksi internet saya putus saat panggilan.&quot;, &quot;Gaji tidak disebut. Contoh: “He earns less than he did in his old job.” = Dia berpenghasilan lebih sedikit daripada di pekerjaan lamanya.&quot;]" data-ans="0"><p class="qline"><span class="qn" lang="id">Soal 3</span><span class="qx">What is Daniel’s main reservation about working from home?</span></p><div class="opts" style="padding-left:0"><button type="button" class="o" data-i="0"><span class="L">A</span><span class="ot">The line between work and personal time becomes blurred</span></button><button type="button" class="o" data-i="1"><span class="L">B</span><span class="ot">It makes him feel lonely</span></button><button type="button" class="o" data-i="2"><span class="L">C</span><span class="ot">His internet connection is unreliable</span></button><button type="button" class="o" data-i="3"><span class="L">D</span><span class="ot">He earns less than he did in the office</span></button></div><span class="res" aria-live="polite" lang="id">Belum dijawab</span><div class="qa" lang="id" hidden><span class="chip">Jenis soal: gagasan utama dan sikap pembicara</span><div class="blk mine" hidden><p class="pill">Kenapa pilihanmu salah</p><p class="minetx"></p></div><div class="blk"><p class="pill">Jawaban benar</p><p>Daniel berkata “Working from home gives me flexibility, but the boundaries get blurred.” = Bekerja dari rumah memberi keleluasaan, tetapi batasnya jadi kabur; ia memberi contoh membalas email tengah malam. Jawaban benar: A.</p></div><div class="blk"><p class="pill">Contoh</p><ul><li>“The boundaries between work and home are blurred.” = Batas antara kerja dan rumah menjadi kabur.</li><li>“I have a few reservations about the plan.” = Saya punya beberapa keberatan tentang rencana itu.</li></ul></div><div class="blk"><p class="pill">Tip</p><ul><li>“X, but Y”: gagasan setelah “but” biasanya yang menjadi poin utama.</li><li>Jawab pertanyaan “main reservation” dengan keberatan, bukan keuntungan.</li></ul></div></div></div><div class="qb" data-why="[&quot;Akhir pekan tidak disebut; aturannya adalah pukul enam setiap hari. Contoh: “I never check my email at weekends.” = Saya tidak pernah membuka email di akhir pekan.&quot;, &quot;Yang disarankan untuk bicara dengan atasan adalah Daniel, bukan Maya. Contoh: “You should ask your manager to reduce your workload.” = Sebaiknya kamu meminta atasanmu mengurangi beban kerjamu.&quot;, &quot;Maya tidak berkata bahwa ia hanya bekerja di hari kantor. Contoh: “She only works on the days she is in the office.” = Dia hanya bekerja pada hari-hari dia berada di kantor.&quot;, &quot;Benar.&quot;]" data-ans="3"><p class="qline"><span class="qn" lang="id">Soal 4</span><span class="qx">How does Maya stop work from taking over her evenings?</span></p><div class="opts" style="padding-left:0"><button type="button" class="o" data-i="0"><span class="L">A</span><span class="ot">She never checks her email at weekends</span></button><button type="button" class="o" data-i="1"><span class="L">B</span><span class="ot">She asks her manager to reduce her workload</span></button><button type="button" class="o" data-i="2"><span class="L">C</span><span class="ot">She only works on the days she is in the office</span></button><button type="button" class="o" data-i="3"><span class="L">D</span><span class="ot">She switches off her laptop at six and keeps it in another room</span></button></div><span class="res" aria-live="polite" lang="id">Belum dijawab</span><div class="qa" lang="id" hidden><span class="chip">Jenis soal: detail: cara yang disebut langsung</span><div class="blk mine" hidden><p class="pill">Kenapa pilihanmu salah</p><p class="minetx"></p></div><div class="blk"><p class="pill">Jawaban benar</p><p>Maya berkata “I draw the line at six o’clock. Unless something is truly urgent, I switch off my laptop and leave it in another room.” Jawaban benar: D.</p></div><div class="blk"><p class="pill">Contoh</p><ul><li>“I draw the line at six o’clock.” = Saya menarik batas pukul enam.</li><li>“Unless it’s urgent, I don’t answer calls after dinner.” = Kecuali mendesak, saya tidak menjawab telepon setelah makan malam.</li></ul></div><div class="blk"><p class="pill">Tip</p><ul><li>“draw the line” = menetapkan batas yang tidak dilanggar.</li><li>“Unless” = kecuali; Maya membuat satu pengecualian saja.</li></ul></div></div></div><div class="qb" data-why="[&quot;Ia pernah hampir berhenti (“nearly did”) di masa lalu, tetapi sekarang tidak berencana berhenti. Contoh: “She nearly quit last year, but she stayed.” = Dia hampir berhenti tahun lalu, tetapi bertahan.&quot;, &quot;Benar.&quot;, &quot;Kantor dua hari adalah kebijakan, dan Maya hanya menyarankan Selasa dan Kamis. Contoh: “He prefers to work in the office five days a week.” = Dia lebih suka bekerja di kantor lima hari seminggu.&quot;, &quot;Maya menyarankan bicara dengan atasan, bukan menyerahkan tugas kepadanya. Contoh: “Could you take over some of my tasks?” = Bisakah kamu mengambil alih sebagian tugas saya?&quot;]" data-ans="1"><p class="qline"><span class="qn" lang="id">Soal 5</span><span class="qx">What does Daniel decide to do?</span></p><div class="opts" style="padding-left:0"><button type="button" class="o" data-i="0"><span class="L">A</span><span class="ot">Quit his job at the end of the month</span></button><button type="button" class="o" data-i="1"><span class="L">B</span><span class="ot">Raise his workload with his manager on Friday</span></button><button type="button" class="o" data-i="2"><span class="L">C</span><span class="ot">Spend all five days in the office</span></button><button type="button" class="o" data-i="3"><span class="L">D</span><span class="ot">Ask Maya to take over some of his tasks</span></button></div><span class="res" aria-live="polite" lang="id">Belum dijawab</span><div class="qa" lang="id" hidden><span class="chip">Jenis soal: inferensi: keputusan di akhir percakapan</span><div class="blk mine" hidden><p class="pill">Kenapa pilihanmu salah</p><p class="minetx"></p></div><div class="blk"><p class="pill">Jawaban benar</p><p>Daniel berkata “I’ll bring it up on Friday, provided she isn’t too busy.” = Saya akan membahasnya hari Jumat, asalkan dia tidak terlalu sibuk; “it” = beban kerjanya. Jawaban benar: B.</p></div><div class="blk"><p class="pill">Contoh</p><ul><li>“I’ll bring it up on Friday, provided she isn’t too busy.” = Saya akan membahasnya hari Jumat, asalkan dia tidak terlalu sibuk.</li><li>“Let me raise this issue at the next meeting.” = Biar saya angkat masalah ini di rapat berikutnya.</li></ul></div><div class="blk"><p class="pill">Tip</p><ul><li>“bring it up” = mengangkat topik; cari tahu apa yang dirujuk “it” dari kalimat sebelumnya.</li><li>“provided (that)” = asalkan; ia hanya menambah syarat, bukan mengubah keputusan.</li></ul></div></div></div><div class="bar"><span class="score" aria-live="polite" lang="id">Belum dijawab</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn peek" lang="id">Lihat semua pembahasan</button><button type="button" class="btn reset" lang="id">Ulangi</button></span></div></div><div class="shared" hidden><div class="card"><h3 lang="id">Transkrip</h3><div class="turns"><div class="turn n"><div class="who">Narrator</div><div class="say">Please listen to a conversation between two colleagues.</div></div><div class="turn m"><div class="who">Maya</div><div class="say">Daniel, have you read the email about the new hybrid policy? We're expected to be in the office only two days a week.<div class="gloss tr" lang="id">Daniel, sudah baca email tentang kebijakan hibrida yang baru? Kita diharapkan ke kantor hanya dua hari seminggu.</div></div></div><div class="turn l"><div class="who">Daniel</div><div class="say">I have, and honestly I'm torn. If I hadn't spent two hours commuting every day last year, I wouldn't have burned out, and I wouldn't be so wary of going back now.<div class="gloss tr" lang="id">Sudah, dan jujur saya bimbang. Kalau tahun lalu saya tidak menghabiskan dua jam sehari untuk perjalanan pulang-pergi, saya tidak akan kelelahan sampai burnout, dan sekarang saya tidak akan secemas ini untuk kembali.</div></div></div><div class="turn m"><div class="who">Maya</div><div class="say">I remember. You were close to quitting, weren't you?<div class="gloss tr" lang="id">Saya ingat. Kamu hampir berhenti kerja, kan?</div></div></div><div class="turn l"><div class="who">Daniel</div><div class="say">I nearly did. Working from home gives me flexibility, but the boundaries get blurred. I answered emails at midnight three times last week.<div class="gloss tr" lang="id">Hampir. Bekerja dari rumah memberi saya keleluasaan, tetapi batasnya jadi kabur. Minggu lalu saya menjawab email tengah malam tiga kali.</div></div></div><div class="turn m"><div class="who">Maya</div><div class="say">That's exactly why I draw the line at six o'clock. Unless something is truly urgent, I switch off my laptop and leave it in another room.<div class="gloss tr" lang="id">Justru itu sebabnya saya menarik batas pukul enam. Kecuali ada hal yang benar-benar mendesak, saya mematikan laptop dan menaruhnya di ruangan lain.</div></div></div><div class="turn l"><div class="who">Daniel</div><div class="say">I wish I had your discipline. When my workload piles up, I just take on more tasks, and then I'm completely overwhelmed.<div class="gloss tr" lang="id">Andai saya punya disiplinmu. Ketika beban kerja menumpuk, saya malah menerima tugas tambahan, lalu benar-benar kewalahan.</div></div></div><div class="turn m"><div class="who">Maya</div><div class="say">Why not talk to your manager? If you told her how much you're juggling, she'd probably redistribute some of it.<div class="gloss tr" lang="id">Kenapa tidak bicara dengan atasanmu? Kalau kamu menceritakan berapa banyak yang kamu tangani sekaligus, dia mungkin akan membagi ulang sebagian.</div></div></div><div class="turn l"><div class="who">Daniel</div><div class="say">You're right. I'll bring it up on Friday, provided she isn't too busy.<div class="gloss tr" lang="id">Kamu benar. Saya akan membahasnya hari Jumat, asalkan dia tidak terlalu sibuk.</div></div></div><div class="turn m"><div class="who">Maya</div><div class="say">Good. And try coming in on Tuesdays and Thursdays. The team lunches are surprisingly useful for keeping up with everyone.<div class="gloss tr" lang="id">Bagus. Dan cobalah datang ke kantor hari Selasa dan Kamis. Makan siang tim ternyata berguna untuk mengikuti kabar semua orang.</div></div></div></div></div><div class="card"><h3 lang="id">Grammar</h3><div class="exs" style="gap:12px"><article class="gp"><h4 class="gph">If I hadn’t spent two hours commuting, I wouldn’t have burned out. / …I wouldn’t be so wary now.</h4><p class="mean" lang="id">Conditional campuran dan tipe 3: pengandaian tentang masa lalu yang tidak terjadi (had + V3) dengan hasil di masa lalu (would have + V3) atau di masa kini (would + V1).</p><div class="exs"><div class="exl"><div>If I hadn’t spent two hours commuting, I wouldn’t have burned out.</div><div class="gloss tr" lang="id">Kalau saya tidak menghabiskan dua jam di jalan, saya tidak akan burnout. (tipe 3)</div></div><div class="exl"><div>If I hadn’t burned out, I would still be in that job.</div><div class="gloss tr" lang="id">Kalau saya tidak burnout, saya masih di pekerjaan itu sekarang. (campuran)</div></div><div class="exl"><div>If you told her, she’d probably redistribute the work.</div><div class="gloss tr" lang="id">Kalau kamu memberi tahu dia, dia mungkin membagi ulang pekerjaannya. (tipe 2)</div></div></div><p class="note" lang="id">Formal: <i>Had I not spent two hours commuting, I would not have burned out.</i> (inversi, tulisan resmi). Sehari-hari: <i>If I hadn’t spent so long commuting, I wouldn’t have burned out.</i></p></article><article class="gp"><h4 class="gph">unless / provided (that)</h4><p class="mean" lang="id">Dua kata penghubung kondisi: unless = kecuali jika (if … not); provided (that) = asalkan.</p><div class="exs"><div class="exl"><div>Unless something is urgent, I switch off my laptop.</div><div class="gloss tr" lang="id">Kecuali ada yang mendesak, saya mematikan laptop.</div></div><div class="exl"><div>I’ll bring it up on Friday, provided she isn’t too busy.</div><div class="gloss tr" lang="id">Saya akan membahasnya hari Jumat, asalkan dia tidak terlalu sibuk.</div></div></div><p class="note" lang="id">“Unless” sudah bermakna negatif: jangan tulis <i>unless … not</i>. Formal: <i>provided that</i>, <i>on condition that</i>. Sehari-hari: <i>as long as</i>, <i>so long as</i>.</p></article><article class="gp"><h4 class="gph">I wish I had … / I wish I had done …</h4><p class="mean" lang="id">Menyatakan penyesalan atau keinginan yang tidak nyata: wish + past simple (situasi sekarang), wish + past perfect (penyesalan masa lalu).</p><div class="exs"><div class="exl"><div>I wish I had your discipline.</div><div class="gloss tr" lang="id">Andai saya punya disiplinmu. (kenyataannya tidak)</div></div><div class="exl"><div>I wish I had talked to my manager earlier.</div><div class="gloss tr" lang="id">Andai saya bicara dengan atasan lebih awal. (kenyataannya tidak)</div></div></div><p class="note" lang="id">Formal: <i>If only I had your discipline.</i> (lebih dramatis). Sehari-hari: <i>I wish I had your discipline.</i> Setelah wish untuk situasi sekarang boleh <i>were</i> untuk semua subjek: <i>I wish I were more organised.</i></p></article></div></div><div class="card"><h3 lang="id">Vocabulary</h3><div class="tw"><table><thead><tr><th>Word</th><th>IPA</th><th>Arti</th></tr></thead><tbody><tr><td class="w">hybrid</td><td>/ˈhaɪ.brɪd/</td><td class="mn" lang="id">hibrida (campuran kerja kantor dan rumah)</td></tr><tr><td class="w">torn</td><td>/tɔːrn/</td><td class="mn" lang="id">bimbang, terbelah antara dua pilihan</td></tr><tr><td class="w">commute</td><td>/kəˈmjuːt/</td><td class="mn" lang="id">bepergian pulang-pergi ke tempat kerja</td></tr><tr><td class="w">burn out</td><td>/bɝːn aʊt/</td><td class="mn" lang="id">kelelahan total (burnout)</td></tr><tr><td class="w">flexibility</td><td>/ˌflek.səˈbɪl.ə.t̬i/</td><td class="mn" lang="id">keleluasaan, fleksibilitas</td></tr><tr><td class="w">boundary</td><td>/ˈbaʊn.dɚ.i/</td><td class="mn" lang="id">batas (boundaries = batas-batas)</td></tr><tr><td class="w">blurred</td><td>/blɝːd/</td><td class="mn" lang="id">kabur, tidak jelas batasnya</td></tr><tr><td class="w">draw the line</td><td>/drɑː ðə laɪn/</td><td class="mn" lang="id">menetapkan batas yang tidak dilanggar</td></tr><tr><td class="w">switch off</td><td>/swɪtʃ ɔːf/</td><td class="mn" lang="id">mematikan; berhenti memikirkan pekerjaan</td></tr><tr><td class="w">workload</td><td>/ˈwɝːk.loʊd/</td><td class="mn" lang="id">beban kerja</td></tr><tr><td class="w">pile up</td><td>/paɪl ʌp/</td><td class="mn" lang="id">menumpuk</td></tr><tr><td class="w">take on</td><td>/teɪk ɑːn/</td><td class="mn" lang="id">menerima (tugas, tanggung jawab)</td></tr><tr><td class="w">overwhelmed</td><td>/ˌoʊ.vɚˈwelmd/</td><td class="mn" lang="id">kewalahan</td></tr><tr><td class="w">juggle</td><td>/ˈdʒʌɡ.əl/</td><td class="mn" lang="id">menangani beberapa hal sekaligus</td></tr><tr><td class="w">redistribute</td><td>/ˌriː.dɪˈstrɪb.juːt/</td><td class="mn" lang="id">membagi ulang</td></tr><tr><td class="w">keep up with</td><td>/kiːp ʌp wɪð/</td><td class="mn" lang="id">mengikuti kabar, tidak ketinggalan</td></tr></tbody></table></div></div></div></section>
+  <footer class="ft" lang="id">Sumber/acuan: CEFR B2 (Cambridge English Profile, topik work and employment; grammar conditionals, unless/provided that, wish). Dialog dibuat sendiri dengan bantuan Claude. Audio: Kokoro TTS, suara bawaan (af_heart narator dan Maya, am_adam Daniel).</footer>
+</main>
+<script>
+(function(){
+  var LET='ABCD';
+  var packs=document.querySelectorAll('.pack'), tabs=document.querySelectorAll('.tabs a');
+  function show(scroll){
+    var id=(location.hash||'').replace('#','');
+    var ok=false; packs.forEach(function(p){ if(p.id===id) ok=true; });
+    if(!ok) id='l8-en';
+    packs.forEach(function(p){ p.hidden=(p.id!==id); });
+    tabs.forEach(function(a){ if(a.getAttribute('data-t')===id){a.setAttribute('aria-current','page');} else {a.removeAttribute('aria-current');} });
+    if(scroll){ window.scrollTo(0,0); }
+  }
+  window.addEventListener('hashchange',function(){show(true);});
+  show(false);
+  packs.forEach(function(pack){
+    var qbs=pack.querySelectorAll('.qb'), total=qbs.length, score=0, done=0;
+    var sc=pack.querySelector('.score'), shared=pack.querySelector('.shared');
+    function upd(){
+      sc.textContent = done===0 ? 'Belum dijawab' : 'Skor '+score+' dari '+total+(done<total?' ('+done+' dijawab)':'');
+      if(done===total) shared.hidden=false;
+    }
+    function finish(qb,pick){
+      if(qb.classList.contains('answered')) return;
+      qb.classList.add('answered'); done++;
+      var ans=parseInt(qb.getAttribute('data-ans'),10), os=qb.querySelectorAll('.o'), res=qb.querySelector('.res');
+      os[ans].classList.add('good');
+      if(pick===ans){ score++; res.textContent='Benar. Jawaban: '+LET.charAt(ans)+'.'; res.className='res good'; }
+      else if(pick>=0){ os[pick].classList.add('bad'); res.textContent='Kurang tepat. Jawaban yang benar: '+LET.charAt(ans)+'.'; res.className='res bad'; }
+      else { res.textContent='Jawaban yang benar: '+LET.charAt(ans)+'.'; res.className='res'; }
+      qb.querySelector('.qa').hidden=false;
+      var mine=qb.querySelector('.mine');
+      if(pick>=0 && pick!==ans){ try{ var why=JSON.parse(qb.getAttribute('data-why')); qb.querySelector('.minetx').textContent='('+LET.charAt(pick)+') '+why[pick]; mine.hidden=false; }catch(e){} }
+      upd();
+    }
+    qbs.forEach(function(qb){
+      qb.querySelectorAll('.o').forEach(function(b){
+        b.addEventListener('click',function(){ finish(qb,parseInt(b.getAttribute('data-i'),10)); });
+      });
+    });
+    pack.querySelector('.peek').addEventListener('click',function(){
+      qbs.forEach(function(qb){ finish(qb,-1); }); shared.hidden=false;
+    });
+    pack.querySelector('.reset').addEventListener('click',function(){
+      score=0; done=0; shared.hidden=true;
+      qbs.forEach(function(qb){
+        qb.classList.remove('answered');
+        qb.querySelectorAll('.o').forEach(function(b){b.classList.remove('good','bad');});
+        var r=qb.querySelector('.res'); r.textContent='Belum dijawab'; r.className='res';
+        qb.querySelector('.qa').hidden=true; var mm=qb.querySelector('.mine'); if(mm) mm.hidden=true;
+      });
+      sc.textContent='Belum dijawab';
+    });
+  });
+  document.querySelectorAll('.rd-toggle').forEach(function(box){
+    var pack=box.closest('.pack'), bs=box.querySelectorAll('button');
+    bs.forEach(function(b){
+      b.addEventListener('click',function(){
+        var r=b.getAttribute('data-m')==='r';
+        pack.classList.toggle('ja-r',r);
+        bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      });
+    });
+  });
+})();
+
+document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){var c=b.getAttribute('data-tog');var on=document.body.classList.toggle(c);b.setAttribute('aria-pressed',on?'false':'true');b.textContent=b.getAttribute('data-l')+': '+(on?'Off':'On');});});
+</script>
+</body>
+</html>
