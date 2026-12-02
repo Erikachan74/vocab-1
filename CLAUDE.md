@@ -106,3 +106,9 @@ Dipilih dari topik GitHub `japanese-language`. Hanya sebagai acuan; tidak ada ko
 
 - Setiap kartu audio di tab Pelafalan (blok `pron`, termasuk pasangan bunyi mirip, hitungan, dan kata pembanding) WAJIB menampilkan, selalu terlihat (tidak bergantung tombol Kana/Romaji/Pinyin), bacaan dan arti tiap kata: Jepang romaji, Mandarin pinyin, Inggris IPA atau respelling. Isi lewat field `rd` pada item: `[[kata, bacaan, arti], ...]`, satu baris per kata (kata pembanding juga). Hanya kartu "Semua kata berurutan" yang boleh tanpa `rd`.
 - Isi `rd` teks polos, bukan hasil `glyph()` atau `J()`.
+
+## Pelafalan: tabel "Bunyi dan tekanan" wajib beraudio (WAJIB, berlaku mulai 2 Desember 2026)
+
+- Reza bilang catatan tertulis saja membingungkan; dia butuh contoh cara ngomongnya. Setiap baris tabel "Bunyi dan tekanan yang perlu dijaga" (Inggris), tabel nada/pinyin (Mandarin), dan tabel bunyi/pitch accent (Jepang) WAJIB punya pemutar `<audio>` sendiri di barisnya (file `audio/<kelas>-fitur<N>.mp3`), bukan hanya teks.
+- Isi audio tiap baris: narator menyebut fitur singkat (kalimat pendek, bahasa target), contoh kata diucapkan 2 kali dengan jeda 2 detik untuk menirukan, lalu kontras bila ada (mis. they/day, work/walk, wanted/burned). Kata tunggal Inggris lewat `en_kata()`; Mandarin dan Jepang ikuti aturan suara masing-masing.
+- Cek ASR pada kalimat narator dan kata contoh seperti audio lain, lalu unggah mp3 ke Drive "Audio Listening" dengan penamaan biasa.
