@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar+Writing 11 · Inggris B2 · Reported speech dan passive reporting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; sticky tabs pick a lesson and language; each pack runs audio, quiz, summary, transcript, grammar, vocabulary. */
+:root{
+  --bg:#E8F0FC; --surface:#ffffff; --ink:#14204a; --muted:#56638a;
+  --head:#1C3275; --fill:#1C3275; --on-fill:#ffffff; --gold:#F5A623; --line:#cfdaf0;
+  --good:#17724a; --good-bg:#e0f3e8; --bad:#a8231b; --bad-bg:#fbe6e4; --soft:#f3f7fe; --zebra:#f1f3f7;
+  --f-body:'Noto Sans','Noto Sans SC','Noto Sans JP','Noto Sans CJK SC','Noto Sans CJK JP','Noto Sans CJK TC',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+    --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+    --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+  --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+  --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:1.7rem;line-height:1.2;color:var(--head);text-wrap:balance}
+h2{margin:0;font-size:1.25rem;line-height:1.3;color:var(--head);text-wrap:balance}
+h3{margin:0;font-size:1.05rem;color:var(--head)}
+h4{margin:0;font-size:1rem;color:var(--head)}
+p{margin:0}
+.sub{color:var(--muted)}
+.how{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gl{font-size:.8rem;font-weight:700;color:var(--muted);width:100%}
+.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--head);text-decoration:none;font-weight:500;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current="page"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill);font-weight:700}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pack{display:flex;flex-direction:column;gap:20px}
+.pack[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;gap:16px}
+.card header{display:flex;flex-direction:column;gap:4px}
+audio{width:100%;color-scheme:light dark}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;counter-reset:q}
+.q{counter-increment:q;display:flex;flex-direction:column;gap:10px}
+.qt{font-weight:700;display:flex;gap:10px}
+.qt::before{content:counter(q);flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-size:.85rem;font-weight:700;margin-top:2px}
+.qx{flex:1;min-width:0}
+.opts{display:flex;flex-direction:column;gap:8px;padding-left:2.5rem}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.ot{flex:1;min-width:0}
+.o:hover{border-color:var(--head)}
+.o .L{flex:none;width:1.5rem;height:1.5rem;border-radius:6px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--head);margin-top:1px}
+.q.answered .o{cursor:default}
+.q.answered .o:hover{border-color:var(--line)}
+.o.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.o.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.ex{margin-left:2.5rem;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0;font-size:.93rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.score{font-weight:700;color:var(--head)}
+.btn{font:inherit;font-weight:500;background:transparent;color:var(--head);border:1px solid var(--head);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.btn[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.seg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quizbox{display:flex;flex-direction:column;gap:16px}
+.summary{background:var(--soft);border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0}
+/* stacked foreign text over reading */
+.g{display:inline-block;white-space:nowrap;margin-block:3px;vertical-align:top}
+.c{display:inline-flex;flex-direction:column;align-items:center;padding:0 1px;vertical-align:top}
+.h{font-size:1.28em;line-height:1.3}
+.p{font-size:.6em;line-height:1.15;color:var(--muted);font-weight:500;letter-spacing:.01em}
+.zhq{font-size:1.05rem}
+.o .zhq,.qt.zhq{font-size:1rem}
+.pack.ja-r .pk{display:none}
+.pack:not(.ja-r) .pr{display:none}
+.turns{display:flex;flex-direction:column;gap:10px}
+.turn{display:grid;grid-template-columns:4.6rem 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--soft);border-left:5px solid var(--line)}
+.turn.m{border-left-color:var(--gold)}
+.turn.l{border-left-color:var(--fill)}
+.turn.n .say{color:var(--muted)}
+.who{font-weight:700;color:var(--head);text-align:center}
+.say{line-height:1.45}
+.gp{background:var(--soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.gp .mean{font-weight:500}
+.gp .note{font-size:.92rem;color:var(--muted)}
+.exs{display:flex;flex-direction:column;gap:8px}
+.exl{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--surface);border-radius:8px;border:1px solid var(--line)}
+.exl .gloss{font-size:.9rem;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--fill);color:var(--on-fill);text-align:left;font-weight:700;padding:8px 12px;white-space:nowrap}
+td{padding:6px 12px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+td.w{font-weight:700;font-size:1.02rem;white-space:nowrap}
+td.mn{min-width:9rem}
+.gph{display:block;line-height:1.5}
+.kw{display:flex;flex-direction:column;gap:6px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.kwr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kw .eq{color:var(--muted)}
+.ir{color:var(--muted);font-size:.88em}
+.pill{font-weight:700;color:var(--head)}
+@media (max-width:420px){.turn{grid-template-columns:1fr;gap:4px}.who{text-align:left}.opts,.ex{padding-left:0;margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.chip{display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--fill);color:var(--on-fill);font-size:.85rem;font-weight:700}
+.qa[hidden],.shared[hidden]{display:none}
+.qa{display:flex;flex-direction:column;gap:12px}
+.qb{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.qb:first-of-type{border-top:0;padding-top:0}
+.qline{font-weight:700;font-size:1.05rem;display:flex;gap:10px}
+.qline .qx{flex:1;min-width:0}
+.qn{flex:none;background:var(--fill);color:var(--on-fill);border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:700;height:fit-content;margin-top:3px}
+.res{font-weight:700}
+.res.good{color:var(--good)}.res.bad{color:var(--bad)}
+.blk{display:flex;flex-direction:column;gap:6px}
+.blk ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.pill{font-weight:700;color:var(--head)}
+.shared{display:flex;flex-direction:column;gap:20px}
+
+.nopy .p{display:none}
+.notr .tr{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card h3{margin-top:4px}
+.instr{color:var(--muted);font-size:.93rem}
+.scoreline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+.fillrow input[type=text]{flex:1;min-width:8rem;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+.fillrow input.good{border-color:var(--good);background:var(--good-bg)}
+.fillrow input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.blank{display:inline-block;min-width:3em;border-bottom:2px dotted var(--muted);margin:0 2px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--soft);border:1px dashed var(--line);border-radius:10px}
+.bank span{padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.det summary{cursor:pointer;color:var(--head);font-weight:700;min-height:32px}
+.det ul{margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.prow .top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.prow .pw{font-size:1.15rem;font-weight:700}
+.dl{font-size:.85rem;color:var(--head)}
+.chk{display:flex;flex-direction:column;gap:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;min-height:36px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+textarea.wr{width:100%;min-height:150px;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ck li::before{content:"○ ";color:var(--muted)}
+.ck li.ok::before{content:"✓ ";color:var(--good);font-weight:700}
+.ck li.no::before{content:"✗ ";color:var(--bad);font-weight:700}
+.mdl{background:var(--soft);border-left:4px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0}
+.tw table{min-width:520px}
+.fp{display:flex;flex-direction:column;gap:2px}
+.cn{font-size:.82rem;color:var(--muted)}
+footer.ft{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.fillrow .btn{white-space:nowrap}
+.hanw{font-size:1.3rem}
+.tabs a{cursor:pointer}
+.vcs{display:flex;flex-direction:column;gap:10px}
+.vc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.vh{min-width:4.2rem;font-size:1.15rem;font-weight:700}
+.vb{flex:1;min-width:11rem;display:flex;flex-direction:column;gap:4px}
+.vc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+@media (max-width:480px){.vc2{grid-template-columns:1fr}}
+.sumbar{position:static}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h1>Grammar+Writing 11: Inggris B2 · Reported speech, reporting verbs, passive reporting</h1>
+    <p class="sub" lang="id">Fase 1, Jumat 4 Desember 2026. Pola utama reported speech (backshift, pertanyaan tidak langsung); pola pendukung reporting verbs dan passive reporting structures (It is said that / X is said to); tema misinformasi dan literasi media, sama dengan Listening 12 dan Vocab 11. Latihan lalu tugas Writing 150 sampai 200 kata.</p>
+    <ol class="how" lang="id"><li>Baca tab Pola dulu. Ada bentuk Formal dan Sehari-hari.</li><li>Kerjakan Latihan: cloze, pilihan ganda, dan key word transformation (isian 2 sampai 5 kata). Jawaban salah dibahas lengkap.</li><li>Tulis di tab Writing, cek mandiri, lalu salin untuk dikoreksi Claude di Project khusus.</li></ol>
+    <div class="tools"><span class="score" id="sumscore">Skor total 0 dari 0</span><button type="button" class="btn" data-tog="notr" data-l="Terjemahan" aria-pressed="true">Terjemahan: On</button></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Bagian kelas"><div class="grp"></div></nav>
+  <div id="main" style="display:flex;flex-direction:column;gap:20px"></div>
+  <footer class="ft" lang="id">Sumber/acuan: CEFR B2 sampai C1 (Cambridge English Profile; pola soal setara Cambridge B2 First: multiple-choice cloze dan key word transformation, soal orisinal). Grammar: reported speech, reporting verbs, passive reporting structures. Tema sama dengan Listening 12 dan Vocab 11 hari ini. Kelas dibuat dengan bantuan Claude.</footer>
+</main>
+<script type="application/json" id="data">{"tabs": [{"id": "pola", "label": "1 · Pola", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">Pola utama: reported speech (ucapan tidak langsung)<\/h3><p class=\"instr\" lang=\"id\">Level B2. Tema sama dengan Listening 12 dan Vocab 11 hari ini: misinformasi dan literasi media. Ketika melaporkan ucapan orang lain dengan kata kerja pelapor di masa lampau (said, told, asked), tense “mundur satu tingkat” dan penunjuk waktu serta tempat ikut berubah.<\/p><div class=\"tw\"><table><thead><tr><th>Ucapan langsung<\/th><th>Ucapan tidak langsung<\/th><th>Contoh<\/th><\/tr><\/thead><tbody><tr><td>present simple<\/td><td>past simple<\/td><td>“It is false.” → She said it was false.<\/td><\/tr><tr><td>present continuous<\/td><td>past continuous<\/td><td>“I am checking it.” → He said he was checking it.<\/td><\/tr><tr><td>past simple / present perfect<\/td><td>past perfect<\/td><td>“I shared it.” → He admitted he had shared it.<\/td><\/tr><tr><td>will / can / may<\/td><td>would / could / might<\/td><td>“We will publish a correction.” → They said they would publish a correction.<\/td><\/tr><tr><td>now, today, tomorrow, yesterday<\/td><td>then, that day, the next day, the day before<\/td><td>“I’ll call tomorrow.” → She said she would call the next day.<\/td><\/tr><\/tbody><\/table><\/div><div class=\"exs\" style=\"gap:12px;margin-top:12px\"><article class=\"gp\"><h4 class=\"gph\">Pernyataan: said (that) / told + objek<\/h4><p class=\"mean\" lang=\"id\">Pola: S + said (that) + klausa mundur satu tingkat; atau S + told + orang + (that) + klausa. Kata <i>that<\/i> boleh dibuang. Setelah <i>say<\/i> tidak ada objek orang (kecuali <i>say to<\/i>); setelah <i>tell<\/i> harus ada orang.<\/p><div class=\"exs\"><div class=\"exl\"><div>“I have checked the source,” said Leo. → Leo said (that) he had checked the source.<\/div><div class=\"gloss tr\" lang=\"id\">Leo bilang dia sudah memeriksa sumbernya.<\/div><\/div><div class=\"exl\"><div>“The post is fake,” she told me. → She told me (that) the post was fake.<\/div><div class=\"gloss tr\" lang=\"id\">Dia memberi tahu saya bahwa postingan itu palsu.<\/div><\/div><div class=\"exl\"><div>“We will remove it,” the company said. → The company said it would remove it.<\/div><div class=\"gloss tr\" lang=\"id\">Perusahaan itu bilang akan menghapusnya.<\/div><\/div><\/div><p class=\"note\" lang=\"id\">Formal: <i>The spokesperson stated that the post had been removed.<\/i> Sehari-hari: <i>She said they’d already taken it down.<\/i> Bila isinya masih benar sekarang atau kata kerja pelapor present (<i>says<\/i>), tense tidak harus mundur: <i>She says it is false.<\/i><\/p><\/article><article class=\"gp\"><h4 class=\"gph\">Pertanyaan: asked + whether / if / kata tanya<\/h4><p class=\"mean\" lang=\"id\">Pertanyaan tidak langsung memakai urutan kalimat biasa (subjek + kata kerja), tanpa do/does/did, tanpa tanda tanya. Pertanyaan ya/tidak memakai <i>if<\/i> atau <i>whether<\/i>.<\/p><div class=\"exs\"><div class=\"exl\"><div>“Where did you find the story?” → She asked where I had found the story.<\/div><div class=\"gloss tr\" lang=\"id\">Dia bertanya di mana aku menemukan beritanya.<\/div><\/div><div class=\"exl\"><div>“Have you checked the source?” → He asked whether I had checked the source.<\/div><div class=\"gloss tr\" lang=\"id\">Dia bertanya apakah aku sudah memeriksa sumbernya.<\/div><\/div><\/div><p class=\"note\" lang=\"id\">Salah: <i>She asked where did I find it.<\/i> Benar: <i>She asked where I had found it.<\/i> Formal: <i>He enquired whether the source had been verified.<\/i> Sehari-hari: <i>He wanted to know if I’d checked.<\/i><\/p><\/article><article class=\"gp\"><h4 class=\"gph\">Perintah dan saran: told / asked / advised / warned + to<\/h4><p class=\"mean\" lang=\"id\">Perintah dan permintaan memakai infinitive: <i>told sb to do<\/i>, <i>told sb not to do<\/i>. Banyak reporting verbs punya pola khusus (lihat bagian berikut).<\/p><div class=\"exs\"><div class=\"exl\"><div>“Don’t share it!” → She told me not to share it.<\/div><div class=\"gloss tr\" lang=\"id\">Dia menyuruh saya jangan membagikannya.<\/div><\/div><div class=\"exl\"><div>“Please verify the claim.” → He asked us to verify the claim.<\/div><div class=\"gloss tr\" lang=\"id\">Dia meminta kami memverifikasi klaimnya.<\/div><\/div><\/div><p class=\"note\" lang=\"id\">Formal: <i>The editor instructed staff to verify every claim.<\/i> Sehari-hari: <i>She told us to double-check everything.<\/i><\/p><\/article><\/div>"}, {"t": "html", "html": "<h3 lang=\"id\">Pola pendukung 1: reporting verbs dan polanya<\/h3><p class=\"instr\" lang=\"id\">Kata kerja pelapor yang lebih spesifik daripada said membuat tulisan B2 lebih tajam. Setiap kata kerja punya pola sendiri; hafalkan polanya, bukan hanya artinya.<\/p><div class=\"tw\"><table><thead><tr><th>Pola<\/th><th>Kata kerja<\/th><th>Contoh<\/th><\/tr><\/thead><tbody><tr><td>+ that-clause<\/td><td>claim, state, explain, insist, admit, argue, announce<\/td><td>She insisted that the story was true.<\/td><\/tr><tr><td>+ -ing<\/td><td>admit, deny, suggest, recommend<\/td><td>He denied spreading the rumour.<\/td><\/tr><tr><td>+ object + to + base verb<\/td><td>advise, warn, tell, ask, remind, encourage<\/td><td>She advised me to check the source.<\/td><\/tr><tr><td>+ object + of / for / against + -ing<\/td><td>accuse sb of, blame sb for, warn sb against, apologise for<\/td><td>They accused the site of publishing fake news.<\/td><\/tr><\/tbody><\/table><\/div><div class=\"exs\" style=\"gap:12px;margin-top:12px\"><article class=\"gp\"><h4 class=\"gph\">Kesalahan umum Reza dan orang Indonesia<\/h4><p class=\"mean\" lang=\"id\">Jangan menirukan pola bahasa Indonesia “menyarankan dia untuk …”.<\/p><div class=\"exs\"><div class=\"exl\"><div>✗ He suggested me to check it. ✓ He suggested that I check it. / He suggested checking it.<\/div><div class=\"gloss tr\" lang=\"id\">Dia menyarankan saya memeriksanya. (suggest tidak pakai objek + to)<\/div><\/div><div class=\"exl\"><div>✗ She denied to share it. ✓ She denied sharing it.<\/div><div class=\"gloss tr\" lang=\"id\">Dia menyangkal membagikannya. (deny + -ing)<\/div><\/div><div class=\"exl\"><div>✗ He accused me to lie. ✓ He accused me of lying.<\/div><div class=\"gloss tr\" lang=\"id\">Dia menuduh saya berbohong. (accuse + of + -ing)<\/div><\/div><\/div><p class=\"note\" lang=\"id\">Formal: <i>The minister rejected the allegation that he had misled parliament.<\/i> Sehari-hari: <i>He said he hadn’t lied to anyone.<\/i><\/p><\/article><\/div>"}, {"t": "html", "html": "<h3 lang=\"id\">Pola pendukung 2: passive reporting structures<\/h3><p class=\"instr\" lang=\"id\">Dipakai di berita dan tulisan akademik untuk menyampaikan informasi tanpa menyebut siapa yang berkata. Dua bentuk: <i>It is said/believed/reported that + klausa<\/i> dan <i>X is said/believed/reported to + infinitive<\/i>.<\/p><div class=\"tw\"><table><thead><tr><th>Makna<\/th><th>Bentuk<\/th><th>Contoh<\/th><\/tr><\/thead><tbody><tr><td>keadaan sekarang<\/td><td>X is said to + base verb<\/td><td>The video is said to be a fake.<\/td><\/tr><tr><td>peristiwa lampau<\/td><td>X is said to have + V3<\/td><td>The post is reported to have been viewed two million times.<\/td><\/tr><tr><td>sedang berlangsung<\/td><td>X is said to be + V-ing<\/td><td>The minister is believed to be preparing a statement.<\/td><\/tr><tr><td>bentuk dengan it<\/td><td>It is believed that + klausa<\/td><td>It is believed that the story was invented.<\/td><\/tr><\/tbody><\/table><\/div><div class=\"exs\" style=\"gap:12px;margin-top:12px\"><article class=\"gp\"><h4 class=\"gph\">It is said that … = X is said to …<\/h4><p class=\"mean\" lang=\"id\">Dua kalimat berikut bermakna sama. Bentuk kedua lebih ringkas dan umum di berita.<\/p><div class=\"exs\"><div class=\"exl\"><div>It is believed that the photo was edited. = The photo is believed to have been edited.<\/div><div class=\"gloss tr\" lang=\"id\">Foto itu diyakini telah disunting.<\/div><\/div><div class=\"exl\"><div>It is thought that she lives abroad. = She is thought to live abroad.<\/div><div class=\"gloss tr\" lang=\"id\">Dia diperkirakan tinggal di luar negeri.<\/div><\/div><\/div><p class=\"note\" lang=\"id\">Formal/berita: <i>It is alleged that …<\/i>, <i>is understood to have …<\/i>. Sehari-hari: <i>People say that …<\/i>, <i>apparently …<\/i>. Setelah <i>It is said<\/i> selalu dipakai that-clause; bentuk infinitive hanya dengan subjek yang sebenarnya (<i>The photo is said to …<\/i>).<\/p><\/article><\/div>"}]}, {"id": "latihan", "label": "2 · Latihan", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">Multiple-choice cloze: Why do false stories travel so fast?<\/h3><p class=\"instr\" lang=\"id\">Baca teks (179 kata), lalu pilih opsi terbaik untuk tiap celah 1 sampai 8 di bawah. Pola soal setara Cambridge B2 First, Part 1.<\/p><div class=\"summary\" lang=\"en\"><p>For years, researchers have argued that false stories travel faster than true ones. According to one widely quoted study, a false claim is (1) ____ to reach people about six times faster than an accurate report. The scientists behind the research (2) ____ the difference to novelty: people are drawn to surprising stories, so they are more likely to pass them on without thinking. A spokesperson for one social network recently (3) ____ that the company was working hard to limit the problem, but critics (4) ____ it of doing far too little. Several experts have (5) ____ users against sharing a post until they have checked its source. It (6) ____ that many people never read beyond the headline, which makes them easy to (7) ____. Teachers have therefore (8) ____ that media literacy should be taught from primary school onwards, and a growing number of schools have already started doing so. Whether these lessons will make a lasting difference remains to be seen, but most researchers agree that checking before sharing is a good habit for everyone.<\/p><\/div>"}, {"t": "mcq", "title": "Multiple-choice cloze: gaps 1 sampai 8", "instr": "Pilih satu jawaban. Pembahasan muncul setelah menjawab.", "qs": [{"q": "Gap 1: “a false claim is (1) ____ to reach people…”", "opts": ["reported", "informed", "announced", "explained"], "ans": 0, "why": ["Benar. Pola passive reporting: is reported to + infinitive. Contoh: “The company is reported to be in trouble.” = Perusahaan itu dikabarkan sedang bermasalah.", "inform dipakai dengan objek orang: “informed sb that”, bukan “is informed to reach”. Contoh: “We were informed that the flight was delayed.” = Kami diberi tahu bahwa penerbangan ditunda.", "announce tidak dipakai dalam pola “is announced to + infinitive” untuk klaim umum seperti ini. Contoh: “The winner was announced yesterday.” = Pemenangnya diumumkan kemarin.", "explain tidak memakai pola “is explained to + infinitive”. Contoh: “The rules were explained to us.” = Aturannya dijelaskan kepada kami."], "tip": "is said / believed / reported / thought + to + infinitive."}, {"q": "Gap 2: “The scientists … (2) ____ the difference to novelty”", "opts": ["attributed", "accused", "warned", "denied"], "ans": 0, "why": ["Benar. attribute X to Y = menganggap X disebabkan oleh Y. Contoh: “He attributed his success to hard work.” = Dia menganggap suksesnya karena kerja keras.", "accuse sb of …, bukan accuse X to Y. Contoh: “They accused him of lying.” = Mereka menuduhnya berbohong.", "warn sb about/against …, tidak dipakai dengan to novelty. Contoh: “She warned us against going out.” = Dia memperingatkan kami agar tidak keluar.", "deny + -ing / that-clause, tidak dengan to. Contoh: “He denied taking the money.” = Dia menyangkal mengambil uang itu."], "tip": "attribute … to = menganggap berasal dari."}, {"q": "Gap 3: “A spokesperson … recently (3) ____ that the company was working hard”", "opts": ["stated", "blamed", "accused", "persuaded"], "ans": 0, "why": ["Benar. state + that-clause = menyatakan secara resmi. Contoh: “The minister stated that taxes would not rise.” = Menteri menyatakan pajak tidak akan naik.", "blame sb for …, bukan blame that. Contoh: “They blamed the weather for the delay.” = Mereka menyalahkan cuaca atas keterlambatan.", "accuse sb of …, bukan accuse that. Contoh: “She accused him of cheating.” = Dia menuduhnya curang.", "persuade sb to / that, perlu objek orang. Contoh: “He persuaded me that it was safe.” = Dia meyakinkan saya bahwa itu aman."], "tip": "state, claim, explain, announce langsung diikuti that-clause."}, {"q": "Gap 4: “critics (4) ____ it of doing far too little”", "opts": ["accuse", "blame", "warn", "suggest"], "ans": 0, "why": ["Benar. accuse sb of + -ing. Contoh: “Critics accuse the firm of ignoring safety rules.” = Para kritikus menuduh perusahaan mengabaikan aturan keselamatan.", "blame sb for + -ing, bukan of. Contoh: “They blame the firm for ignoring safety rules.” = Mereka menyalahkan perusahaan karena mengabaikan aturan.", "warn sb of/about/against; maknanya memperingatkan, bukan menuduh. Contoh: “She warned us of the danger.” = Dia memperingatkan kami akan bahayanya.", "suggest tidak memakai objek lalu of. Contoh: “I suggest checking the facts.” = Saya menyarankan memeriksa fakta."], "tip": "Pasangan tetap: accuse … of, blame … for."}, {"q": "Gap 5: “Several experts have (5) ____ users against sharing a post”", "opts": ["warned", "told", "persuaded", "insisted"], "ans": 0, "why": ["Benar. warn sb against + -ing = memperingatkan agar tidak. Contoh: “Doctors warn people against skipping meals.” = Dokter mengingatkan orang agar tidak melewatkan makan.", "tell sb to / that; tidak dipakai dengan against. Contoh: “He told us to leave.” = Dia menyuruh kami pergi.", "persuade sb to / not to; tidak dengan against. Contoh: “She persuaded him not to share it.” = Dia membujuknya agar tidak membagikannya.", "insist on / that; tidak memakai objek orang + against. Contoh: “He insisted on paying.” = Dia ngotot membayar."], "tip": "warn sb against + -ing."}, {"q": "Gap 6: “It (6) ____ that many people never read beyond the headline”", "opts": ["is estimated", "estimates", "has estimated", "is estimating"], "ans": 0, "why": ["Benar. It is estimated that … = diperkirakan bahwa …. Contoh: “It is estimated that 40 percent of users share without reading.” = Diperkirakan 40 persen pengguna membagikan tanpa membaca.", "estimates butuh subjek pelaku setelah it; “It estimates that” tidak lazim dan bukan pola pasif. Contoh: “The report estimates that …” = Laporan itu memperkirakan bahwa ….", "Present perfect aktif tidak cocok setelah subjek it kosong. Contoh: “She has estimated the cost.” = Dia telah memperkirakan biayanya.", "Continuous tidak dipakai dalam struktur pelaporan umum ini. Contoh: “He is estimating the cost.” = Dia sedang memperkirakan biayanya."], "tip": "It is + estimated / believed / said / thought + that."}, {"q": "Gap 7: “which makes them easy to (7) ____”", "opts": ["mislead", "misled", "misleading", "misleads"], "ans": 0, "why": ["Benar. easy to + bentuk dasar. Contoh: “Children are easy to mislead.” = Anak-anak mudah disesatkan.", "misled adalah V2/V3, tidak dipakai setelah to di sini. Contoh: “She was misled by the ad.” = Dia disesatkan iklan itu.", "misleading = sebagai adjektiva (menyesatkan). Contoh: “The headline is misleading.” = Judulnya menyesatkan.", "misleads memakai -s untuk subjek tunggal, bukan setelah to. Contoh: “The map misleads tourists.” = Peta itu menyesatkan turis."], "tip": "to + bentuk dasar kata kerja."}, {"q": "Gap 8: “Teachers have therefore (8) ____ that media literacy should be taught”", "opts": ["argued", "denied", "admitted", "refused"], "ans": 0, "why": ["Benar. argue + that + should. Contoh: “Experts argue that schools should teach critical thinking.” = Para ahli berpendapat sekolah harus mengajarkan berpikir kritis.", "deny berarti menyangkal; tidak masuk akal di konteks ini. Contoh: “She denied that she had lied.” = Dia menyangkal bahwa dia berbohong.", "admit = mengaku; tidak masuk akal untuk saran positif. Contoh: “He admitted that he was wrong.” = Dia mengaku salah.", "refuse + to-infinitive, bukan that-clause. Contoh: “They refused to comment.” = Mereka menolak berkomentar."], "tip": "argue / suggest / insist that + should atau bentuk dasar."}]}, {"t": "mcq", "title": "Pilihan ganda: reported speech, reporting verbs, passive reporting", "instr": "Pilih satu jawaban. Pembahasan muncul setelah menjawab.", "qs": [{"q": "“I haven’t seen the original document,” said Leo. → Leo said that he ____ the original document.", "opts": ["hadn’t seen", "hasn’t seen", "didn’t saw", "wouldn’t see"], "ans": 0, "why": ["Benar. present perfect → past perfect. Contoh: “I have finished.” → She said she had finished.", "Present perfect tidak dipakai setelah said (past) bila diubah ke ucapan tidak langsung. Contoh: “She says she has finished.” (kata kerja pelapor present, tanpa mundur).", "didn’t saw salah: setelah didn’t kata kerja dasar. Contoh: “I didn’t see it.”", "wouldn’t see mengubah makna menjadi masa depan. Contoh: “I won’t see it.” → He said he wouldn’t see it."], "tip": "Present perfect atau past simple → past perfect."}, {"q": "“Where did you find the story?” → She asked me ____.", "opts": ["where I had found the story", "where had I found the story", "where did I find the story", "where I have found the story"], "ans": 0, "why": ["Benar. Urutan kata biasa + backshift ke past perfect. Contoh: “How did you get here?” → He asked how I had got there.", "Urutan pertanyaan (had I) dipakai di pertanyaan langsung, bukan tidak langsung. Contoh: “Where had I found it?”", "did dibuang pada pertanyaan tidak langsung. Contoh: “She asked where I lived.”", "have found tidak mundur; setelah asked (past) dipakai had found. Contoh: “She asks where I have been.” (asks = present)."], "tip": "Pertanyaan tidak langsung: tanpa do/does/did, urutan subjek-kata kerja."}, {"q": "People believe that the video is a fake. → The video ____ a fake.", "opts": ["is believed to be", "believes to be", "is believed being", "is believing to be"], "ans": 0, "why": ["Benar. is believed + to + base verb. Contoh: “The suspect is thought to be abroad.” = Tersangka diperkirakan berada di luar negeri.", "believes aktif butuh pelaku; subjek video tidak “mempercayai”. Contoh: “He believes the story.”", "Setelah is believed dipakai to-infinitive, bukan -ing. Contoh: “She is said to be rich.”", "Bentuk continuous tidak dipakai di pola ini. Contoh: “He is believing a lie.” = bentuk tidak lazim."], "tip": "X is believed / said / thought + to-infinitive."}, {"q": "It is said that the minister resigned last week. → The minister ____ last week.", "opts": ["is said to have resigned", "is said to resign", "said to have resigned", "is said having resigned"], "ans": 0, "why": ["Benar. Peristiwa lampau: is said to have + V3. Contoh: “The painting is believed to have been stolen.” = Lukisan itu diyakini telah dicuri.", "to resign (bentuk dasar) menunjuk keadaan sekarang atau masa depan, bukan lampau. Contoh: “He is said to resign tomorrow.”", "Tanpa is, kalimat kehilangan bentuk pasifnya. Contoh: “He is said to have left.”", "Setelah is said dipakai to-infinitive, bukan -ing. Contoh: “She is said to have won.”"], "tip": "Peristiwa lebih awal dari pelaporan → to have + V3."}, {"q": "He ____ spreading the rumour, but nobody believed him.", "opts": ["denied", "refused", "hoped", "promised"], "ans": 0, "why": ["Benar. deny + -ing. Contoh: “She denied taking the money.” = Dia menyangkal mengambil uang itu.", "refuse + to-infinitive, bukan -ing. Contoh: “He refused to answer.”", "hope + to-infinitive atau that-clause. Contoh: “I hope to see you.”", "promise + to-infinitive atau that-clause. Contoh: “She promised to call.”"], "tip": "deny / admit / suggest + -ing."}, {"q": "“Don’t share it!” → She warned me ____ it.", "opts": ["not to share", "to don’t share", "against share", "for not sharing"], "ans": 0, "why": ["Benar. warn sb (not) to + base verb (juga warn sb against sharing). Contoh: “He warned us not to touch it.” = Dia memperingatkan kami jangan menyentuhnya.", "to don’t share tidak ada; negatif memakai not to. Contoh: “She told me not to go.”", "against harus diikuti -ing: against sharing. Contoh: “She warned me against sharing it.”", "for not sharing bukan pola warn. Contoh: “She thanked me for not sharing it.”"], "tip": "warn sb not to do = warn sb against doing."}, {"q": "“We’ll publish a correction tomorrow,” the editor said. → The editor said they ____ a correction the next day.", "opts": ["would publish", "will publish", "published", "are publishing"], "ans": 0, "why": ["Benar. will → would, tomorrow → the next day. Contoh: “I’ll call you tomorrow.” → She said she would call me the next day.", "will tidak berubah hanya jika kata kerja pelapor present. Contoh: “The editor says they will publish a correction.”", "published berarti sudah dilakukan; makna masa depan hilang. Contoh: “They published it yesterday.”", "are publishing menunjuk sedang berlangsung, bukan rencana yang dilaporkan. Contoh: “They are publishing it now.”"], "tip": "will → would; tomorrow → the next day / the following day."}, {"q": "Leo admitted ____ the post without checking it.", "opts": ["sharing", "to share", "share", "for sharing"], "ans": 0, "why": ["Benar. admit + -ing. Contoh: “He admitted cheating.” = Dia mengaku berbuat curang.", "admit to + -ing (bukan to + bentuk dasar): to sharing. Contoh: “He admitted to cheating.”", "admit tidak diikuti bentuk dasar. Contoh: “She admitted forgetting.”", "for sharing dipakai dengan apologise/thank: apologised for sharing. Contoh: “He apologised for sharing it.”"], "tip": "admit + -ing atau admit that + klausa."}]}, {"t": "fill", "title": "Key word transformation", "instr": "Lengkapi kalimat kedua dengan 2 sampai 5 kata (termasuk kata kunci dalam huruf kapital bila perlu), maknanya sama dengan kalimat pertama. Ketik jawaban lalu tekan Periksa.", "qs": [{"q": "“I didn’t share the video,” said Maria. (DENIED) → Maria ____ the video.", "ans": ["denied sharing", "denied having shared", "denied that she had shared", "denied she had shared"], "show": "<b>denied sharing<\/b> (juga: denied having shared / denied that she had shared)", "e": "deny + -ing (2 kata) atau deny + that-clause dengan backshift. Contoh: “He denied taking the money.” = Dia menyangkal mengambil uang itu.", "hint": "2 sampai 5 kata", "tip": "deny + -ing."}, {"q": "“You should check the source first,” she told me. (ADVISED) → She ____ the source first.", "ans": ["advised me to check", "advised me to verify"], "show": "<b>advised me to check<\/b>", "e": "advise + objek + to + base verb. Contoh: “The doctor advised me to rest.” = Dokter menyarankan saya beristirahat.", "hint": "2 sampai 5 kata", "tip": "advise sb to do."}, {"q": "People think the photo was taken in 2010. (THOUGHT) → The photo ____ taken in 2010.", "ans": ["is thought to have been"], "show": "<b>is thought to have been<\/b>", "e": "Passive reporting untuk peristiwa lampau: is thought to have been + V3. Contoh: “The vase is thought to have been made in 1800.” = Vas itu diperkirakan dibuat pada 1800.", "hint": "5 kata", "tip": "is thought to have been."}, {"q": "“Why did you delete the post?” he asked her. (WANTED) → He ____ she had deleted the post.", "ans": ["wanted to know why"], "show": "<b>wanted to know why<\/b>", "e": "Pertanyaan tidak langsung: wanted to know + kata tanya + klausa. Contoh: “She wanted to know where I had been.” = Dia ingin tahu aku dari mana.", "hint": "4 kata", "tip": "wanted to know + wh-word."}, {"q": "“I’m sorry I shared the wrong link,” Tom said. (APOLOGISED) → Tom ____ the wrong link.", "ans": ["apologised for sharing", "apologized for sharing", "apologised for having shared", "apologized for having shared"], "show": "<b>apologised for sharing<\/b> (juga: apologized for sharing)", "e": "apologise for + -ing. Contoh: “She apologised for being late.” = Dia minta maaf karena terlambat.", "hint": "3 kata", "tip": "apologise for + -ing."}, {"q": "They said the minister had hidden the plan. (ACCUSED) → They ____ hiding the plan.", "ans": ["accused the minister of"], "show": "<b>accused the minister of<\/b>", "e": "accuse + objek + of + -ing. Contoh: “They accused him of lying.” = Mereka menuduhnya berbohong.", "hint": "4 kata", "tip": "accuse sb of + -ing."}]}]}, {"id": "writing", "label": "3 · Writing", "blocks": [{"t": "writing", "title": "Writing: Who is responsible for fake news?", "level": "B2: opini 150 sampai 200 kata", "prompt": "Some people argue that social media companies should be legally responsible for false information posted by their users. To what extent do you agree? Write 150 to 200 words giving your opinion. Include at least one sentence with reported speech (said / told / admitted / argued + that), one passive reporting structure (It is believed that … / X is said to …), and one reporting verb with its correct pattern (accuse … of, warn … against, deny + -ing). Mention one opposing view, and finish with a clear conclusion.", "placeholder": "In my opinion, …", "checks": [{"label": "150 sampai 200 kata", "kind": "words", "min": 150, "max": 200}, {"label": "8 sampai 18 kalimat", "kind": "sent", "min": 8, "max": 18}, {"label": "Reported speech (said / told / admitted / argued / claimed / explained + that)", "kind": "re", "re": "\\b(said|told|admitted|argued|claimed|explained|stated|insisted|announced|warned|suggested|denied)\\b[^.!?]*\\b(that|to|against)\\b"}, {"label": "Passive reporting (It is believed that … / X is said to …)", "kind": "re", "re": "\\b(is|are|was|were)\\s+(often\\s+)?(said|believed|thought|reported|known|claimed|alleged|estimated|expected|understood)\\b"}, {"label": "Reporting verb + pola (accuse … of / warn … against / deny + -ing / apologise for)", "kind": "re", "re": "accus\\w*\\s+[^.!?]*\\bof\\b|warn\\w*\\s+[^.!?]*\\bagainst\\b|den(y|ies|ied)\\s+\\w+ing|admit\\w*\\s+(to\\s+)?\\w+ing|apologi[sz]\\w*\\s+for"}, {"label": "Ada kata penghubung: however / first / on the other hand / in conclusion", "kind": "re", "re": "however|\\bfirst\\b|\\bsecond\\b|on the other hand|in conclusion|to sum up"}, {"label": "Tiap kalimat diawali huruf kapital", "kind": "cap"}, {"label": "Diakhiri tanda baca . ! ?", "kind": "end"}], "model": "I partly agree that social media companies should be held responsible for false information, but only up to a point. Platforms are said to earn huge profits from engagement, and false stories are known to generate more clicks than accurate ones. A former employee of one network recently admitted that the company had ignored warnings about fake accounts, which suggests that profit sometimes comes before public safety. For this reason, I believe firms should be fined if they refuse to remove clearly harmful posts after being notified. However, critics warn against giving companies total responsibility. They argue that millions of posts are uploaded every minute, so it would be impossible to check them all, and that strict laws could lead to censorship. It is often claimed that governments might use such rules to silence their opponents. In conclusion, responsibility should be shared. Companies must act quickly once a problem is reported, while users have to learn to verify what they read before they share it. Without media literacy, no law will solve the problem completely.<br><span class=\"ir tr\" lang=\"id\">Ringkasan: setuju sebagian. Platform dikabarkan untung besar dari keterlibatan pengguna dan mantan karyawan mengaku perusahaan mengabaikan peringatan, jadi perlu denda bila menolak menghapus postingan berbahaya. Kritikus memperingatkan bahwa memeriksa jutaan postingan tidak mungkin dan hukum ketat bisa berujung sensor. Kesimpulan: tanggung jawab dibagi; perusahaan bertindak cepat, pengguna belajar memverifikasi.<\/span>", "rubric": ["Content (2): opini jelas (setuju sebagian), dua alasan, satu pandangan lawan, kesimpulan.", "Communicative achievement (1): register cukup formal, sikap konsisten sepanjang teks.", "Organisation (1): paragraf runtut, penghubung (however, so, in conclusion).", "Language (2): reported speech dengan backshift benar, passive reporting (is said to…), pola reporting verb (warn against + -ing, accuse of + -ing), kosakata dari Vocab 11 (misinformation, credible, verify, mislead)."], "copy": "Level: B2 (Inggris, Fase 1)\nKelas: Grammar+Writing 11, Jumat 4 Desember 2026\nSoal: Some people argue that social media companies should be legally responsible for false information posted by their users. To what extent do you agree? Write 150 to 200 words giving your opinion. Include at least one sentence with reported speech (said / told / admitted / argued + that), one passive reporting structure (It is believed that … / X is said to …), and one reporting verb with its correct pattern (accuse … of, warn … against, deny + -ing). Mention one opposing view, and finish with a clear conclusion.\n\nMy answer:\n{{ANSWER}}\n\nTolong koreksi tulisan saya: taksir sebagai rentang plus level CEFR, beri skor per kriteria (content, communicative achievement, organisation, language), tunjukkan 3 sampai 5 perbaikan dalam bentuk “kalimat saya → kalimat lebih baik” dengan alasan dalam bahasa Indonesia santai, lalu beri satu paragraf contoh satu level di atasnya."}]}]}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var LET='ABCD';
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var main=document.getElementById('main'),tabsEl=document.getElementById('tabs');
+var totals={}, scores={}, sumEl=document.getElementById('sumscore');
+function updSum(){var a=0,b=0;Object.keys(totals).forEach(function(k){a+=scores[k]||0;b+=totals[k]});sumEl.textContent='Skor total '+a+' dari '+b}
+function norm(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[\s。，、！？,.!?~'’"“”]+/g,'')}
+function mcq(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q+'</span></p>';
+    var os=el('div','opts');os.style.paddingLeft='0';
+    q.opts.forEach(function(o,i){var bt=el('button','o','<span class="L">'+LET[i]+'</span><span class="ot">'+o+'</span>');bt.type='button';os.appendChild(bt)});
+    qb.appendChild(os);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    os.querySelectorAll('.o').forEach(function(bt,i){bt.addEventListener('click',function(){
+      if(done)return;done=true;dn++;
+      var ok=(i===q.ans);if(ok){sc++;scores[key]=sc}
+      os.children[q.ans].classList.add('good');
+      var h='';
+      if(ok){res.textContent='Benar. Jawaban: '+LET[q.ans]+'.';res.className='res good';
+        h+='<div class="blk"><p class="pill">Kenapa benar</p><p>'+q.why[q.ans]+'</p></div>';
+      }else{os.children[i].classList.add('bad');res.textContent='Kurang tepat. Jawaban yang benar: '+LET[q.ans]+'.';res.className='res bad';
+        h+='<div class="blk"><p class="pill">Kenapa pilihanmu salah ('+LET[i]+')</p><p>'+q.why[i]+'</p></div>';
+        h+='<div class="blk"><p class="pill">Jawaban benar ('+LET[q.ans]+')</p><p>'+q.why[q.ans]+'</p></div>';
+      }
+      if(q.tip)h+='<div class="blk"><p class="pill">Tip</p><p>'+q.tip+'</p></div>';
+      h+='<details class="det"><summary>Alasan semua opsi</summary><ul>'+q.why.map(function(w,k){return '<li><b>'+LET[k]+'.</b> '+w+'</li>'}).join('')+'</ul></details>';
+      qa.innerHTML=h;qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    })});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){mcq(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function fill(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  if(b.bank)card.appendChild(el('div','bank',b.bank.map(function(w){return '<span>'+w+'</span>'}).join('')));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q.replace(/___/g,'<span class="blank"></span>')+(q.hint?' <span class="ir">('+q.hint+')</span>':'')+'</span></p>';
+    var row=el('div','fillrow');
+    var inp=el('input');inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','none');inp.setAttribute('aria-label','Jawaban soal '+(qi+1));
+    var bt=el('button','btn','Periksa');bt.type='button';
+    row.appendChild(inp);row.appendChild(bt);qb.appendChild(row);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    function check(){
+      if(done)return;if(!inp.value.trim()){res.textContent='Isi jawabannya dulu.';return}
+      done=true;dn++;
+      var ok=q.ans.some(function(a){return norm(a)===norm(inp.value)});
+      if(ok){sc++;scores[key]=sc;res.textContent='Benar.';res.className='res good';inp.className='good'}
+      else{res.textContent='Belum tepat. Jawaban: '+q.ans[0];res.className='res bad';inp.className='bad'}
+      inp.disabled=true;bt.disabled=true;
+      qa.innerHTML='<div class="blk"><p class="pill">Jawaban benar</p><p>'+q.show+'</p></div><div class="blk"><p class="pill">Alasan dan contoh</p><p>'+q.e+'</p></div>'+(ok?'':'<div class="blk"><p class="pill">Tip</p><p>'+(q.tip||'Baca lagi catatan pola di tab sebelumnya, lalu coba ulang.')+'</p></div>');
+      qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    }
+    bt.addEventListener('click',check);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){fill(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function pron(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  var chk=null;
+  (b.items||[]).forEach(function(it){
+    var r=el('div','prow');
+    r.innerHTML='<div class="top"><span class="pw">'+it.w+'</span><span class="ir">'+it.m+'</span></div>'+(it.n?'<p class="cn">'+it.n+'</p>':'')+
+      '<audio controls preload="metadata" src="'+it.a+'"></audio><a class="dl" href="'+it.a+'" download>Unduh mp3</a>';
+    card.appendChild(r);
+  });
+  if(b.check){
+    card.appendChild(el('h3',null,'Daftar periksa pelafalan (dicentang sendiri)'));
+    card.appendChild(el('p','instr','Ini penilaian mandiri, bukan penilaian suara otomatis. Dengarkan, tirukan dengan suara keras, lalu centang yang sudah terasa pas.'));
+    chk=el('div','chk');
+    b.check.forEach(function(t,i){var l=el('label',null,'<input type="checkbox"><span>'+t+'</span>');chk.appendChild(l)});
+    card.appendChild(chk);
+    var cnt=el('p','score','0 dari '+b.check.length+' tercentang');
+    chk.addEventListener('change',function(){cnt.textContent=chk.querySelectorAll('input:checked').length+' dari '+b.check.length+' tercentang'});
+    card.appendChild(cnt);
+  }
+}
+function writing(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  card.appendChild(el('div','blk','<p class="pill">Tingkat</p><p>'+b.level+'</p>'));
+  card.appendChild(el('div','blk','<p class="pill">Soal</p><p>'+b.prompt+'</p>'));
+  var ta=el('textarea','wr');ta.setAttribute('aria-label','Tulisanmu');ta.placeholder=b.placeholder||'Tulis di sini...';card.appendChild(ta);
+  var cnt=el('p','sub','');card.appendChild(cnt);
+  card.appendChild(el('p','pill','Cek mandiri otomatis (hanya memeriksa hal yang bisa dihitung)'));
+  var ul=el('ul','ck');b.checks.forEach(function(c){ul.appendChild(el('li',null,c.label))});card.appendChild(ul);
+  function sentences(t){return (t.match(/[^.!?。！？]+[.!?。！？]+|[^.!?。！？]+$/g)||[]).filter(function(x){return x.trim()}).length}
+  function words(t){return (t.trim().match(/\S+/g)||[]).length}
+  function run(){
+    var t=ta.value;cnt.textContent=sentences(t)+' kalimat · '+words(t)+' kata · '+t.length+' karakter';
+    b.checks.forEach(function(c,i){
+      var ok=false;
+      if(c.kind==='sent')ok=sentences(t)>=c.min&&sentences(t)<=c.max;
+      else if(c.kind==='re')ok=new RegExp(c.re,'i').test(t);
+      else if(c.kind==='cap'){var ss=(t.match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim()}).filter(Boolean);ok=ss.length>0&&ss.every(function(x){return /^[A-Z]/.test(x)})}
+      else if(c.kind==='words')ok=words(t)>=c.min&&words(t)<=c.max;
+      else if(c.kind==='end')ok=/[.!?。！？]\s*$/.test(t.trim());
+      var li=ul.children[i];li.className=t.trim()?(ok?'ok':'no'):'';
+    });
+  }
+  ta.addEventListener('input',run);run();
+  var inst=el('div','summary','<b>Koreksi oleh Claude.</b> Halaman ini tidak bisa mengoreksi tulisan bebas. Tekan tombol di bawah, lalu tempel hasilnya di Project khusus (mis. “Koreksi Writing”) di aplikasi Claude. Claude akan membalas dengan kesalahan beserta alasan, versi perbaikan, skor per kriteria, dan 3 catatan prioritas.');
+  card.appendChild(inst);
+  var cb=el('button','btn','Salin untuk dikoreksi Claude');cb.type='button';
+  var msg=el('p','sub','');msg.setAttribute('aria-live','polite');
+  cb.addEventListener('click',function(){
+    var txt=b.copy.replace('{{ANSWER}}',ta.value.trim()||'(belum ditulis)');
+    function ok(){msg.textContent='Tersalin. Tempel di Project koreksi Writing.'}
+    function fb(){var t=el('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){msg.textContent='Gagal menyalin. Blok teksnya manual.'}document.body.removeChild(t)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb)}else{fb()}
+  });
+  card.appendChild(cb);card.appendChild(msg);
+  var det=el('details','det','<summary>Contoh jawaban model dan rubrik</summary>'+'<div class="mdl" style="margin-top:8px">'+b.model+'</div><div class="blk" style="margin-top:8px"><p class="pill">Rubrik</p><ul>'+b.rubric.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul></div>');
+  card.appendChild(det);
+}
+var tabs=D.tabs;
+tabs.forEach(function(t){
+  var a=el('a',null,t.label);a.href='#'+t.id;a.setAttribute('data-t',t.id);tabsEl.querySelector('.grp').appendChild(a);
+  var pack=el('section','pack');pack.id=t.id;main.appendChild(pack);
+  t.blocks.forEach(function(b,bi){
+    var card=el('div','card');pack.appendChild(card);
+    var key=t.id+'-'+bi;
+    if(b.t==='html')card.innerHTML=b.html;
+    else if(b.t==='mcq')mcq(card,b,key);
+    else if(b.t==='fill')fill(card,b,key);
+    else if(b.t==='pron')pron(card,b);
+    else if(b.t==='writing')writing(card,b);
+  });
+});
+var packs=document.querySelectorAll('.pack'),ta=document.querySelectorAll('#tabs a');
+function show(sc){var id=(location.hash||'').replace('#','');var ok=false;packs.forEach(function(p){if(p.id===id)ok=true});if(!ok)id=tabs[0].id;
+  packs.forEach(function(p){p.hidden=(p.id!==id)});ta.forEach(function(a){if(a.getAttribute('data-t')===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sc)window.scrollTo(0,0)}
+window.addEventListener('hashchange',function(){show(true)});show(false);
+document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){
+  var c=b.getAttribute('data-tog');var on=document.body.classList.toggle(c);
+  b.setAttribute('aria-pressed',on?'false':'true');b.textContent=b.getAttribute('data-l')+': '+(on?'Off':'On');});});
+updSum();
+})();
+</script>
+</body>
+</html>
