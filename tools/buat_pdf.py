@@ -41,6 +41,14 @@ tbody tr:nth-child(even){background:#f1f3f7!important}
 .tr{display:block!important}
 .p{color:#444!important}
 .g .h,.g .p{font-weight:600}
+.g.w1 .h,.g.w1 .p,.hw.w1,.rw.w1 b,.rw.w1 .rdr,.rw.w1 .rda{color:var(--hl1)!important}
+.g.w2 .h,.g.w2 .p,.hw.w2,.rw.w2 b,.rw.w2 .rdr,.rw.w2 .rda{color:var(--hl2)!important}
+.g.w3 .h,.g.w3 .p,.hw.w3,.rw.w3 b,.rw.w3 .rdr,.rw.w3 .rda{color:var(--hl3)!important}
+.g.w4 .h,.g.w4 .p,.hw.w4,.rw.w4 b,.rw.w4 .rdr,.rw.w4 .rda{color:var(--hl4)!important}
+.g.w5 .h,.g.w5 .p,.hw.w5,.rw.w5 b,.rw.w5 .rdr,.rw.w5 .rda{color:var(--hl5)!important}
+.g.w6 .h,.g.w6 .p,.hw.w6,.rw.w6 b,.rw.w6 .rdr,.rw.w6 .rda{color:var(--hl6)!important}
+.g.w7 .h,.g.w7 .p,.hw.w7,.rw.w7 b,.rw.w7 .rdr,.rw.w7 .rda{color:var(--hl7)!important}
+.g[class*=' w'] .h{font-weight:700!important}.g[class*=' w'] .p{font-weight:600!important}.hw{font-weight:700}
 .kunci{font-weight:700;color:#0b4a2d;margin:4px 0}
 .pdfsec{margin:8px 0 2px;font-size:15px;color:#111;border-bottom:2px solid #1C3275;padding-bottom:2px}
 .pdfwhy{margin:4px 0 0 0;padding-left:1.1rem}
@@ -87,7 +95,7 @@ JS_DATA = r"""
       else if (b.t === 'pron') {
         h += '<h3>' + b.title + '</h3>';
         (b.items || []).forEach(it => {
-          const rd = (it.rd || []).map(x => '<li><b>' + x[0] + '</b> ' + x[1] + (x[2] ? ' = ' + x[2] : '') + '</li>').join('');
+          const rd = (it.rd || []).map(x => '<li class="rw' + (x[3] ? ' w' + x[3] : '') + '"><b>' + x[0] + '</b> <span class="rdr">' + x[1] + '</span>' + (x[2] ? ' = <span class="rda">' + x[2] + '</span>' : '') + '</li>').join('');
           h += '<div class="prow pq"><p><b>' + it.w + '</b> · ' + it.m + '</p>' + (rd ? '<ul>' + rd + '</ul>' : '') + (it.n ? '<p>' + it.n + '</p>' : '') + '</div>';
         });
         if (b.check) {
@@ -126,9 +134,13 @@ JS_LISTEN = r"""
     const d = document.createElement('div');
     d.className = 'blk';
     let h = '<p class="kunci">Kunci jawaban: ' + L[ans] + '</p><p class="pill">Pembahasan semua opsi</p><ul class="pdfwhy">';
+    let whyh = null;
+    try { if (qb.hasAttribute('data-whyh')) whyh = JSON.parse(qb.getAttribute('data-whyh')); } catch (e) {}
     why.forEach((w, k) => {
-      const t = document.createElement('span'); t.textContent = w;
-      h += '<li><b>' + L[k] + (k === ans ? ' (benar)' : ' (salah)') + '.</b> ' + t.innerHTML + '</li>';
+      let body;
+      if (whyh && whyh[k]) body = whyh[k];
+      else { const t = document.createElement('span'); t.textContent = w; body = t.innerHTML; }
+      h += '<li><b>' + L[k] + (k === ans ? ' (benar)' : ' (salah)') + '.</b> ' + body + '</li>';
     });
     h += '</ul>';
     d.innerHTML = h;
