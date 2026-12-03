@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocab 11 · Inggris B2 · Misinformation dan Media Literacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; sticky tabs pick a lesson and language; each pack runs audio, quiz, summary, transcript, grammar, vocabulary. */
+:root{
+  --bg:#E8F0FC; --surface:#ffffff; --ink:#14204a; --muted:#56638a;
+  --head:#1C3275; --fill:#1C3275; --on-fill:#ffffff; --gold:#F5A623; --line:#cfdaf0;
+  --good:#17724a; --good-bg:#e0f3e8; --bad:#a8231b; --bad-bg:#fbe6e4; --soft:#f3f7fe; --zebra:#f1f3f7;
+  --f-body:'Noto Sans','Noto Sans SC','Noto Sans JP','Noto Sans CJK SC','Noto Sans CJK JP','Noto Sans CJK TC',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+    --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+    --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+  --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+  --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:1.7rem;line-height:1.2;color:var(--head);text-wrap:balance}
+h2{margin:0;font-size:1.25rem;line-height:1.3;color:var(--head);text-wrap:balance}
+h3{margin:0;font-size:1.05rem;color:var(--head)}
+h4{margin:0;font-size:1rem;color:var(--head)}
+p{margin:0}
+.sub{color:var(--muted)}
+.how{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gl{font-size:.8rem;font-weight:700;color:var(--muted);width:100%}
+.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--head);text-decoration:none;font-weight:500;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current="page"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill);font-weight:700}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pack{display:flex;flex-direction:column;gap:20px}
+.pack[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;gap:16px}
+.card header{display:flex;flex-direction:column;gap:4px}
+audio{width:100%;color-scheme:light dark}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;counter-reset:q}
+.q{counter-increment:q;display:flex;flex-direction:column;gap:10px}
+.qt{font-weight:700;display:flex;gap:10px}
+.qt::before{content:counter(q);flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-size:.85rem;font-weight:700;margin-top:2px}
+.qx{flex:1;min-width:0}
+.opts{display:flex;flex-direction:column;gap:8px;padding-left:2.5rem}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.ot{flex:1;min-width:0}
+.o:hover{border-color:var(--head)}
+.o .L{flex:none;width:1.5rem;height:1.5rem;border-radius:6px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--head);margin-top:1px}
+.q.answered .o{cursor:default}
+.q.answered .o:hover{border-color:var(--line)}
+.o.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.o.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.ex{margin-left:2.5rem;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0;font-size:.93rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.score{font-weight:700;color:var(--head)}
+.btn{font:inherit;font-weight:500;background:transparent;color:var(--head);border:1px solid var(--head);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.btn[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.seg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quizbox{display:flex;flex-direction:column;gap:16px}
+.summary{background:var(--soft);border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0}
+/* stacked foreign text over reading */
+.g{display:inline-block;white-space:nowrap;margin-block:3px;vertical-align:top}
+.c{display:inline-flex;flex-direction:column;align-items:center;padding:0 1px;vertical-align:top}
+.h{font-size:1.28em;line-height:1.3}
+.p{font-size:.6em;line-height:1.15;color:var(--muted);font-weight:500;letter-spacing:.01em}
+.zhq{font-size:1.05rem}
+.o .zhq,.qt.zhq{font-size:1rem}
+.pack.ja-r .pk{display:none}
+.pack:not(.ja-r) .pr{display:none}
+.turns{display:flex;flex-direction:column;gap:10px}
+.turn{display:grid;grid-template-columns:4.6rem 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--soft);border-left:5px solid var(--line)}
+.turn.m{border-left-color:var(--gold)}
+.turn.l{border-left-color:var(--fill)}
+.turn.n .say{color:var(--muted)}
+.who{font-weight:700;color:var(--head);text-align:center}
+.say{line-height:1.45}
+.gp{background:var(--soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.gp .mean{font-weight:500}
+.gp .note{font-size:.92rem;color:var(--muted)}
+.exs{display:flex;flex-direction:column;gap:8px}
+.exl{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--surface);border-radius:8px;border:1px solid var(--line)}
+.exl .gloss{font-size:.9rem;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--fill);color:var(--on-fill);text-align:left;font-weight:700;padding:8px 12px;white-space:nowrap}
+td{padding:6px 12px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+td.w{font-weight:700;font-size:1.02rem;white-space:nowrap}
+td.mn{min-width:9rem}
+.gph{display:block;line-height:1.5}
+.kw{display:flex;flex-direction:column;gap:6px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.kwr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kw .eq{color:var(--muted)}
+.ir{color:var(--muted);font-size:.88em}
+.pill{font-weight:700;color:var(--head)}
+@media (max-width:420px){.turn{grid-template-columns:1fr;gap:4px}.who{text-align:left}.opts,.ex{padding-left:0;margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.chip{display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--fill);color:var(--on-fill);font-size:.85rem;font-weight:700}
+.qa[hidden],.shared[hidden]{display:none}
+.qa{display:flex;flex-direction:column;gap:12px}
+.qb{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.qb:first-of-type{border-top:0;padding-top:0}
+.qline{font-weight:700;font-size:1.05rem;display:flex;gap:10px}
+.qline .qx{flex:1;min-width:0}
+.qn{flex:none;background:var(--fill);color:var(--on-fill);border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:700;height:fit-content;margin-top:3px}
+.res{font-weight:700}
+.res.good{color:var(--good)}.res.bad{color:var(--bad)}
+.blk{display:flex;flex-direction:column;gap:6px}
+.blk ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.pill{font-weight:700;color:var(--head)}
+.shared{display:flex;flex-direction:column;gap:20px}
+
+.nopy .p{display:none}
+.notr .tr{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card h3{margin-top:4px}
+.instr{color:var(--muted);font-size:.93rem}
+.scoreline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+.fillrow input[type=text]{flex:1;min-width:8rem;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+.fillrow input.good{border-color:var(--good);background:var(--good-bg)}
+.fillrow input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.blank{display:inline-block;min-width:3em;border-bottom:2px dotted var(--muted);margin:0 2px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--soft);border:1px dashed var(--line);border-radius:10px}
+.bank span{padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.det summary{cursor:pointer;color:var(--head);font-weight:700;min-height:32px}
+.det ul{margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.prow .top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.prow .pw{font-size:1.15rem;font-weight:700}
+.dl{font-size:.85rem;color:var(--head)}
+.chk{display:flex;flex-direction:column;gap:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;min-height:36px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+textarea.wr{width:100%;min-height:150px;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ck li::before{content:"○ ";color:var(--muted)}
+.ck li.ok::before{content:"✓ ";color:var(--good);font-weight:700}
+.ck li.no::before{content:"✗ ";color:var(--bad);font-weight:700}
+.mdl{background:var(--soft);border-left:4px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0}
+.tw table{min-width:520px}
+.fp{display:flex;flex-direction:column;gap:2px}
+.cn{font-size:.82rem;color:var(--muted)}
+footer.ft{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.fillrow .btn{white-space:nowrap}
+.hanw{font-size:1.3rem}
+.tabs a{cursor:pointer}
+.vcs{display:flex;flex-direction:column;gap:10px}
+.vc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.vh{min-width:4.2rem;font-size:1.15rem;font-weight:700}
+.vb{flex:1;min-width:11rem;display:flex;flex-direction:column;gap:4px}
+.vc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+@media (max-width:480px){.vc2{grid-template-columns:1fr}}
+.sumbar{position:static}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h1>Vocab 11: Inggris B2 · Misinformation dan Media Literacy</h1>
+    <p class="sub" lang="id">Fase 1, Jumat 4 Desember 2026. 15 kata dan ungkapan tema misinformasi dan literasi media (sama dengan Listening 12 dan Grammar+Writing 11), pilihan ganda, isian, dan bagian Pronunciation dengan IPA, tekanan kata, dan audio “listen and repeat”.</p>
+    <ol class="how" lang="id"><li>Mulai dari tab Kartu: kata, IPA, arti, dan contoh. Tombol Terjemahan On/Off menyembunyikan terjemahan Indonesia.</li><li>Kerjakan Pilihan ganda dan Isian. Setiap jawaban salah dibahas: kenapa salah, jawaban benar, contoh, dan tip.</li><li>Buka tab Pronunciation: putar audio, tirukan, lalu centang daftar periksa. Daftar itu penilaian mandiri, bukan penilaian suara otomatis.</li></ol>
+    <div class="tools"><span class="score" id="sumscore">Skor total 0 dari 0</span><button type="button" class="btn" data-tog="notr" data-l="Terjemahan" aria-pressed="true">Terjemahan: On</button></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Bagian kelas"><div class="grp"></div></nav>
+  <div id="main" style="display:flex;flex-direction:column;gap:20px"></div>
+  <footer class="ft" lang="id">Sumber/acuan: CEFR B2 (Cambridge English Profile, topik media and technology), Cambridge Dictionary untuk IPA (aksen Amerika). Audio: Kokoro TTS, suara bawaan af_heart (Inggris Amerika); kata tunggal lewat kalimat pembawa lalu dipotong. Kelas dibuat dengan bantuan Claude.</footer>
+</main>
+<script type="application/json" id="data">{"tabs": [{"id": "kartu", "label": "1 · Kartu", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">15 kata tema “Misinformation dan media literacy”<\/h3><p class=\"instr\" lang=\"id\">Tema sama dengan Listening 12 dan Grammar+Writing 11 hari ini. Level B2: kosakata media dan kebenaran informasi (misinformation, credible, debunk), kolokasi (back up a claim, go viral), dan phrasal verb atau idiom (fall for, come across, take … with a pinch of salt). IPA memakai aksen Amerika.<\/p><div class=\"vcs\"><div class=\"vc\"><div class=\"vh\">misinformation<\/div><div class=\"vb\"><p><b>/ˌmɪs.ɪn.fɚˈmeɪ.ʃən/<\/b> · <span lang=\"id\">informasi keliru yang tersebar (tidak selalu disengaja)<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Health misinformation spreads quickly when people share posts without reading them.<br><span class=\"ir tr\" lang=\"id\">Misinformasi kesehatan menyebar cepat ketika orang membagikan postingan tanpa membacanya.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">credible<\/div><div class=\"vb\"><p><b>/ˈkred.ə.bəl/<\/b> · <span lang=\"id\">dapat dipercaya<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">Journalists should rely on credible sources, not anonymous accounts.<br><span class=\"ir tr\" lang=\"id\">Wartawan sebaiknya mengandalkan sumber yang kredibel, bukan akun anonim.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">hoax<\/div><div class=\"vb\"><p><b>/hoʊks/<\/b> · <span lang=\"id\">berita atau cerita bohong yang sengaja dibuat<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">The story about free phones turned out to be a hoax.<br><span class=\"ir tr\" lang=\"id\">Cerita tentang ponsel gratis ternyata hoaks.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">clickbait<\/div><div class=\"vb\"><p><b>/ˈklɪk.beɪt/<\/b> · <span lang=\"id\">judul menggoda yang dibuat demi klik<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Don’t be fooled by clickbait headlines that promise shocking secrets.<br><span class=\"ir tr\" lang=\"id\">Jangan tertipu judul clickbait yang menjanjikan rahasia mengejutkan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">bias<\/div><div class=\"vb\"><p><b>/ˈbaɪ.əs/<\/b> · <span lang=\"id\">bias, keberpihakan yang tidak adil<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">The report shows a clear bias towards the ruling party.<br><span class=\"ir tr\" lang=\"id\">Laporan itu menunjukkan bias yang jelas terhadap partai berkuasa.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">debunk<\/div><div class=\"vb\"><p><b>/diːˈbʌŋk/<\/b> · <span lang=\"id\">membongkar kekeliruan; membuktikan sesuatu salah<\/span> <span class=\"ir\" lang=\"id\">(verb)<\/span><\/p><p class=\"exl2\">Scientists have debunked the myth that we use only ten percent of our brains.<br><span class=\"ir tr\" lang=\"id\">Para ilmuwan telah membongkar mitos bahwa kita hanya memakai sepuluh persen otak.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">verify<\/div><div class=\"vb\"><p><b>/ˈver.ə.faɪ/<\/b> · <span lang=\"id\">memverifikasi, memastikan kebenaran<\/span> <span class=\"ir\" lang=\"id\">(verb)<\/span><\/p><p class=\"exl2\">Always verify a claim before you share it.<br><span class=\"ir tr\" lang=\"id\">Selalu verifikasi klaim sebelum membagikannya.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">gullible<\/div><div class=\"vb\"><p><b>/ˈɡʌl.ə.bəl/<\/b> · <span lang=\"id\">mudah percaya, mudah tertipu<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">Scammers target gullible people who believe every message they receive.<br><span class=\"ir tr\" lang=\"id\">Penipu mengincar orang yang mudah percaya pada setiap pesan yang diterima.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">retract<\/div><div class=\"vb\"><p><b>/rɪˈtrækt/<\/b> · <span lang=\"id\">menarik kembali (pernyataan atau artikel)<\/span> <span class=\"ir\" lang=\"id\">(verb)<\/span><\/p><p class=\"exl2\">The newspaper had to retract the article and apologise.<br><span class=\"ir tr\" lang=\"id\">Surat kabar itu harus menarik kembali artikelnya dan meminta maaf.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">mislead<\/div><div class=\"vb\"><p><b>/ˌmɪsˈliːd/<\/b> · <span lang=\"id\">menyesatkan<\/span> <span class=\"ir\" lang=\"id\">(verb (misled, misled))<\/span><\/p><p class=\"exl2\">The advert misled customers by hiding the real price.<br><span class=\"ir tr\" lang=\"id\">Iklan itu menyesatkan pelanggan dengan menyembunyikan harga sebenarnya.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">viral<\/div><div class=\"vb\"><p><b>/ˈvaɪ.rəl/<\/b> · <span lang=\"id\">viral, menyebar luas dengan cepat<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">The fake photo went viral within hours.<br><span class=\"ir tr\" lang=\"id\">Foto palsu itu menjadi viral dalam hitungan jam.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">fall for<\/div><div class=\"vb\"><p><b>/fɔːl fɔːr/<\/b> · <span lang=\"id\">termakan, tertipu oleh sesuatu<\/span> <span class=\"ir\" lang=\"id\">(phrasal verb)<\/span><\/p><p class=\"exl2\">I can’t believe you fell for such an obvious scam.<br><span class=\"ir tr\" lang=\"id\">Aku tak percaya kamu tertipu penipuan yang sejelas itu.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">come across<\/div><div class=\"vb\"><p><b>/kʌm əˈkrɔːs/<\/b> · <span lang=\"id\">tidak sengaja menemukan atau bertemu<\/span> <span class=\"ir\" lang=\"id\">(phrasal verb)<\/span><\/p><p class=\"exl2\">I came across a shocking headline while I was scrolling.<br><span class=\"ir tr\" lang=\"id\">Saya tidak sengaja menemukan judul mengejutkan saat menggulir layar.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">back up<\/div><div class=\"vb\"><p><b>/bæk ʌp/<\/b> · <span lang=\"id\">mendukung (klaim) dengan bukti; mencadangkan data<\/span> <span class=\"ir\" lang=\"id\">(phrasal verb)<\/span><\/p><p class=\"exl2\">Can you back up your claim with evidence?<br><span class=\"ir tr\" lang=\"id\">Bisakah kamu mendukung klaimmu dengan bukti?<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">take … with a pinch of salt<\/div><div class=\"vb\"><p><b>/teɪk wɪð ə pɪntʃ əv sɔːlt/<\/b> · <span lang=\"id\">tidak langsung percaya; menanggapi dengan skeptis<\/span> <span class=\"ir\" lang=\"id\">(idiom)<\/span><\/p><p class=\"exl2\">Take anything you read online with a pinch of salt.<br><span class=\"ir tr\" lang=\"id\">Tanggapi apa pun yang kamu baca di internet dengan skeptis.<\/span><\/p><\/div><\/div><\/div>"}, {"t": "html", "html": "<h3 lang=\"id\">Formal dan sehari-hari<\/h3><div class=\"vcs\"><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>The article was retracted owing to serious factual errors.<br><span class=\"ir tr\" lang=\"id\">Resmi: Artikel itu ditarik karena kesalahan fakta yang serius.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>They took the article down because it got loads of stuff wrong.<br><span class=\"ir tr\" lang=\"id\">Santai: Mereka menurunkan artikelnya karena banyak yang salah.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>It is essential to verify the credibility of any source.<br><span class=\"ir tr\" lang=\"id\">Resmi: Penting untuk memverifikasi kredibilitas setiap sumber.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>You’ve got to check whether a source is legit.<br><span class=\"ir tr\" lang=\"id\">Santai: Kamu harus cek apakah sumbernya bisa dipercaya.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>Many users were misled by the fabricated statistics.<br><span class=\"ir tr\" lang=\"id\">Resmi: Banyak pengguna disesatkan oleh statistik rekayasa.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>Loads of people fell for the made-up numbers.<br><span class=\"ir tr\" lang=\"id\">Santai: Banyak orang termakan angka karangan itu.<\/span><\/p><\/div><\/div>"}]}, {"id": "pilihan", "label": "2 · Pilihan ganda", "blocks": [{"t": "mcq", "title": "Pilihan ganda: kosakata B2", "instr": "Pilih satu jawaban. Pembahasan muncul setelah menjawab.", "qs": [{"q": "Which word means “a false story that is deliberately created to deceive people”?", "opts": ["hoax", "bias", "clickbait", "retract"], "ans": 0, "why": ["Benar. hoax = berita atau cerita bohong yang sengaja dibuat. Contoh: “The bomb threat turned out to be a hoax.” = Ancaman bom itu ternyata hoaks.", "bias = keberpihakan yang tidak adil, bukan cerita bohong. Contoh: “The judge was accused of bias.” = Hakim itu dituduh berpihak.", "clickbait = judul menggoda demi klik; belum tentu bohong. Contoh: “That headline is pure clickbait.” = Judul itu clickbait murni.", "retract = menarik kembali pernyataan, kata kerja. Contoh: “He retracted his statement.” = Dia menarik pernyataannya."], "tip": "Hoax = kebohongan yang disengaja; misinformation = informasi salah tanpa niat menipu."}, {"q": "She was able to ___ her argument with evidence from three independent studies.", "opts": ["back up", "fall for", "come across", "take in"], "ans": 0, "why": ["Benar. back up an argument = mendukung argumen dengan bukti. Contoh: “Can you back up what you’re saying?” = Bisakah kamu membuktikan ucapanmu?", "fall for = tertipu; subjeknya orang yang tertipu, bukan yang memberi bukti. Contoh: “He fell for the trick.” = Dia tertipu trik itu.", "come across = tak sengaja menemukan; tidak cocok dengan objek “argument”. Contoh: “I came across an old photo.” = Saya tak sengaja menemukan foto lama.", "take in (an argument) berarti memahami atau tertipu, bukan mendukungnya dengan bukti. Contoh: “She was taken in by the story.” = Dia tertipu cerita itu."], "tip": "Back up + claim/argument/theory + with evidence."}, {"q": "Which headline is the best example of clickbait?", "opts": ["“You won’t believe what this celebrity did next!”", "“Parliament passes new transport law by 210 votes to 180”", "“Study finds a link between sleep and memory”", "“Central bank holds interest rates at 4 percent”"], "ans": 0, "why": ["Benar. Judul ini menyembunyikan informasi dan memancing rasa penasaran (“You won’t believe…”). Contoh: “10 secrets doctors don’t want you to know.” = 10 rahasia yang tak ingin dokter kamu tahu.", "Judul ini informatif: menyebut hasil dan angka. Contoh: “Parliament approves the new budget.” = Parlemen menyetujui anggaran baru.", "Judul ini menyebut temuan yang jelas, jadi bukan clickbait. Contoh: “Scientists link exercise to better mood.” = Ilmuwan mengaitkan olahraga dengan suasana hati yang lebih baik.", "Judul ini melaporkan fakta singkat tanpa dramatisasi. Contoh: “Inflation falls to 3 percent.” = Inflasi turun ke 3 persen."], "tip": "Ciri clickbait: emosi berlebihan, informasi sengaja ditahan, angka daftar, “you won’t believe”."}, {"q": "Which word is closest in meaning to “gullible”?", "opts": ["easily deceived", "highly suspicious", "well informed", "reluctant to listen"], "ans": 0, "why": ["Benar. gullible = mudah percaya sehingga mudah tertipu. Contoh: “Only a gullible person would send money to a stranger.” = Hanya orang yang mudah tertipu yang mengirim uang ke orang asing.", "suspicious = curiga, kebalikan gullible. Contoh: “She was suspicious of the offer.” = Dia curiga pada tawaran itu.", "well informed = berpengetahuan baik; orang yang gullible bisa saja kurang informasi, tetapi maknanya bukan itu. Contoh: “He is well informed about politics.” = Dia paham politik.", "reluctant = enggan; tidak terkait mudah tertipu. Contoh: “He was reluctant to speak.” = Dia enggan berbicara."], "tip": "Gullible = mudah percaya. Lawan katanya: sceptical / suspicious."}, {"q": "What does “take something with a pinch of salt” mean?", "opts": ["believe it completely", "be sceptical and not trust it entirely", "make it taste better", "share it with friends quickly"], "ans": 1, "why": ["Maknanya justru sebaliknya. Contoh: “I believe every word she says.” = Saya percaya setiap kata yang dia ucapkan.", "Benar. Idiom ini = jangan langsung percaya. Contoh: “Take his promises with a pinch of salt.” = Tanggapi janjinya dengan skeptis.", "Itu arti harfiah, bukan idiom. Contoh: “Add a pinch of salt to the soup.” = Tambahkan sejumput garam ke sup.", "Berbagi cepat tidak terkait idiom ini. Contoh: “She shared the link with her friends.” = Dia membagikan tautan itu ke teman-temannya."], "tip": "Idiom: tidak boleh diterjemahkan kata demi kata; hafalkan sebagai satu kesatuan."}, {"q": "A newspaper “retracts” a story when it ___.", "opts": ["publicly withdraws it because it was wrong", "publishes it again with new photos", "puts it on the front page", "sells it to another paper"], "ans": 0, "why": ["Benar. retract = menarik kembali secara resmi, biasanya disertai permintaan maaf. Contoh: “The magazine retracted the claim.” = Majalah itu menarik klaim tersebut.", "Menerbitkan ulang bukan retract. Contoh: “The paper republished the article.” = Surat kabar itu menerbitkan ulang artikelnya.", "Halaman depan tidak terkait penarikan. Contoh: “The story made the front page.” = Berita itu masuk halaman depan.", "Menjual artikel bukan retract. Contoh: “The agency sold the photos to a newspaper.” = Agensi itu menjual foto-foto ke surat kabar."], "tip": "Retract = take back. Noun: retraction."}, {"q": "Which sentence uses “mislead” correctly?", "opts": ["The map misled us, so we took the wrong road.", "The teacher misled the exam yesterday.", "He mislead me yesterday.", "I was misleaded by the advertisement."], "ans": 0, "why": ["Benar. misled = bentuk lampau mislead (tidak beraturan). Contoh: “The title misled readers.” = Judulnya menyesatkan pembaca.", "Objek mislead harus orang atau pendapat, bukan “the exam”. Contoh: “The teacher marked the exam yesterday.” = Guru menilai ujian kemarin.", "Lampau mislead adalah misled, bukan mislead. Contoh: “He misled me yesterday.” = Dia menyesatkan saya kemarin.", "Tidak ada kata “misleaded”; bentuk pasif memakai misled. Contoh: “I was misled by the advertisement.” = Saya disesatkan oleh iklan."], "tip": "mislead – misled – misled (seperti lead – led – led)."}, {"q": "I ___ a fascinating article while I was browsing the internet last night.", "opts": ["came across", "fell for", "backed up", "brought up"], "ans": 0, "why": ["Benar. come across = menemukan secara kebetulan. Contoh: “I came across my old diary yesterday.” = Kemarin saya tak sengaja menemukan buku harian lama.", "fell for = tertipu; artikel menarik bukan hal yang menipu. Contoh: “She fell for the prank.” = Dia termakan lelucon itu.", "backed up = mendukung dengan bukti atau mencadangkan data. Contoh: “I backed up my files.” = Saya mencadangkan berkas saya.", "brought up = mengangkat topik atau membesarkan anak. Contoh: “She brought up the issue at the meeting.” = Dia mengangkat masalah itu di rapat."], "tip": "Come across + object = ketemu tanpa dicari."}, {"q": "What is the difference between “misinformation” and “disinformation”?", "opts": ["Misinformation is false information spread without intent to deceive; disinformation is spread deliberately.", "Misinformation is spread deliberately; disinformation is spread by accident.", "They mean exactly the same thing.", "Misinformation is always true, but disinformation is false."], "ans": 0, "why": ["Benar. mis- = salah (tanpa niat), dis- = sengaja menyebar kebohongan. Contoh: “Sharing a wrong date by mistake is misinformation.” = Membagikan tanggal yang salah karena keliru adalah misinformasi.", "Terbalik. Contoh: “A deliberate lie campaign is disinformation.” = Kampanye kebohongan yang disengaja adalah disinformasi.", "Artinya berbeda pada niat penyebarnya. Contoh: “The two words are close, but not identical.” = Kedua kata itu mirip, tetapi tidak identik.", "Keduanya tentang informasi salah; misinformation tidak pernah “selalu benar”. Contoh: “The rumour was false.” = Rumor itu salah."], "tip": "Mis- = salah/tidak sengaja; dis- = sengaja menipu."}]}]}, {"id": "isian", "label": "3 · Isian", "blocks": [{"t": "fill", "title": "Isian", "instr": "Ketik jawaban lalu tekan Periksa. Huruf besar/kecil tidak berpengaruh. Soal bertanda kata dalam huruf kapital adalah word formation: ubah bentuk kata itu.", "qs": [{"q": "This claim has been ___ by several independent fact-checkers. (DEBUNK)", "ans": ["debunked"], "show": "<b>debunked<\/b>", "e": "Present perfect passive: has been + past participle. Contoh: “The myth has been debunked.” = Mitos itu telah dibongkar.", "hint": "past participle", "tip": "has been + V3."}, {"q": "Their lack of ___ made readers distrust the site. (CREDIBLE)", "ans": ["credibility"], "show": "<b>credibility<\/b>", "e": "Setelah “lack of” dibutuhkan noun: credible → credibility. Contoh: “The scandal damaged his credibility.” = Skandal itu merusak kredibilitasnya.", "hint": "word formation", "tip": "-able/-ible → -ability/-ibility."}, {"q": "Don’t fall ___ the trick: the offer is too good to be true.", "ans": ["for"], "show": "<b>for<\/b>", "e": "fall for = tertipu. Contoh: “Many people fall for fake emails.” = Banyak orang tertipu email palsu.", "hint": "satu kata", "tip": "Phrasal verb: fall + for."}, {"q": "The news site was forced to ___ the story after the error was exposed. (take back publicly)", "ans": ["retract"], "show": "<b>retract<\/b>", "e": "retract = menarik kembali secara resmi. Contoh: “The paper had to retract the claim.” = Surat kabar itu harus menarik klaim.", "hint": "satu kata", "tip": "Setelah “to” pakai bentuk dasar."}, {"q": "Many shoppers were ___ by the false discount. (MISLEAD)", "ans": ["misled"], "show": "<b>misled<\/b>", "e": "Pasif: were + past participle; mislead → misled. Contoh: “We were misled by the sign.” = Kami disesatkan oleh papan itu.", "hint": "past participle", "tip": "mislead – misled – misled."}, {"q": "I always take online reviews ___ a pinch of salt.", "ans": ["with"], "show": "<b>with<\/b>", "e": "Idiom: take something with a pinch of salt. Contoh: “Take it with a pinch of salt.” = Tanggapi dengan skeptis.", "hint": "satu kata", "tip": "Preposisi tetap: with."}]}]}, {"id": "lafal", "label": "4 · Pronunciation", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">Bunyi dan tekanan yang perlu dijaga<\/h3><p class=\"instr\" lang=\"id\">Tiap baris punya audio contoh cara ngomongnya: dengarkan, lalu tirukan saat jeda.<\/p><div class=\"tw\"><table><thead><tr><th>Fitur<\/th><th>Contoh hari ini<\/th><th>Catatan<\/th><\/tr><\/thead><tbody><tr><td>Tekanan kata (word stress)<\/td><td>misinforMAtion, misLEAD, deBUNK, reTRACT, VERify<\/td><td lang=\"id\">Setiap kata punya satu suku kata yang paling kuat: lebih keras, lebih panjang, dan nadanya lebih tinggi. Suku kata lain melemah.<br><audio controls preload=\"metadata\" src=\"audio/v11-en-fitur1.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Bunyi /v/ dan /f/<\/td><td>verify, viral, fall for — vine vs fine<\/td><td lang=\"id\">/v/: gigi atas menyentuh bibir bawah dan suara bergetar. /f/: posisi sama tetapi tanpa getar. Jangan ganti /v/ dengan “p” atau “f”.<br><audio controls preload=\"metadata\" src=\"audio/v11-en-fitur2.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Gugus konsonan akhir<\/td><td>hoax /hoʊks/, retract /rɪˈtrækt/, debunk /diːˈbʌŋk/<\/td><td lang=\"id\">Akhir kata Inggris sering berupa dua konsonan: ucapkan kedua-duanya dengan jelas dan jangan tambahkan vokal “a” atau “e” di antaranya.<br><audio controls preload=\"metadata\" src=\"audio/v11-en-fitur3.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Schwa /ə/ pada suku kata tak bertekanan<\/td><td>credible /ˈkred.ə.bəl/, gullible /ˈɡʌl.ə.bəl/, bias /ˈbaɪ.əs/<\/td><td lang=\"id\">Vokal pada suku kata lemah menjadi /ə/ yang pendek dan netral, bukan “i” atau “a” penuh. Inilah yang membuat irama Inggris terdengar alami.<br><audio controls preload=\"metadata\" src=\"audio/v11-en-fitur4.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Vokal pendek /ɪ/ dan panjang /iː/<\/td><td>mislead /ˌmɪsˈliːd/, clickbait /ˈklɪk.beɪt/ — lid vs lead<\/td><td lang=\"id\">/ɪ/ pendek dan rileks (seperti “i” pada “bisa” yang singkat); /iː/ panjang dengan bibir melebar. Panjang-pendek mengubah arti kata.<br><audio controls preload=\"metadata\" src=\"audio/v11-en-fitur5.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><\/tbody><\/table><\/div><p class=\"instr\" lang=\"id\">Pasangan yang sering tertukar hari ini: vine/fine, lid/lead, bias/buys, hoax/hose. Latihan ada di bawah.<\/p>"}, {"t": "pron", "title": "Listen and repeat: 15 kata", "instr": "Setiap audio: kata, jeda 2 detik, kata lagi, jeda 2 detik. Tirukan keras-keras.", "items": [{"w": "Semua kata berurutan", "m": "listen and repeat penuh", "n": "Satu file: tiap kata diikuti jeda untuk menirukan.", "a": "audio/v11-en-semua.mp3"}, {"w": "<b>misinformation<\/b> /ˌmɪs.ɪn.fɚˈmeɪ.ʃən/", "m": "informasi keliru yang tersebar (tidak selalu disengaja)", "rd": [["misinformation", "/ˌmɪs.ɪn.fɚˈmeɪ.ʃən/", "informasi keliru yang tersebar (tidak selalu disengaja)"]], "n": "Tekanan utama di -MA-: mis-in-for-MA-tion. Empat suku kata pertama ringan, “-tion” dibaca /ʃən/.", "a": "audio/v11-en-w01.mp3"}, {"w": "<b>credible<\/b> /ˈkred.ə.bəl/", "m": "dapat dipercaya", "rd": [["credible", "/ˈkred.ə.bəl/", "dapat dipercaya"]], "n": "CRED-i-ble. Vokal tengah melemah menjadi schwa /ə/; “-ble” = /bəl/.", "a": "audio/v11-en-w02.mp3"}, {"w": "<b>hoax<\/b> /hoʊks/", "m": "berita atau cerita bohong yang sengaja dibuat", "rd": [["hoax", "/hoʊks/", "berita atau cerita bohong yang sengaja dibuat"]], "n": "Satu suku kata. Akhiran /ks/ harus terdengar jelas; jangan dibaca “hos” atau “hoks-a”.", "a": "audio/v11-en-w03.mp3"}, {"w": "<b>clickbait<\/b> /ˈklɪk.beɪt/", "m": "judul menggoda yang dibuat demi klik", "rd": [["clickbait", "/ˈklɪk.beɪt/", "judul menggoda yang dibuat demi klik"]], "n": "CLICK-bait. /ɪ/ pendek di click; bait = /beɪt/ (diftong “ei”).", "a": "audio/v11-en-w04.mp3"}, {"w": "<b>bias<\/b> /ˈbaɪ.əs/", "m": "bias, keberpihakan yang tidak adil", "rd": [["bias", "/ˈbaɪ.əs/", "bias, keberpihakan yang tidak adil"]], "n": "BI-as. Suku pertama /baɪ/ (seperti “bai”), suku kedua pendek /əs/, bukan “bi-yas”.", "a": "audio/v11-en-w05.mp3"}, {"w": "<b>debunk<\/b> /diːˈbʌŋk/", "m": "membongkar kekeliruan; membuktikan sesuatu salah", "rd": [["debunk", "/diːˈbʌŋk/", "membongkar kekeliruan; membuktikan sesuatu salah"]], "n": "de-BUNK. Tekanan di suku kedua; /ʌŋk/ = bunyi “ang” + /k/ pendek.", "a": "audio/v11-en-w06.mp3"}, {"w": "<b>verify<\/b> /ˈver.ə.faɪ/", "m": "memverifikasi, memastikan kebenaran", "rd": [["verify", "/ˈver.ə.faɪ/", "memverifikasi, memastikan kebenaran"]], "n": "VER-i-fy. Awali dengan /v/ (gigi atas menyentuh bibir bawah), bukan /f/ atau /p/.", "a": "audio/v11-en-w07.mp3"}, {"w": "<b>gullible<\/b> /ˈɡʌl.ə.bəl/", "m": "mudah percaya, mudah tertipu", "rd": [["gullible", "/ˈɡʌl.ə.bəl/", "mudah percaya, mudah tertipu"]], "n": "GUL-li-ble: /ˈɡʌl.ə.bəl/. /ʌ/ pendek seperti “a” di “ayam” yang singkat; suku tengah schwa.", "a": "audio/v11-en-w08.mp3"}, {"w": "<b>retract<\/b> /rɪˈtrækt/", "m": "menarik kembali (pernyataan atau artikel)", "rd": [["retract", "/rɪˈtrækt/", "menarik kembali (pernyataan atau artikel)"]], "n": "re-TRACT. Tekanan di suku kedua. Akhiran /kt/ dilepas bersama: trækt.", "a": "audio/v11-en-w09.mp3"}, {"w": "<b>mislead<\/b> /ˌmɪsˈliːd/", "m": "menyesatkan", "rd": [["mislead", "/ˌmɪsˈliːd/", "menyesatkan"]], "n": "mis-LEAD. /ɪ/ pendek di mis-, /iː/ panjang di lead. Bentuk lampau: misled /mɪsˈled/.", "a": "audio/v11-en-w10.mp3"}, {"w": "<b>viral<\/b> /ˈvaɪ.rəl/", "m": "viral, menyebar luas dengan cepat", "rd": [["viral", "/ˈvaɪ.rəl/", "viral, menyebar luas dengan cepat"]], "n": "VI-ral. /v/ lalu diftong /aɪ/; /r/ Inggris: lidah melengkung tanpa bergetar.", "a": "audio/v11-en-w11.mp3"}, {"w": "<b>fall for<\/b> /fɔːl fɔːr/", "m": "termakan, tertipu oleh sesuatu", "rd": [["fall for", "/fɔːl fɔːr/", "termakan, tertipu oleh sesuatu"]], "n": "Tekanan di FALL; for ringan /fɚ/ dalam kalimat. Lampau: fell for.", "a": "audio/v11-en-w12.mp3"}, {"w": "<b>come across<\/b> /kʌm əˈkrɔːs/", "m": "tidak sengaja menemukan atau bertemu", "rd": [["come across", "/kʌm əˈkrɔːs/", "tidak sengaja menemukan atau bertemu"]], "n": "Tekanan di across: come a-CROSS. Lampau: came across.", "a": "audio/v11-en-w13.mp3"}, {"w": "<b>back up<\/b> /bæk ʌp/", "m": "mendukung (klaim) dengan bukti; mencadangkan data", "rd": [["back up", "/bæk ʌp/", "mendukung (klaim) dengan bukti; mencadangkan data"]], "n": "Tekanan di BACK; up ringan. Sebagai noun ditulis backup /ˈbæk.ʌp/.", "a": "audio/v11-en-w14.mp3"}, {"w": "<b>take … with a pinch of salt<\/b> /teɪk wɪð ə pɪntʃ əv sɔːlt/", "m": "tidak langsung percaya; menanggapi dengan skeptis", "rd": [["take … with a pinch of salt", "/teɪk wɪð ə pɪntʃ əv sɔːlt/", "tidak langsung percaya; menanggapi dengan skeptis"]], "n": "Kata isi (take, pinch, salt) diberi tekanan; with, a, of ringan dan cepat.", "a": "audio/v11-en-w15.mp3"}]}, {"t": "pron", "title": "Pasangan bunyi dan tekanan", "instr": "Dengarkan perbedaannya, lalu tirukan.", "items": [{"w": "<b>vine /vaɪn/ vs fine /faɪn/<\/b>", "m": "pohon anggur merambat vs bagus; denda", "rd": [["vine", "/vaɪn/", "pohon anggur merambat"], ["fine", "/faɪn/", "bagus; denda"]], "n": "/v/ bergetar, /f/ tidak. Gigi atas menyentuh bibir bawah pada keduanya.", "a": "audio/v11-en-pair1.mp3"}, {"w": "<b>lid /lɪd/ vs lead /liːd/<\/b>", "m": "tutup vs memimpin", "rd": [["lid", "/lɪd/", "tutup"], ["lead", "/liːd/", "memimpin"]], "n": "lid pendek dan rileks; lead panjang. Bandingkan: bit/beat, ship/sheep.", "a": "audio/v11-en-pair2.mp3"}, {"w": "<b>bias /ˈbaɪ.əs/ vs buys /baɪz/<\/b>", "m": "bias vs membeli (dia membeli)", "rd": [["bias", "/ˈbaɪ.əs/", "bias"], ["buys", "/baɪz/", "membeli (dia membeli)"]], "n": "bias punya dua suku kata (BI-as); buys satu suku kata dan berakhir dengan /z/ bergetar.", "a": "audio/v11-en-pair3.mp3"}, {"w": "<b>hoax /hoʊks/ vs hose /hoʊz/<\/b>", "m": "berita bohong vs selang", "rd": [["hoax", "/hoʊks/", "berita bohong"], ["hose", "/hoʊz/", "selang"]], "n": "hoax diakhiri /ks/ (tanpa getar), hose diakhiri /z/ (bergetar).", "a": "audio/v11-en-pair4.mp3"}], "check": ["Saya mengucap misinformation dengan tekanan di -MA- (mis-in-for-MA-tion).", "Saya membedakan verify /v/ dan fine /f/ (bibir bawah dan gigi atas).", "Saya mengucap hoax /hoʊks/ dan retract /rɪˈtrækt/ dengan dua konsonan di akhir, tanpa tambahan vokal.", "Saya mengucap credible dan gullible dengan schwa /ə/ pada suku tengah.", "Saya membedakan lid /lɪd/ dan lead /liːd/ dari panjang vokalnya.", "Saya bisa mengucap seluruh daftar 15 kata tanpa melihat teks."]}, {"t": "mcq", "title": "Pilihan ganda: pronunciation", "instr": "Pilih satu jawaban.", "qs": [{"q": "Where is the main stress in “misinformation” /ˌmɪs.ɪn.fɚˈmeɪ.ʃən/?", "opts": ["on the first syllable: MIS-in-for-ma-tion", "on the third syllable: mis-in-FOR-ma-tion", "on the fourth syllable: mis-in-for-MA-tion", "on the last syllable: mis-in-for-ma-TION"], "ans": 2, "why": ["Suku pertama mis- hanya mendapat tekanan sekunder (ˌ), bukan utama. Contoh: “misunderstand” = mis-un-der-STAND: tekanan utama tidak jatuh di mis-.", "Suku ketiga “for” tidak bertekanan utama, vokalnya melemah. Contoh: “information” = in-for-MA-tion: tekanan utamanya juga di MA.", "Benar. Kata berakhiran -tion diberi tekanan pada suku tepat sebelum -tion: informaTION → inforMAtion.", "-tion tidak pernah bertekanan di kata seperti ini. Contoh: “education” = ed-u-CA-tion (tekanan sebelum -tion)."], "tip": "Pola: kata berakhiran -tion → tekanan di suku kata sebelum -tion."}, {"q": "Which transcription shows the correct pronunciation of “hoax”?", "opts": ["/hoʊz/", "/hoʊks/", "/hɒks.ə/", "/hoʊ.əks/"], "ans": 1, "why": ["/hoʊz/ adalah hose (selang). Contoh: “Water the garden with a hose.” = Siram taman dengan selang.", "Benar. Satu suku kata, diakhiri /ks/. Contoh: “It was just a hoax.” = Itu cuma hoaks.", "Tidak ada vokal tambahan /ə/ di akhir. Contoh: “box” = /bɑːks/ tanpa tambahan.", "hoax satu suku kata; jangan dipecah jadi dua. Contoh: “coax” /koʊks/ juga satu suku kata."], "tip": "Akhir /ks/ ditulis “x”: box, fox, hoax."}, {"q": "What is the vowel sound in the stressed syllable of “mislead” (verb) /ˌmɪsˈliːd/?", "opts": ["short /ɛ/ as in “led”", "long /iː/ as in “feed”", "diphthong /eɪ/ as in “lay”", "short /ɪ/ as in “lid”"], "ans": 1, "why": ["/ɛ/ dipakai pada lead (logam) /led/ dan lampau misled /mɪsˈled/. Contoh: “Lead is a heavy metal.” = Timbal adalah logam berat.", "Benar. Untuk kata kerja mislead (sekarang), -lead = /liːd/ panjang. Contoh: “Don’t mislead me.” = Jangan menyesatkan saya.", "/eɪ/ ada pada lay, bukan lead. Contoh: “Lay the book here.” = Taruh buku di sini.", "/ɪ/ pendek ada pada lid; mis- di awal memang /ɪ/, tetapi suku yang bertekanan adalah -lead. Contoh: “Lift the lid.” = Angkat tutupnya."], "tip": "mislead /iː/ (sekarang) vs misled /ɛ/ (lampau)."}, {"q": "How is the middle syllable of “credible” /ˈkred.ə.bəl/ pronounced?", "opts": ["with a full “i” as in “bit”", "with a weak schwa /ə/", "with a full “ee” as in “see”", "it is silent"], "ans": 1, "why": ["Bukan /ɪ/ penuh; suku tengah melemah. Contoh: “bit” /bɪt/ memang punya /ɪ/ tetapi bertekanan.", "Benar. Suku tak bertekanan = /ə/. Contoh: “The writer is credible.” = Penulisnya kredibel.", "/iː/ panjang dan bertekanan tidak muncul di suku tengah. Contoh: “see” /siː/.", "Suku itu tetap diucapkan walau lemah. Contoh: “vegetable” kadang disingkat, tetapi credible tetap tiga suku kata."], "tip": "Suku kata tak bertekanan → schwa /ə/ (bunyi paling umum di bahasa Inggris)."}, {"q": "Which pair shows the difference between /v/ and /f/?", "opts": ["vine – fine", "lid – lead", "bias – buys", "hoax – hose"], "ans": 0, "why": ["Benar. vine /vaɪn/ memakai /v/ bergetar; fine /faɪn/ memakai /f/ tanpa getar. Contoh: “a fine day” vs “a vine leaf”.", "lid – lead membedakan /ɪ/ pendek dan /iː/ panjang. Contoh: “sit – seat”.", "bias – buys membedakan jumlah suku kata dan akhiran /əs/ vs /z/. Contoh: “nice – knees”.", "hoax – hose membedakan /ks/ dan /z/ di akhir. Contoh: “box – boss”."], "tip": "/v/ bergetar (taruh jari di tenggorokan), /f/ hanya desisan udara."}]}]}]}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var LET='ABCD';
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var main=document.getElementById('main'),tabsEl=document.getElementById('tabs');
+var totals={}, scores={}, sumEl=document.getElementById('sumscore');
+function updSum(){var a=0,b=0;Object.keys(totals).forEach(function(k){a+=scores[k]||0;b+=totals[k]});sumEl.textContent='Skor total '+a+' dari '+b}
+function norm(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[\s。，、！？,.!?~'’"“”]+/g,'')}
+function mcq(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q+'</span></p>';
+    var os=el('div','opts');os.style.paddingLeft='0';
+    q.opts.forEach(function(o,i){var bt=el('button','o','<span class="L">'+LET[i]+'</span><span class="ot">'+o+'</span>');bt.type='button';os.appendChild(bt)});
+    qb.appendChild(os);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    os.querySelectorAll('.o').forEach(function(bt,i){bt.addEventListener('click',function(){
+      if(done)return;done=true;dn++;
+      var ok=(i===q.ans);if(ok){sc++;scores[key]=sc}
+      os.children[q.ans].classList.add('good');
+      var h='';
+      if(ok){res.textContent='Benar. Jawaban: '+LET[q.ans]+'.';res.className='res good';
+        h+='<div class="blk"><p class="pill">Kenapa benar</p><p>'+q.why[q.ans]+'</p></div>';
+      }else{os.children[i].classList.add('bad');res.textContent='Kurang tepat. Jawaban yang benar: '+LET[q.ans]+'.';res.className='res bad';
+        h+='<div class="blk"><p class="pill">Kenapa pilihanmu salah ('+LET[i]+')</p><p>'+q.why[i]+'</p></div>';
+        h+='<div class="blk"><p class="pill">Jawaban benar ('+LET[q.ans]+')</p><p>'+q.why[q.ans]+'</p></div>';
+      }
+      if(q.tip)h+='<div class="blk"><p class="pill">Tip</p><p>'+q.tip+'</p></div>';
+      h+='<details class="det"><summary>Alasan semua opsi</summary><ul>'+q.why.map(function(w,k){return '<li><b>'+LET[k]+'.</b> '+w+'</li>'}).join('')+'</ul></details>';
+      qa.innerHTML=h;qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    })});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){mcq(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function fill(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  if(b.bank)card.appendChild(el('div','bank',b.bank.map(function(w){return '<span>'+w+'</span>'}).join('')));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q.replace(/___/g,'<span class="blank"></span>')+(q.hint?' <span class="ir">('+q.hint+')</span>':'')+'</span></p>';
+    var row=el('div','fillrow');
+    var inp=el('input');inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','none');inp.setAttribute('aria-label','Jawaban soal '+(qi+1));
+    var bt=el('button','btn','Periksa');bt.type='button';
+    row.appendChild(inp);row.appendChild(bt);qb.appendChild(row);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    function check(){
+      if(done)return;if(!inp.value.trim()){res.textContent='Isi jawabannya dulu.';return}
+      done=true;dn++;
+      var ok=q.ans.some(function(a){return norm(a)===norm(inp.value)});
+      if(ok){sc++;scores[key]=sc;res.textContent='Benar.';res.className='res good';inp.className='good'}
+      else{res.textContent='Belum tepat. Jawaban: '+q.ans[0];res.className='res bad';inp.className='bad'}
+      inp.disabled=true;bt.disabled=true;
+      qa.innerHTML='<div class="blk"><p class="pill">Jawaban benar</p><p>'+q.show+'</p></div><div class="blk"><p class="pill">Alasan dan contoh</p><p>'+q.e+'</p></div>'+(ok?'':'<div class="blk"><p class="pill">Tip</p><p>'+(q.tip||'Baca lagi catatan pola di tab sebelumnya, lalu coba ulang.')+'</p></div>');
+      qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    }
+    bt.addEventListener('click',check);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){fill(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function pron(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  var chk=null;
+  (b.items||[]).forEach(function(it){
+    var r=el('div','prow');
+    r.innerHTML='<div class="top"><span class="pw">'+it.w+'</span><span class="ir">'+it.m+'</span></div>'+(it.n?'<p class="cn">'+it.n+'</p>':'')+
+      '<audio controls preload="metadata" src="'+it.a+'"></audio><a class="dl" href="'+it.a+'" download>Unduh mp3</a>';
+    card.appendChild(r);
+  });
+  if(b.check){
+    card.appendChild(el('h3',null,'Daftar periksa pelafalan (dicentang sendiri)'));
+    card.appendChild(el('p','instr','Ini penilaian mandiri, bukan penilaian suara otomatis. Dengarkan, tirukan dengan suara keras, lalu centang yang sudah terasa pas.'));
+    chk=el('div','chk');
+    b.check.forEach(function(t,i){var l=el('label',null,'<input type="checkbox"><span>'+t+'</span>');chk.appendChild(l)});
+    card.appendChild(chk);
+    var cnt=el('p','score','0 dari '+b.check.length+' tercentang');
+    chk.addEventListener('change',function(){cnt.textContent=chk.querySelectorAll('input:checked').length+' dari '+b.check.length+' tercentang'});
+    card.appendChild(cnt);
+  }
+}
+function writing(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  card.appendChild(el('div','blk','<p class="pill">Tingkat</p><p>'+b.level+'</p>'));
+  card.appendChild(el('div','blk','<p class="pill">Soal</p><p>'+b.prompt+'</p>'));
+  var ta=el('textarea','wr');ta.setAttribute('aria-label','Tulisanmu');ta.placeholder=b.placeholder||'Tulis di sini...';card.appendChild(ta);
+  var cnt=el('p','sub','');card.appendChild(cnt);
+  card.appendChild(el('p','pill','Cek mandiri otomatis (hanya memeriksa hal yang bisa dihitung)'));
+  var ul=el('ul','ck');b.checks.forEach(function(c){ul.appendChild(el('li',null,c.label))});card.appendChild(ul);
+  function sentences(t){return (t.match(/[^.!?。！？]+[.!?。！？]+|[^.!?。！？]+$/g)||[]).filter(function(x){return x.trim()}).length}
+  function words(t){return (t.trim().match(/\S+/g)||[]).length}
+  function run(){
+    var t=ta.value;cnt.textContent=sentences(t)+' kalimat · '+words(t)+' kata · '+t.length+' karakter';
+    b.checks.forEach(function(c,i){
+      var ok=false;
+      if(c.kind==='sent')ok=sentences(t)>=c.min&&sentences(t)<=c.max;
+      else if(c.kind==='re')ok=new RegExp(c.re,'i').test(t);
+      else if(c.kind==='cap'){var ss=(t.match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim()}).filter(Boolean);ok=ss.length>0&&ss.every(function(x){return /^[A-Z]/.test(x)})}
+      else if(c.kind==='end')ok=/[.!?。！？]\s*$/.test(t.trim());
+      var li=ul.children[i];li.className=t.trim()?(ok?'ok':'no'):'';
+    });
+  }
+  ta.addEventListener('input',run);run();
+  var inst=el('div','summary','<b>Koreksi oleh Claude.</b> Halaman ini tidak bisa mengoreksi tulisan bebas. Tekan tombol di bawah, lalu tempel hasilnya di Project khusus (mis. “Koreksi Writing”) di aplikasi Claude. Claude akan membalas dengan kesalahan beserta alasan, versi perbaikan, skor per kriteria, dan 3 catatan prioritas.');
+  card.appendChild(inst);
+  var cb=el('button','btn','Salin untuk dikoreksi Claude');cb.type='button';
+  var msg=el('p','sub','');msg.setAttribute('aria-live','polite');
+  cb.addEventListener('click',function(){
+    var txt=b.copy.replace('{{ANSWER}}',ta.value.trim()||'(belum ditulis)');
+    function ok(){msg.textContent='Tersalin. Tempel di Project koreksi Writing.'}
+    function fb(){var t=el('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){msg.textContent='Gagal menyalin. Blok teksnya manual.'}document.body.removeChild(t)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb)}else{fb()}
+  });
+  card.appendChild(cb);card.appendChild(msg);
+  var det=el('details','det','<summary>Contoh jawaban model dan rubrik</summary>'+'<div class="mdl" style="margin-top:8px">'+b.model+'</div><div class="blk" style="margin-top:8px"><p class="pill">Rubrik</p><ul>'+b.rubric.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul></div>');
+  card.appendChild(det);
+}
+var tabs=D.tabs;
+tabs.forEach(function(t){
+  var a=el('a',null,t.label);a.href='#'+t.id;a.setAttribute('data-t',t.id);tabsEl.querySelector('.grp').appendChild(a);
+  var pack=el('section','pack');pack.id=t.id;main.appendChild(pack);
+  t.blocks.forEach(function(b,bi){
+    var card=el('div','card');pack.appendChild(card);
+    var key=t.id+'-'+bi;
+    if(b.t==='html')card.innerHTML=b.html;
+    else if(b.t==='mcq')mcq(card,b,key);
+    else if(b.t==='fill')fill(card,b,key);
+    else if(b.t==='pron')pron(card,b);
+    else if(b.t==='writing')writing(card,b);
+  });
+});
+var packs=document.querySelectorAll('.pack'),ta=document.querySelectorAll('#tabs a');
+function show(sc){var id=(location.hash||'').replace('#','');var ok=false;packs.forEach(function(p){if(p.id===id)ok=true});if(!ok)id=tabs[0].id;
+  packs.forEach(function(p){p.hidden=(p.id!==id)});ta.forEach(function(a){if(a.getAttribute('data-t')===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sc)window.scrollTo(0,0)}
+window.addEventListener('hashchange',function(){show(true)});show(false);
+document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){
+  var c=b.getAttribute('data-tog');var on=document.body.classList.toggle(c);
+  b.setAttribute('aria-pressed',on?'false':'true');b.textContent=b.getAttribute('data-l')+': '+(on?'Off':'On');});});
+updSum();
+})();
+</script>
+</body>
+</html>
