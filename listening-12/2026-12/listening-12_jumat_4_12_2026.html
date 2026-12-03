@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening 12 Short Conversation · Inggris B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; sticky tabs pick a lesson and language; each pack runs audio, quiz, summary, transcript, grammar, vocabulary. */
+:root{
+  --bg:#E8F0FC; --surface:#ffffff; --ink:#14204a; --muted:#56638a;
+  --head:#1C3275; --fill:#1C3275; --on-fill:#ffffff; --gold:#F5A623; --line:#cfdaf0;
+  --good:#17724a; --good-bg:#e0f3e8; --bad:#a8231b; --bad-bg:#fbe6e4; --soft:#f3f7fe; --zebra:#f1f3f7;
+  --f-body:'Noto Sans','Noto Sans SC','Noto Sans JP','Noto Sans CJK SC','Noto Sans CJK JP','Noto Sans CJK TC',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+    --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+    --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+  --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+  --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:1.7rem;line-height:1.2;color:var(--head);text-wrap:balance}
+h2{margin:0;font-size:1.25rem;line-height:1.3;color:var(--head);text-wrap:balance}
+h3{margin:0;font-size:1.05rem;color:var(--head)}
+h4{margin:0;font-size:1rem;color:var(--head)}
+p{margin:0}
+.sub{color:var(--muted)}
+.how{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gl{font-size:.8rem;font-weight:700;color:var(--muted);width:100%}
+.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--head);text-decoration:none;font-weight:500;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current="page"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill);font-weight:700}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pack{display:flex;flex-direction:column;gap:20px}
+.pack[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;gap:16px}
+.card header{display:flex;flex-direction:column;gap:4px}
+audio{width:100%;color-scheme:light dark}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;counter-reset:q}
+.q{counter-increment:q;display:flex;flex-direction:column;gap:10px}
+.qt{font-weight:700;display:flex;gap:10px}
+.qt::before{content:counter(q);flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-size:.85rem;font-weight:700;margin-top:2px}
+.qx{flex:1;min-width:0}
+.opts{display:flex;flex-direction:column;gap:8px;padding-left:2.5rem}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.ot{flex:1;min-width:0}
+.o:hover{border-color:var(--head)}
+.o .L{flex:none;width:1.5rem;height:1.5rem;border-radius:6px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--head);margin-top:1px}
+.q.answered .o{cursor:default}
+.q.answered .o:hover{border-color:var(--line)}
+.o.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.o.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.ex{margin-left:2.5rem;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0;font-size:.93rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.score{font-weight:700;color:var(--head)}
+.btn{font:inherit;font-weight:500;background:transparent;color:var(--head);border:1px solid var(--head);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.btn[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.seg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quizbox{display:flex;flex-direction:column;gap:16px}
+.summary{background:var(--soft);border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0}
+/* stacked foreign text over reading */
+.g{display:inline-block;white-space:nowrap;margin-block:3px;vertical-align:top}
+.c{display:inline-flex;flex-direction:column;align-items:center;padding:0 1px;vertical-align:top}
+.h{font-size:1.28em;line-height:1.3}
+.p{font-size:.6em;line-height:1.15;color:var(--muted);font-weight:500;letter-spacing:.01em}
+.zhq{font-size:1.05rem}
+.o .zhq,.qt.zhq{font-size:1rem}
+.pack.ja-r .pk{display:none}
+.pack:not(.ja-r) .pr{display:none}
+.turns{display:flex;flex-direction:column;gap:10px}
+.turn{display:grid;grid-template-columns:4.6rem 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--soft);border-left:5px solid var(--line)}
+.turn.m{border-left-color:var(--gold)}
+.turn.l{border-left-color:var(--fill)}
+.turn.n .say{color:var(--muted)}
+.who{font-weight:700;color:var(--head);text-align:center}
+.say{line-height:1.45}
+.gp{background:var(--soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.gp .mean{font-weight:500}
+.gp .note{font-size:.92rem;color:var(--muted)}
+.exs{display:flex;flex-direction:column;gap:8px}
+.exl{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--surface);border-radius:8px;border:1px solid var(--line)}
+.exl .gloss{font-size:.9rem;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--fill);color:var(--on-fill);text-align:left;font-weight:700;padding:8px 12px;white-space:nowrap}
+td{padding:6px 12px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+td.w{font-weight:700;font-size:1.02rem;white-space:nowrap}
+td.mn{min-width:9rem}
+.gph{display:block;line-height:1.5}
+.kw{display:flex;flex-direction:column;gap:6px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.kwr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kw .eq{color:var(--muted)}
+.ir{color:var(--muted);font-size:.88em}
+.pill{font-weight:700;color:var(--head)}
+@media (max-width:420px){.turn{grid-template-columns:1fr;gap:4px}.who{text-align:left}.opts,.ex{padding-left:0;margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.chip{display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--fill);color:var(--on-fill);font-size:.85rem;font-weight:700}
+.qa[hidden],.shared[hidden]{display:none}
+.qa{display:flex;flex-direction:column;gap:12px}
+.qb{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.qb:first-of-type{border-top:0;padding-top:0}
+.qline{font-weight:700;font-size:1.05rem;display:flex;gap:10px}
+.qline .qx{flex:1;min-width:0}
+.qn{flex:none;background:var(--fill);color:var(--on-fill);border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:700;height:fit-content;margin-top:3px}
+.res{font-weight:700}
+.res.good{color:var(--good)}.res.bad{color:var(--bad)}
+.blk{display:flex;flex-direction:column;gap:6px}
+.blk ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.pill{font-weight:700;color:var(--head)}
+.shared{display:flex;flex-direction:column;gap:20px}
+
+.nopy .p{display:none}
+.notr .tr{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card h3{margin-top:4px}
+.instr{color:var(--muted);font-size:.93rem}
+.scoreline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+.fillrow input[type=text]{flex:1;min-width:8rem;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+.fillrow input.good{border-color:var(--good);background:var(--good-bg)}
+.fillrow input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.blank{display:inline-block;min-width:3em;border-bottom:2px dotted var(--muted);margin:0 2px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--soft);border:1px dashed var(--line);border-radius:10px}
+.bank span{padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.det summary{cursor:pointer;color:var(--head);font-weight:700;min-height:32px}
+.det ul{margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.prow .top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.prow .pw{font-size:1.15rem;font-weight:700}
+.dl{font-size:.85rem;color:var(--head)}
+.chk{display:flex;flex-direction:column;gap:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;min-height:36px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+textarea.wr{width:100%;min-height:150px;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ck li::before{content:"○ ";color:var(--muted)}
+.ck li.ok::before{content:"✓ ";color:var(--good);font-weight:700}
+.ck li.no::before{content:"✗ ";color:var(--bad);font-weight:700}
+.mdl{background:var(--soft);border-left:4px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0}
+.tw table{min-width:520px}
+.fp{display:flex;flex-direction:column;gap:2px}
+.cn{font-size:.82rem;color:var(--muted)}
+footer.ft{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.fillrow .btn{white-space:nowrap}
+.hanw{font-size:1.3rem}
+.tabs a{cursor:pointer}
+.vcs{display:flex;flex-direction:column;gap:10px}
+.vc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.vh{min-width:4.2rem;font-size:1.15rem;font-weight:700}
+.vb{flex:1;min-width:11rem;display:flex;flex-direction:column;gap:4px}
+.vc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+@media (max-width:480px){.vc2{grid-template-columns:1fr}}
+.sumbar{position:static}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h1>Listening 12: Short Conversation · Inggris B2</h1>
+    <p class="sub" lang="id">Fase 1, Jumat 4 Desember 2026. Satu percakapan tentang hoaks dan literasi media (B2), lima soal. Terjemahan Indonesia ada di transkrip.</p>
+    <ol class="how" lang="id">
+      <li>Putar audio, lalu jawab lima soal. Boleh diputar ulang.</li>
+      <li>Setelah menjawab, pembahasan terbuka: alasan pilihanmu bila salah, jawaban benar, contoh, dan tip. Transkrip, grammar, dan vocabulary terbuka setelah semua soal dijawab.</li>
+    </ol>
+    <div class="tools"><button type="button" class="btn" data-tog="notr" data-l="Terjemahan" aria-pressed="true">Terjemahan: On</button></div>
+  </div>
+<section class="pack" id="l12-en" lang="en"><div class="card quizbox2"><header><h2 lang="id">Short conversation · Inggris B2</h2><p class="sub" lang="id">Misinformation dan literasi media: dua teman membahas postingan viral yang ternyata palsu. Audio sekitar 5 menit: percakapan diputar dua kali, lalu lima pertanyaan dibacakan.</p></header><audio controls preload="metadata" src="audio/l12-en.mp3"></audio><p><a href="audio/l12-en.mp3" download lang="id">Unduh mp3</a></p><div class="qb" data-why="[&quot;Leo justru belum memeriksa sumbernya; ia berkata “I should have checked it before sharing.” Contoh: “I checked the source myself before posting.” = Saya memeriksa sumbernya sendiri sebelum memposting.&quot;, &quot;Benar.&quot;, &quot;Menteri tidak mengumumkan pajak itu; pemerintah malah membantahnya (“the government has apparently denied it”). Contoh: “The minister announced a new policy on television.” = Menteri mengumumkan kebijakan baru di televisi.&quot;, &quot;Hannah tidak meminta Leo; ia justru menegurnya. Contoh: “She asked me to pass on the message.” = Dia meminta saya meneruskan pesan itu.&quot;]" data-ans="1"><p class="qline"><span class="qn" lang="id">Soal 1</span><span class="qx">Why did Leo share the post?</span></p><div class="opts" style="padding-left:0"><button type="button" class="o" data-i="0"><span class="L">A</span><span class="ot">He had checked the source himself.</span></button><button type="button" class="o" data-i="1"><span class="L">B</span><span class="ot">His cousin assured him that it was reliable.</span></button><button type="button" class="o" data-i="2"><span class="L">C</span><span class="ot">The minister had announced the tax on television.</span></button><button type="button" class="o" data-i="3"><span class="L">D</span><span class="ot">Hannah had asked him to pass it on.</span></button></div><span class="res" aria-live="polite" lang="id">Belum dijawab</span><div class="qa" lang="id" hidden><span class="chip">Jenis soal: detail: alasan disebut langsung</span><div class="blk mine" hidden><p class="pill">Kenapa pilihanmu salah</p><p class="minetx"></p></div><div class="blk"><p class="pill">Jawaban benar</p><p>Leo berkata “my cousin insisted it was true. She said it had been confirmed by a reliable source.” = Sepupuku ngotot itu benar; katanya sudah dikonfirmasi sumber tepercaya. Jadi sepupunya meyakinkannya. Jawaban benar: B.</p></div><div class="blk"><p class="pill">Contoh</p><ul><li>“My cousin insisted that it was true.” = Sepupuku ngotot bahwa itu benar.</li><li>“She assured me that the website was reliable.” = Dia meyakinkan saya bahwa situs itu tepercaya.</li></ul></div><div class="blk"><p class="pill">Tip</p><ul><li>“insist (that)” = ngotot, menegaskan dengan keras; sering dipakai untuk alasan seseorang bertindak.</li><li>Dengarkan siapa yang berbicara: alasan Leo disebut Leo sendiri, bukan Hannah.</li></ul></div></div></div><div class="qb" data-why="[&quot;Hannah tidak membahas siapa yang pertama membagikan. Contoh: “Nobody knows who first shared the photo.” = Tidak ada yang tahu siapa yang pertama membagikan foto itu.&quot;, &quot;Jumlah penonton justru disebut: “over two million times in a single day”. Contoh: “The video was watched about a million times.” = Video itu ditonton sekitar sejuta kali.&quot;, &quot;Benar.&quot;, &quot;Menghubungi menteri tidak disebut. Contoh: “The reporter tried to contact the minister’s office.” = Wartawan mencoba menghubungi kantor menteri.&quot;]" data-ans="2"><p class="qline"><span class="qn" lang="id">Soal 2</span><span class="qx">According to Hannah, what has nobody managed to do?</span></p><div class="opts" style="padding-left:0"><button type="button" class="o" data-i="0"><span class="L">A</span><span class="ot">Identify who first shared the post</span></button><button type="button" class="o" data-i="1"><span class="L">B</span><span class="ot">Calculate how many people saw it</span></button><button type="button" class="o" data-i="2"><span class="L">C</span><span class="ot">Find the original document</span></button><button type="button" class="o" data-i="3"><span class="L">D</span><span class="ot">Contact the minister</span></button></div><span class="res" aria-live="polite" lang="id">Belum dijawab</span><div class="qa" lang="id" hidden><span class="chip">Jenis soal: detail: informasi spesifik</span><div class="blk mine" hidden><p class="pill">Kenapa pilihanmu salah</p><p class="minetx"></p></div><div class="blk"><p class="pill">Jawaban benar</p><p>Hannah berkata “yet nobody has found the original document.” = tetapi tidak ada yang menemukan dokumen aslinya. Jawaban benar: C.</p></div><div class="blk"><p class="pill">Contoh</p><ul><li>“Nobody has found the original document.” = Tidak ada yang menemukan dokumen aslinya.</li><li>“The post is reported to have been viewed two million times.” = Postingan itu dilaporkan telah dilihat dua juta kali.</li></ul></div><div class="blk"><p class="pill">Tip</p><ul><li>Kata “yet” menandai kontras: hal yang disebut setelah “yet” adalah poin yang ditanyakan.</li><li>Waspadai pengecoh yang memang disebut di dialog tetapi bukan jawaban pertanyaan (jumlah penonton).</li></ul></div></div></div><div class="qb" data-why="[&quot;Benar.&quot;, &quot;Leo tidak marah pada sepupunya; ia malah ingin memperingatkannya dengan baik-baik. Contoh: “I’m annoyed with my brother for forgetting.” = Saya kesal pada adik saya karena lupa.&quot;, &quot;Leo tidak bangga; ia berkata akan menghapus postingan dan mengaku salah. Contoh: “She was proud of her article.” = Dia bangga pada artikelnya.&quot;, &quot;Leo justru ragu (“now I’m not so sure”) lalu mengaku salah. Contoh: “He is sure that the meeting is on Monday.” = Dia yakin rapatnya hari Senin.&quot;]" data-ans="0"><p class="qline"><span class="qn" lang="id">Soal 3</span><span class="qx">How does Leo feel about sharing the post now?</span></p><div class="opts" style="padding-left:0"><button type="button" class="o" data-i="0"><span class="L">A</span><span class="ot">He regrets not checking it first.</span></button><button type="button" class="o" data-i="1"><span class="L">B</span><span class="ot">He is annoyed with his cousin.</span></button><button type="button" class="o" data-i="2"><span class="L">C</span><span class="ot">He is proud of spreading the news.</span></button><button type="button" class="o" data-i="3"><span class="L">D</span><span class="ot">He is sure that the tax really exists.</span></button></div><span class="res" aria-live="polite" lang="id">Belum dijawab</span><div class="qa" lang="id" hidden><span class="chip">Jenis soal: sikap pembicara</span><div class="blk mine" hidden><p class="pill">Kenapa pilihanmu salah</p><p class="minetx"></p></div><div class="blk"><p class="pill">Jawaban benar</p><p>Leo berkata “I suppose I should have checked it before sharing” dan “I’ll delete the post and admit that I got it wrong.” Itu penyesalan karena tidak memeriksa lebih dulu. Jawaban benar: A.</p></div><div class="blk"><p class="pill">Contoh</p><ul><li>“I should have checked it before sharing.” = Seharusnya saya memeriksanya sebelum membagikan.</li><li>“I regret not asking for help.” = Saya menyesal tidak meminta bantuan.</li></ul></div><div class="blk"><p class="pill">Tip</p><ul><li>“should have + V3” = penyesalan atas hal yang tidak dilakukan.</li><li>Soal sikap: cari kata kerja atau modal yang menunjukkan perasaan, bukan hanya fakta.</li></ul></div></div></div><div class="qb" data-why="[&quot;Bertanya pada fotografer tidak disebut. Contoh: “We asked the photographer where it was taken.” = Kami bertanya kepada fotografer di mana foto itu diambil.&quot;, &quot;Membandingkan dengan koran lama tidak disebut. Contoh: “He compared the article with an older newspaper.” = Dia membandingkan artikel itu dengan koran lama.&quot;, &quot;Membaca komentar tidak disebut; Hannah menyarankan melihat penerbit dan media lain. Contoh: “The comments under the video were hostile.” = Komentar di bawah video itu bernada bermusuhan.&quot;, &quot;Benar.&quot;]" data-ans="3"><p class="qline"><span class="qn" lang="id">Soal 4</span><span class="qx">Which method for checking a picture does Hannah mention?</span></p><div class="opts" style="padding-left:0"><button type="button" class="o" data-i="0"><span class="L">A</span><span class="ot">Asking the original photographer</span></button><button type="button" class="o" data-i="1"><span class="L">B</span><span class="ot">Comparing it with an older newspaper</span></button><button type="button" class="o" data-i="2"><span class="L">C</span><span class="ot">Reading the comments under the post</span></button><button type="button" class="o" data-i="3"><span class="L">D</span><span class="ot">Running a reverse image search</span></button></div><span class="res" aria-live="polite" lang="id">Belum dijawab</span><div class="qa" lang="id" hidden><span class="chip">Jenis soal: detail: cara yang disebut langsung</span><div class="blk mine" hidden><p class="pill">Kenapa pilihanmu salah</p><p class="minetx"></p></div><div class="blk"><p class="pill">Jawaban benar</p><p>Hannah berkata “A reverse image search takes seconds.” = Pencarian gambar terbalik hanya butuh beberapa detik. Jawaban benar: D.</p></div><div class="blk"><p class="pill">Contoh</p><ul><li>“A reverse image search takes seconds.” = Pencarian gambar terbalik hanya butuh beberapa detik.</li><li>“I always look for two independent sources.” = Saya selalu mencari dua sumber independen.</li></ul></div><div class="blk"><p class="pill">Tip</p><ul><li>“reverse image search” = mencari asal sebuah gambar dengan mengunggah gambar itu ke mesin pencari.</li><li>Dua saran lain Hannah (lihat penerbit, cek media lain) bukan tentang gambar; baca kata “picture/image” di soal.</li></ul></div></div></div><div class="qb" data-why="[&quot;Menulis berita tidak dibahas sama sekali. Contoh: “The workshop teaches students how to write news articles.” = Lokakarya itu mengajari siswa menulis artikel berita.&quot;, &quot;Benar.&quot;, &quot;Hannah justru memakai situs pengecek fakta itu dan Leo akan mengirimkannya. Contoh: “I don’t trust that website.” = Saya tidak percaya situs itu.&quot;, &quot;Hannah yakin postingan itu salah (pemerintah sudah membantah dan dokumen aslinya tidak ada). Contoh: “It may still turn out to be true.” = Itu mungkin masih terbukti benar.&quot;]" data-ans="1"><p class="qline"><span class="qn" lang="id">Soal 5</span><span class="qx">Why does Hannah suggest checking the story together?</span></p><div class="opts" style="padding-left:0"><button type="button" class="o" data-i="0"><span class="L">A</span><span class="ot">She wants Leo’s cousin to learn how to write news articles.</span></button><button type="button" class="o" data-i="1"><span class="L">B</span><span class="ot">She thinks Leo’s cousin might react badly to being told off.</span></button><button type="button" class="o" data-i="2"><span class="L">C</span><span class="ot">She does not trust the fact-checking website.</span></button><button type="button" class="o" data-i="3"><span class="L">D</span><span class="ot">She believes the story may still turn out to be true.</span></button></div><span class="res" aria-live="polite" lang="id">Belum dijawab</span><div class="qa" lang="id" hidden><span class="chip">Jenis soal: inferensi: alasan tersirat</span><div class="blk mine" hidden><p class="pill">Kenapa pilihanmu salah</p><p class="minetx"></p></div><div class="blk"><p class="pill">Jawaban benar</p><p>Hannah berkata “If you told her she had been fooled, she’d probably get defensive. Suggest checking the story together instead.” Jadi tujuannya menghindari reaksi buruk karena disalahkan. Jawaban benar: B.</p></div><div class="blk"><p class="pill">Contoh</p><ul><li>“If you blamed her, she’d probably get defensive.” = Kalau kamu menyalahkannya, dia mungkin jadi defensif.</li><li>“Let’s check it together instead of arguing.” = Ayo kita periksa bersama daripada berdebat.</li></ul></div><div class="blk"><p class="pill">Tip</p><ul><li>Soal inferensi: alasan tidak disebut dengan kata “because”; kalimat kondisional (“If you told her…”) sering menyiratkan alasannya.</li><li>“get defensive” = bersikap membela diri secara berlebihan.</li></ul></div></div></div><div class="bar"><span class="score" aria-live="polite" lang="id">Belum dijawab</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn peek" lang="id">Lihat semua pembahasan</button><button type="button" class="btn reset" lang="id">Ulangi</button></span></div></div><div class="shared" hidden><div class="card"><h3 lang="id">Transkrip</h3><div class="turns"><div class="turn n"><div class="who">Narrator</div><div class="say">Please listen to a conversation between two friends.</div></div><div class="turn m"><div class="who">Hannah</div><div class="say">Leo, did you really share that post about the new tax on streaming services? It&#x27;s been all over my feed, and the government has apparently denied it.<div class="gloss tr" lang="id">Leo, kamu beneran membagikan postingan tentang pajak baru layanan streaming itu? Itu ada di mana-mana di berandaku, dan pemerintah katanya sudah membantahnya.</div></div></div><div class="turn l"><div class="who">Leo</div><div class="say">I did, but only because my cousin insisted it was true. She said it had been confirmed by a reliable source, although now I&#x27;m not so sure.<div class="gloss tr" lang="id">Iya, tapi hanya karena sepupuku ngotot bahwa itu benar. Katanya sudah dikonfirmasi sumber yang tepercaya, walaupun sekarang aku tidak seyakin itu.</div></div></div><div class="turn m"><div class="who">Hannah</div><div class="say">That&#x27;s exactly how these things spread. The post is reported to have been viewed over two million times in a single day, yet nobody has found the original document.<div class="gloss tr" lang="id">Justru begitulah hal-hal seperti ini menyebar. Postingan itu dilaporkan sudah dilihat lebih dari dua juta kali dalam sehari, tetapi tidak ada yang menemukan dokumen aslinya.</div></div></div><div class="turn l"><div class="who">Leo</div><div class="say">Hmm. The headline accused the minister of hiding the plan, so I assumed it was solid. I suppose I should have checked it before sharing.<div class="gloss tr" lang="id">Hmm. Judulnya menuduh menteri menyembunyikan rencana itu, jadi kukira itu kuat. Seharusnya aku memeriksanya dulu sebelum membagikan.</div></div></div><div class="turn m"><div class="who">Hannah</div><div class="say">Next time, look at who published it and whether other outlets are reporting the same story. A reverse image search takes seconds, and I always try to find two independent sources before I believe anything.<div class="gloss tr" lang="id">Lain kali, lihat siapa yang menerbitkannya dan apakah media lain memberitakan hal yang sama. Pencarian gambar terbalik hanya butuh beberapa detik, dan aku selalu berusaha menemukan dua sumber independen sebelum percaya apa pun.</div></div></div><div class="turn l"><div class="who">Leo</div><div class="say">Fair enough. I&#x27;ll delete the post and admit that I got it wrong. Should I warn my cousin too?<div class="gloss tr" lang="id">Masuk akal. Aku akan menghapus postingan itu dan mengaku bahwa aku salah. Perlu kuperingatkan sepupuku juga?</div></div></div><div class="turn m"><div class="who">Hannah</div><div class="say">Definitely, but be gentle. If you told her she had been fooled, she&#x27;d probably get defensive. Suggest checking the story together instead.<div class="gloss tr" lang="id">Tentu, tapi pelan-pelan. Kalau kamu bilang dia sudah tertipu, dia mungkin jadi defensif. Ajak saja memeriksa beritanya bersama.</div></div></div><div class="turn l"><div class="who">Leo</div><div class="say">Good idea. I&#x27;ll send her the fact-checking website you use.<div class="gloss tr" lang="id">Ide bagus. Aku akan mengirimkan situs pengecek fakta yang kamu pakai.</div></div></div></div></div><div class="card"><h3 lang="id">Grammar</h3><div class="exs" style="gap:12px"><article class="gp"><h4 class="gph">She said it had been confirmed by a reliable source.</h4><p class="mean" lang="id">Reported speech (ucapan tidak langsung): kata kerja “mundur satu tingkat” (backshift): is → was, has confirmed → had confirmed, will → would. Ucapan asli Leo’s cousin: “It has been confirmed by a reliable source.”</p><div class="exs"><div class="exl"><div>She said (that) it had been confirmed.</div><div class="gloss tr" lang="id">Dia bilang itu sudah dikonfirmasi. (asli: It has been confirmed.)</div></div><div class="exl"><div>He told me he would delete the post.</div><div class="gloss tr" lang="id">Dia bilang akan menghapus postingan itu. (asli: I will delete the post.)</div></div><div class="exl"><div>She asked whether I had checked the source.</div><div class="gloss tr" lang="id">Dia bertanya apakah aku sudah memeriksa sumbernya. (asli: Have you checked the source?)</div></div></div><p class="note" lang="id">Formal: <i>She stated that the information had been verified.</i> Sehari-hari: <i>She said it was all confirmed.</i> Pada pertanyaan tidak langsung urutan kata kembali normal (subjek + kata kerja), tanpa do/does.</p></article><article class="gp"><h4 class="gph">The post is reported to have been viewed over two million times.</h4><p class="mean" lang="id">Passive reporting structures: <i>It is said/reported/believed that …</i> atau <i>X is said/reported/believed to + infinitive</i>. Pakai <i>to have + V3</i> bila peristiwanya lebih dulu dari pelaporannya. Dipakai di berita untuk informasi yang belum pasti.</p><div class="exs"><div class="exl"><div>The post is reported to have been viewed two million times.</div><div class="gloss tr" lang="id">Postingan itu dilaporkan telah dilihat dua juta kali.</div></div><div class="exl"><div>It is believed that the story is false.</div><div class="gloss tr" lang="id">Diyakini bahwa berita itu palsu.</div></div><div class="exl"><div>The minister is said to be furious.</div><div class="gloss tr" lang="id">Menteri dikabarkan sangat marah.</div></div></div><p class="note" lang="id">Formal/berita: <i>It is alleged that …</i>, <i>is thought to have …</i>. Sehari-hari: <i>People say that …</i>, <i>apparently …</i>, <i>supposedly …</i>.</p></article><article class="gp"><h4 class="gph">The headline accused the minister of hiding the plan.</h4><p class="mean" lang="id">Reporting verbs punya pola sendiri: accuse sb of + -ing; admit/deny + -ing atau that; insist that; warn sb (not) to / against -ing; suggest + -ing atau that + should/base form.</p><div class="exs"><div class="exl"><div>The headline accused the minister of hiding the plan.</div><div class="gloss tr" lang="id">Judul itu menuduh menteri menyembunyikan rencana.</div></div><div class="exl"><div>Leo admitted that he had got it wrong.</div><div class="gloss tr" lang="id">Leo mengaku bahwa dia salah.</div></div><div class="exl"><div>She warned him against sharing unverified posts.</div><div class="gloss tr" lang="id">Dia memperingatkannya agar tidak membagikan postingan yang belum diverifikasi.</div></div></div><p class="note" lang="id">Jangan tulis <i>suggest him to</i>; benar: <i>suggest (that) he check</i> atau <i>suggest checking</i>. Formal: <i>He denied having been involved.</i> Sehari-hari: <i>He said he wasn’t involved.</i></p></article></div></div><div class="card"><h3 lang="id">Vocabulary</h3><div class="tw"><table><thead><tr><th>Word</th><th>IPA</th><th>Arti</th></tr></thead><tbody><tr><td class="w">apparently</td><td>/əˈper.ənt.li/</td><td class="mn" lang="id">katanya, rupanya (berdasarkan kabar, belum tentu pasti)</td></tr><tr><td class="w">insist (that)</td><td>/ɪnˈsɪst/</td><td class="mn" lang="id">ngotot, menegaskan dengan keras</td></tr><tr><td class="w">reliable</td><td>/rɪˈlaɪ.ə.bəl/</td><td class="mn" lang="id">dapat dipercaya</td></tr><tr><td class="w">confirm</td><td>/kənˈfɝːm/</td><td class="mn" lang="id">mengonfirmasi, membenarkan</td></tr><tr><td class="w">go viral / viral</td><td>/ˈvaɪ.rəl/</td><td class="mn" lang="id">menyebar luas dengan cepat di internet</td></tr><tr><td class="w">outlet</td><td>/ˈaʊt.let/</td><td class="mn" lang="id">saluran media (stasiun, surat kabar, situs berita)</td></tr><tr><td class="w">independent</td><td>/ˌɪn.dɪˈpen.dənt/</td><td class="mn" lang="id">independen, tidak saling bergantung</td></tr><tr><td class="w">accuse sb of</td><td>/əˈkjuːz/</td><td class="mn" lang="id">menuduh seseorang melakukan sesuatu</td></tr><tr><td class="w">assume</td><td>/əˈsuːm/</td><td class="mn" lang="id">mengira, menganggap (tanpa bukti)</td></tr><tr><td class="w">get defensive</td><td>/ɡet dɪˈfen.sɪv/</td><td class="mn" lang="id">bersikap membela diri secara berlebihan</td></tr><tr><td class="w">fool (verb)</td><td>/fuːl/</td><td class="mn" lang="id">menipu, memperdaya</td></tr><tr><td class="w">fact-checking</td><td>/ˈfækt ˌtʃek.ɪŋ/</td><td class="mn" lang="id">pengecekan fakta</td></tr><tr><td class="w">reverse image search</td><td>/rɪˈvɝːs ˈɪm.ɪdʒ sɝːtʃ/</td><td class="mn" lang="id">pencarian gambar terbalik</td></tr><tr><td class="w">fair enough</td><td>/fer ɪˈnʌf/</td><td class="mn" lang="id">masuk akal, baiklah (menerima pendapat orang)</td></tr></tbody></table></div></div></div></section>
+  <footer class="ft" lang="id">Sumber/acuan: CEFR B2 (Cambridge English Profile, topik media and technology; grammar reported speech, passive reporting structures, reporting verbs). Dialog dibuat sendiri dengan bantuan Claude. Audio: Kokoro TTS, suara bawaan (af_heart narator dan Hannah, am_adam Leo).</footer>
+</main>
+<script>
+(function(){
+  var LET='ABCD';
+  var packs=document.querySelectorAll('.pack'), tabs=document.querySelectorAll('.tabs a');
+  function show(scroll){
+    var id=(location.hash||'').replace('#','');
+    var ok=false; packs.forEach(function(p){ if(p.id===id) ok=true; });
+    if(!ok) id='l12-en';
+    packs.forEach(function(p){ p.hidden=(p.id!==id); });
+    tabs.forEach(function(a){ if(a.getAttribute('data-t')===id){a.setAttribute('aria-current','page');} else {a.removeAttribute('aria-current');} });
+    if(scroll){ window.scrollTo(0,0); }
+  }
+  window.addEventListener('hashchange',function(){show(true);});
+  show(false);
+  packs.forEach(function(pack){
+    var qbs=pack.querySelectorAll('.qb'), total=qbs.length, score=0, done=0;
+    var sc=pack.querySelector('.score'), shared=pack.querySelector('.shared');
+    function upd(){
+      sc.textContent = done===0 ? 'Belum dijawab' : 'Skor '+score+' dari '+total+(done<total?' ('+done+' dijawab)':'');
+      if(done===total) shared.hidden=false;
+    }
+    function finish(qb,pick){
+      if(qb.classList.contains('answered')) return;
+      qb.classList.add('answered'); done++;
+      var ans=parseInt(qb.getAttribute('data-ans'),10), os=qb.querySelectorAll('.o'), res=qb.querySelector('.res');
+      os[ans].classList.add('good');
+      if(pick===ans){ score++; res.textContent='Benar. Jawaban: '+LET.charAt(ans)+'.'; res.className='res good'; }
+      else if(pick>=0){ os[pick].classList.add('bad'); res.textContent='Kurang tepat. Jawaban yang benar: '+LET.charAt(ans)+'.'; res.className='res bad'; }
+      else { res.textContent='Jawaban yang benar: '+LET.charAt(ans)+'.'; res.className='res'; }
+      qb.querySelector('.qa').hidden=false;
+      var mine=qb.querySelector('.mine');
+      if(pick>=0 && pick!==ans){ try{ var why=JSON.parse(qb.getAttribute('data-why')); qb.querySelector('.minetx').textContent='('+LET.charAt(pick)+') '+why[pick]; mine.hidden=false; }catch(e){} }
+      upd();
+    }
+    qbs.forEach(function(qb){
+      qb.querySelectorAll('.o').forEach(function(b){
+        b.addEventListener('click',function(){ finish(qb,parseInt(b.getAttribute('data-i'),10)); });
+      });
+    });
+    pack.querySelector('.peek').addEventListener('click',function(){
+      qbs.forEach(function(qb){ finish(qb,-1); }); shared.hidden=false;
+    });
+    pack.querySelector('.reset').addEventListener('click',function(){
+      score=0; done=0; shared.hidden=true;
+      qbs.forEach(function(qb){
+        qb.classList.remove('answered');
+        qb.querySelectorAll('.o').forEach(function(b){b.classList.remove('good','bad');});
+        var r=qb.querySelector('.res'); r.textContent='Belum dijawab'; r.className='res';
+        qb.querySelector('.qa').hidden=true; var mm=qb.querySelector('.mine'); if(mm) mm.hidden=true;
+      });
+      sc.textContent='Belum dijawab';
+    });
+  });
+  document.querySelectorAll('.rd-toggle').forEach(function(box){
+    var pack=box.closest('.pack'), bs=box.querySelectorAll('button');
+    bs.forEach(function(b){
+      b.addEventListener('click',function(){
+        var r=b.getAttribute('data-m')==='r';
+        pack.classList.toggle('ja-r',r);
+        bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      });
+    });
+  });
+})();
+
+document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){var c=b.getAttribute('data-tog');var on=document.body.classList.toggle(c);b.setAttribute('aria-pressed',on?'false':'true');b.textContent=b.getAttribute('data-l')+': '+(on?'Off':'On');});});
+</script>
+</body>
+</html>
