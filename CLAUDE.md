@@ -112,3 +112,15 @@ Dipilih dari topik GitHub `japanese-language`. Hanya sebagai acuan; tidak ada ko
 - Reza bilang catatan tertulis saja membingungkan; dia butuh contoh cara ngomongnya. Setiap baris tabel "Bunyi dan tekanan yang perlu dijaga" (Inggris), tabel nada/pinyin (Mandarin), dan tabel bunyi/pitch accent (Jepang) WAJIB punya pemutar `<audio>` sendiri di barisnya (file `audio/<kelas>-fitur<N>.mp3`), bukan hanya teks.
 - Isi audio tiap baris: narator menyebut fitur singkat (kalimat pendek, bahasa target), contoh kata diucapkan 2 kali dengan jeda 2 detik untuk menirukan, lalu kontras bila ada (mis. they/day, work/walk, wanted/burned). Kata tunggal Inggris lewat `en_kata()`; Mandarin dan Jepang ikuti aturan suara masing-masing.
 - Cek ASR pada kalimat narator dan kata contoh seperti audio lain, lalu unggah mp3 ke Drive "Audio Listening" dengan penamaan biasa.
+
+## Listening: 20 soal per kelas (WAJIB, permintaan Reza 4 Desember 2026; berlaku mulai kelas hari kerja Senin 7 Desember 2026)
+
+Berlaku untuk Listening di ketiga bahasa (Mandarin, Inggris, Jepang); menggantikan aturan lama "satu dialog + 5 soal". Level tetap mengikuti aturan bahasanya (HSK 1, B2 ke atas, N5).
+
+- **Bagian A, 3 cerita berbeda, 5 soal per cerita (15 soal).** Tiga cerita beda topik, tokoh, dan situasi (bukan tiga potongan satu cerita). Tiap cerita punya audio sendiri (`audio/l<N>-<kode>-s1.mp3`, `-s2`, `-s3`) dan lima soal: kira-kira 3 tersurat (detail disebut langsung) dan 2 tersirat (inferensi/pesan yang tidak diucapkan).
+- **Bagian B, 5 dialog singkat, 1 soal per dialog (5 soal).** Tiap dialog 2-4 baris, topik berbeda satu sama lain dan berbeda dari tiga cerita, audio sendiri (`-d1.mp3` sampai `-d5.mp3`). Pesan yang ditanyakan boleh tersurat atau tersirat (minimal 2 dari 5 tersirat dan 2 tersurat); chip "Jenis soal" menyebut mana yang dipakai. Format mengikuti Listening 2 (short conversation).
+- Total 20 soal, satu halaman: kartu per audio (Cerita 1, 2, 3, lalu Dialog 1-5), tiap kartu punya `<audio>` dan tautan "Unduh mp3". Skor dihitung per halaman (x dari 20); transkrip, grammar, dan vocabulary (terjemahan Indonesia, highlight Mandarin/Jepang) terbuka sesudah semua soal dijawab dan mencakup semua cerita dan dialog. Struktur HTML/JS template Listening 11 (`.pack`, `.qb`, `.shared`) bisa dipakai apa adanya: taruh semua kartu soal sebelum `.bar`.
+- Aturan pembahasan, highlight warna, `data-why` teks polos, cek `cek_markup.py`, ASR SenseVoice per kalimat/dialog, dan PDF (kunci jawaban + pembahasan semua opsi) tetap berlaku untuk ke-20 soal. Pilihan jawaban Mandarin yang dibacakan memakai 一/二/三/四, bukan huruf A-D.
+- Drive: tiap audio diunggah ke "Audio Listening" dengan NNN kelasnya, `_Part1` sampai `_Part8` (urutan: cerita 1-3, lalu dialog 1-5).
+- Evaluasi Sabtu/Minggu: audio Listening pekan itu dipakai ulang; ambil 5 soal campuran (cerita dan dialog singkat), bukan hanya satu jenis.
+- Waktu: kelas Listening jadi jauh lebih besar. Jika perlu, kerjakan bahasa kedua lewat sub-agent (fork) paralel seperti Jumat 4 Desember (generator Mandarin di `tools/gen_zh/`, PDF lewat `tools/buat_pdf.py`), dan tetap utamakan Mandarin, lalu Inggris, lalu Jepang.
