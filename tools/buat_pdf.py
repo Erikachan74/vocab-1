@@ -72,6 +72,7 @@ JS_DATA = r"""
   D.tabs.forEach(t => {
     h += '<section class="pack" style="display:flex;flex-direction:column;gap:10px"><h2 class="pdfsec">' + t.label + '</h2>';
     t.blocks.forEach(b => {
+      if (b.t === 'sumry') return;
       h += '<div class="card">';
       if (b.t === 'html') h += b.html;
       else if (b.t === 'mcq') {
