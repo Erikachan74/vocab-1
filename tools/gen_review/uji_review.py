@@ -61,6 +61,8 @@ with sync_playwright() as p:
                     ta = card.query_selector('textarea')
                     model = re.sub(r'<br>.*', '', blk['model']).replace('&amp;', '&')
                     import html as H
+                    if '<span' in model:   # model Mandarin berhighlight: ambil hanzi (span .h) saja
+                        model = ''.join(re.findall(r'<span class="h">(.*?)</span>', model))
                     ta.fill(H.unescape(model))
                     pg.wait_for_timeout(100)
                     cks = card.query_selector_all('.ck li')
