@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocab 13 · Inggris B2 · Sustainable Consumption and Greenwashing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; sticky tabs pick a lesson and language; each pack runs audio, quiz, summary, transcript, grammar, vocabulary. */
+:root{
+  --bg:#E8F0FC; --surface:#ffffff; --ink:#14204a; --muted:#56638a;
+  --head:#1C3275; --fill:#1C3275; --on-fill:#ffffff; --gold:#F5A623; --line:#cfdaf0;
+  --good:#17724a; --good-bg:#e0f3e8; --bad:#a8231b; --bad-bg:#fbe6e4; --soft:#f3f7fe; --zebra:#f1f3f7;
+  --f-body:'Noto Sans','Noto Sans SC','Noto Sans JP','Noto Sans CJK SC','Noto Sans CJK JP','Noto Sans CJK TC',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+    --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+    --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+  --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+  --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:1.7rem;line-height:1.2;color:var(--head);text-wrap:balance}
+h2{margin:0;font-size:1.25rem;line-height:1.3;color:var(--head);text-wrap:balance}
+h3{margin:0;font-size:1.05rem;color:var(--head)}
+h4{margin:0;font-size:1rem;color:var(--head)}
+p{margin:0}
+.sub{color:var(--muted)}
+.how{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gl{font-size:.8rem;font-weight:700;color:var(--muted);width:100%}
+.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--head);text-decoration:none;font-weight:500;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current="page"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill);font-weight:700}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pack{display:flex;flex-direction:column;gap:20px}
+.pack[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;gap:16px}
+.card header{display:flex;flex-direction:column;gap:4px}
+audio{width:100%;color-scheme:light dark}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;counter-reset:q}
+.q{counter-increment:q;display:flex;flex-direction:column;gap:10px}
+.qt{font-weight:700;display:flex;gap:10px}
+.qt::before{content:counter(q);flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-size:.85rem;font-weight:700;margin-top:2px}
+.qx{flex:1;min-width:0}
+.opts{display:flex;flex-direction:column;gap:8px;padding-left:2.5rem}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.ot{flex:1;min-width:0}
+.o:hover{border-color:var(--head)}
+.o .L{flex:none;width:1.5rem;height:1.5rem;border-radius:6px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--head);margin-top:1px}
+.q.answered .o{cursor:default}
+.q.answered .o:hover{border-color:var(--line)}
+.o.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.o.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.ex{margin-left:2.5rem;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0;font-size:.93rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.score{font-weight:700;color:var(--head)}
+.btn{font:inherit;font-weight:500;background:transparent;color:var(--head);border:1px solid var(--head);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.btn[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.seg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quizbox{display:flex;flex-direction:column;gap:16px}
+.summary{background:var(--soft);border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0}
+/* stacked foreign text over reading */
+.g{display:inline-block;white-space:nowrap;margin-block:3px;vertical-align:top}
+.c{display:inline-flex;flex-direction:column;align-items:center;padding:0 1px;vertical-align:top}
+.h{font-size:1.28em;line-height:1.3}
+.p{font-size:.6em;line-height:1.15;color:var(--muted);font-weight:500;letter-spacing:.01em}
+.zhq{font-size:1.05rem}
+.o .zhq,.qt.zhq{font-size:1rem}
+.pack.ja-r .pk{display:none}
+.pack:not(.ja-r) .pr{display:none}
+.turns{display:flex;flex-direction:column;gap:10px}
+.turn{display:grid;grid-template-columns:4.6rem 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--soft);border-left:5px solid var(--line)}
+.turn.m{border-left-color:var(--gold)}
+.turn.l{border-left-color:var(--fill)}
+.turn.n .say{color:var(--muted)}
+.who{font-weight:700;color:var(--head);text-align:center}
+.say{line-height:1.45}
+.gp{background:var(--soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.gp .mean{font-weight:500}
+.gp .note{font-size:.92rem;color:var(--muted)}
+.exs{display:flex;flex-direction:column;gap:8px}
+.exl{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--surface);border-radius:8px;border:1px solid var(--line)}
+.exl .gloss{font-size:.9rem;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--fill);color:var(--on-fill);text-align:left;font-weight:700;padding:8px 12px;white-space:nowrap}
+td{padding:6px 12px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+td.w{font-weight:700;font-size:1.02rem;white-space:nowrap}
+td.mn{min-width:9rem}
+.gph{display:block;line-height:1.5}
+.kw{display:flex;flex-direction:column;gap:6px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.kwr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kw .eq{color:var(--muted)}
+.ir{color:var(--muted);font-size:.88em}
+.pill{font-weight:700;color:var(--head)}
+@media (max-width:420px){.turn{grid-template-columns:1fr;gap:4px}.who{text-align:left}.opts,.ex{padding-left:0;margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.chip{display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--fill);color:var(--on-fill);font-size:.85rem;font-weight:700}
+.qa[hidden],.shared[hidden]{display:none}
+.qa{display:flex;flex-direction:column;gap:12px}
+.qb{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.qb:first-of-type{border-top:0;padding-top:0}
+.qline{font-weight:700;font-size:1.05rem;display:flex;gap:10px}
+.qline .qx{flex:1;min-width:0}
+.qn{flex:none;background:var(--fill);color:var(--on-fill);border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:700;height:fit-content;margin-top:3px}
+.res{font-weight:700}
+.res.good{color:var(--good)}.res.bad{color:var(--bad)}
+.blk{display:flex;flex-direction:column;gap:6px}
+.blk ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.pill{font-weight:700;color:var(--head)}
+.shared{display:flex;flex-direction:column;gap:20px}
+
+.nopy .p{display:none}
+.notr .tr{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card h3{margin-top:4px}
+.instr{color:var(--muted);font-size:.93rem}
+.scoreline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+.fillrow input[type=text]{flex:1;min-width:8rem;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+.fillrow input.good{border-color:var(--good);background:var(--good-bg)}
+.fillrow input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.blank{display:inline-block;min-width:3em;border-bottom:2px dotted var(--muted);margin:0 2px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--soft);border:1px dashed var(--line);border-radius:10px}
+.bank span{padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.det summary{cursor:pointer;color:var(--head);font-weight:700;min-height:32px}
+.det ul{margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.prow .top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.prow .pw{font-size:1.15rem;font-weight:700}
+.dl{font-size:.85rem;color:var(--head)}
+.chk{display:flex;flex-direction:column;gap:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;min-height:36px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+textarea.wr{width:100%;min-height:150px;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ck li::before{content:"○ ";color:var(--muted)}
+.ck li.ok::before{content:"✓ ";color:var(--good);font-weight:700}
+.ck li.no::before{content:"✗ ";color:var(--bad);font-weight:700}
+.mdl{background:var(--soft);border-left:4px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0}
+.tw table{min-width:520px}
+.fp{display:flex;flex-direction:column;gap:2px}
+.cn{font-size:.82rem;color:var(--muted)}
+footer.ft{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.fillrow .btn{white-space:nowrap}
+.hanw{font-size:1.3rem}
+.tabs a{cursor:pointer}
+.vcs{display:flex;flex-direction:column;gap:10px}
+.vc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.vh{min-width:4.2rem;font-size:1.15rem;font-weight:700}
+.vb{flex:1;min-width:11rem;display:flex;flex-direction:column;gap:4px}
+.vc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+@media (max-width:480px){.vc2{grid-template-columns:1fr}}
+.sumbar{position:static}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h1>Vocab 13: Inggris B2 · Sustainable Consumption and Greenwashing</h1>
+    <p class="sub" lang="id">Fase 1, Senin 7 Desember 2026. 15 kata dan ungkapan tema konsumsi berkelanjutan dan greenwashing (sama dengan Listening 14 dan Grammar+Writing 13), pilihan ganda, isian, dan bagian Pronunciation dengan IPA, tekanan kata, dan audio “listen and repeat”.</p>
+    <ol class="how" lang="id"><li>Mulai dari tab Kartu: kata, IPA, arti, dan contoh. Tombol Terjemahan On/Off menyembunyikan terjemahan Indonesia.</li><li>Kerjakan Pilihan ganda dan Isian. Setiap jawaban salah dibahas: kenapa salah, jawaban benar, contoh, dan tip.</li><li>Buka tab Pronunciation: putar audio (tiap baris tabel punya audio sendiri), tirukan, lalu centang daftar periksa. Daftar itu penilaian mandiri, bukan penilaian suara otomatis.</li></ol>
+    <div class="tools"><span class="score" id="sumscore">Skor total 0 dari 0</span><button type="button" class="btn" data-tog="notr" data-l="Terjemahan" aria-pressed="true">Terjemahan: On</button></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Bagian kelas"><div class="grp"></div></nav>
+  <div id="main" style="display:flex;flex-direction:column;gap:20px"></div>
+  <footer class="ft" lang="id">Sumber/acuan: CEFR B2 sampai C1 (Cambridge English Profile, topik environment dan consumer behaviour), Cambridge Dictionary untuk IPA (aksen Amerika). Audio: Kokoro TTS, suara bawaan af_heart (Inggris Amerika); kata tunggal lewat kalimat pembawa lalu dipotong. Kelas dibuat dengan bantuan Claude.</footer>
+</main>
+<script type="application/json" id="data">{"tabs": [{"id": "kartu", "label": "1 · Kartu", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">15 kata tema “Sustainable consumption and greenwashing”<\/h3><p class=\"instr\" lang=\"id\">Tema sama dengan Listening 14 dan Grammar+Writing 13 hari ini. Level B2 ke atas: kosakata konsumsi berkelanjutan (greenwashing, carbon footprint, planned obsolescence), kolokasi (ethically sourced), phrasal verb dan idiom (cut down on, buy into, make do with, pay lip service to). IPA memakai aksen Amerika.<\/p><div class=\"vcs\"><div class=\"vc\"><div class=\"vh\">greenwashing<\/div><div class=\"vb\"><p><b>/ˈɡriːnˌwɑː.ʃɪŋ/<\/b> · <span lang=\"id\">klaim ramah lingkungan yang dilebih-lebihkan atau menyesatkan<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">The advert was accused of greenwashing because only the bottle cap was recycled.<br><span class=\"ir tr\" lang=\"id\">Iklan itu dituduh greenwashing karena hanya tutup botolnya yang didaur ulang.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">carbon footprint<\/div><div class=\"vb\"><p><b>/ˈkɑːr.bən ˈfʊt.prɪnt/<\/b> · <span lang=\"id\">jejak karbon: total emisi gas rumah kaca akibat seseorang, produk, atau kegiatan<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Flying less is the quickest way to cut your carbon footprint.<br><span class=\"ir tr\" lang=\"id\">Mengurangi terbang adalah cara tercepat memangkas jejak karbonmu.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">fast fashion<\/div><div class=\"vb\"><p><b>/ˌfæst ˈfæʃ.ən/<\/b> · <span lang=\"id\">pakaian murah yang diproduksi cepat mengikuti tren dan cepat dibuang<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Fast fashion encourages us to treat clothes as if they were disposable.<br><span class=\"ir tr\" lang=\"id\">Fast fashion mendorong kita memperlakukan pakaian seolah-olah sekali pakai.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">landfill<\/div><div class=\"vb\"><p><b>/ˈlænd.fɪl/<\/b> · <span lang=\"id\">tempat pembuangan sampah akhir (timbunan)<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Millions of tonnes of textiles end up in landfill every year.<br><span class=\"ir tr\" lang=\"id\">Jutaan ton tekstil berakhir di tempat pembuangan sampah setiap tahun.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">biodegradable<\/div><div class=\"vb\"><p><b>/ˌbaɪ.oʊ.dɪˈɡreɪ.də.bəl/<\/b> · <span lang=\"id\">dapat terurai secara alami oleh mikroorganisme<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">“Biodegradable” does not mean that the bag will break down in a landfill.<br><span class=\"ir tr\" lang=\"id\">“Biodegradable” tidak berarti kantong itu akan terurai di tempat pembuangan sampah.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">durable<\/div><div class=\"vb\"><p><b>/ˈdʊr.ə.bəl/<\/b> · <span lang=\"id\">tahan lama, awet<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">I’d rather pay more for a durable pair of boots than replace cheap ones every year.<br><span class=\"ir tr\" lang=\"id\">Saya lebih suka membayar lebih untuk sepatu bot yang awet daripada mengganti yang murah tiap tahun.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">disposable<\/div><div class=\"vb\"><p><b>/dɪˈspoʊ.zə.bəl/<\/b> · <span lang=\"id\">sekali pakai, dibuat untuk dibuang<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">Disposable cups are banned at the festival this summer.<br><span class=\"ir tr\" lang=\"id\">Gelas sekali pakai dilarang di festival musim panas ini.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">planned obsolescence<\/div><div class=\"vb\"><p><b>/plænd ˌɑːb.səˈles.əns/<\/b> · <span lang=\"id\">strategi merancang produk agar cepat usang atau rusak sehingga orang membeli yang baru<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Critics call it planned obsolescence when a battery cannot be replaced.<br><span class=\"ir tr\" lang=\"id\">Para kritikus menyebutnya planned obsolescence ketika baterai tidak bisa diganti.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">refurbished<\/div><div class=\"vb\"><p><b>/ˌriːˈfɝː.bɪʃt/<\/b> · <span lang=\"id\">diperbarui atau diperbaiki lalu dijual kembali<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">She bought a refurbished laptop for half the price of a new one.<br><span class=\"ir tr\" lang=\"id\">Dia membeli laptop refurbished dengan setengah harga laptop baru.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">upcycle<\/div><div class=\"vb\"><p><b>/ˈʌp.saɪ.kəl/<\/b> · <span lang=\"id\">mengolah barang bekas menjadi sesuatu yang bernilai lebih tinggi<\/span> <span class=\"ir\" lang=\"id\">(verb)<\/span><\/p><p class=\"exl2\">They upcycle old tyres into garden furniture.<br><span class=\"ir tr\" lang=\"id\">Mereka mengolah ban bekas menjadi furnitur taman.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">ethically sourced<\/div><div class=\"vb\"><p><b>/ˈeθ.ɪ.kli sɔːrst/<\/b> · <span lang=\"id\">dipasok secara etis (tanpa mengeksploitasi pekerja atau merusak lingkungan)<\/span> <span class=\"ir\" lang=\"id\">(collocation)<\/span><\/p><p class=\"exl2\">The brand promises that all of its cocoa is ethically sourced.<br><span class=\"ir tr\" lang=\"id\">Merek itu berjanji bahwa semua kakaonya dipasok secara etis.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">cut down on<\/div><div class=\"vb\"><p><b>/kʌt daʊn ɑːn/<\/b> · <span lang=\"id\">mengurangi (konsumsi atau kebiasaan)<\/span> <span class=\"ir\" lang=\"id\">(phrasal verb)<\/span><\/p><p class=\"exl2\">We are trying to cut down on single-use plastic at home.<br><span class=\"ir tr\" lang=\"id\">Kami berusaha mengurangi plastik sekali pakai di rumah.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">buy into<\/div><div class=\"vb\"><p><b>/baɪ ˈɪn.tuː/<\/b> · <span lang=\"id\">mempercayai atau menerima suatu ide atau klaim<\/span> <span class=\"ir\" lang=\"id\">(phrasal verb)<\/span><\/p><p class=\"exl2\">Many shoppers bought into the idea that “natural” means “safe”.<br><span class=\"ir tr\" lang=\"id\">Banyak pembeli percaya pada gagasan bahwa “alami” berarti “aman”.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">make do with<\/div><div class=\"vb\"><p><b>/meɪk duː wɪð/<\/b> · <span lang=\"id\">berpuas diri dengan apa yang ada tanpa membeli yang baru<\/span> <span class=\"ir\" lang=\"id\">(idiom)<\/span><\/p><p class=\"exl2\">Instead of buying a new coat, I made do with my old one.<br><span class=\"ir tr\" lang=\"id\">Alih-alih membeli mantel baru, saya mencukupkan diri dengan yang lama.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">pay lip service to<\/div><div class=\"vb\"><p><b>/peɪ lɪp ˈsɝː.vɪs tuː/<\/b> · <span lang=\"id\">menyatakan dukungan tanpa benar-benar berbuat apa pun<\/span> <span class=\"ir\" lang=\"id\">(idiom)<\/span><\/p><p class=\"exl2\">Some companies pay lip service to sustainability but change nothing.<br><span class=\"ir tr\" lang=\"id\">Beberapa perusahaan hanya omong kosong soal keberlanjutan tanpa mengubah apa pun.<\/span><\/p><\/div><\/div><\/div>"}, {"t": "html", "html": "<h3 lang=\"id\">Formal dan sehari-hari<\/h3><div class=\"vcs\"><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>The company has been accused of making misleading environmental claims.<br><span class=\"ir tr\" lang=\"id\">Resmi: Perusahaan itu dituduh membuat klaim lingkungan yang menyesatkan.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>People say the firm is just greenwashing.<br><span class=\"ir tr\" lang=\"id\">Santai: Orang bilang perusahaan itu cuma greenwashing.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>It is advisable to reduce the consumption of single-use items.<br><span class=\"ir tr\" lang=\"id\">Resmi: Disarankan untuk mengurangi pemakaian barang sekali pakai.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>You should cut down on throwaway stuff.<br><span class=\"ir tr\" lang=\"id\">Santai: Kamu sebaiknya mengurangi barang yang dipakai sekali buang.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>Consumers are increasingly sceptical of unverified sustainability claims.<br><span class=\"ir tr\" lang=\"id\">Resmi: Konsumen semakin skeptis terhadap klaim keberlanjutan yang belum diverifikasi.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>People don’t buy into those eco-claims any more.<br><span class=\"ir tr\" lang=\"id\">Santai: Orang sudah tidak percaya lagi pada klaim ramah lingkungan seperti itu.<\/span><\/p><\/div><\/div>"}]}, {"id": "pilihan", "label": "2 · Pilihan ganda", "blocks": [{"t": "mcq", "title": "Pilihan ganda: kosakata B2", "instr": "Pilih satu jawaban. Pembahasan muncul setelah menjawab.", "qs": [{"q": "Which word means “designed to be used once and then thrown away”?", "opts": ["durable", "refurbished", "disposable", "biodegradable"], "ans": 2, "why": ["durable berarti tahan lama, kebalikannya. Contoh: “These durable boots have lasted ten years.” = Sepatu bot awet ini sudah dipakai sepuluh tahun.", "refurbished = diperbarui lalu dijual lagi, justru barang dipakai ulang. Contoh: “a refurbished tablet” = tablet yang diperbarui.", "Benar. disposable = sekali pakai. Contoh: “Disposable razors create a lot of waste.” = Pisau cukur sekali pakai menghasilkan banyak sampah.", "biodegradable = dapat terurai alami; tidak sama dengan sekali pakai. Contoh: “a biodegradable bag” = kantong yang bisa terurai."], "tip": "disposable = buang sesudah dipakai; durable = awet; keduanya sering dikontraskan."}, {"q": "Which sentence is the best example of fast fashion?", "opts": ["A chain releases new designs every week at very low prices.", "A tailor makes one coat to order and repairs it for decades.", "A charity sells second-hand clothes in its shop.", "A brand sells only organic cotton shirts at a high price."], "ans": 0, "why": ["Benar. Fast fashion = desain baru sangat sering, murah, dan cepat dibuang. Contoh: “Fast-fashion brands add thousands of new items a month.” = Merek fast fashion menambah ribuan item baru tiap bulan.", "Itu kebalikannya: pakaian dibuat sesuai pesanan dan awet (slow fashion). Contoh: “a bespoke suit” = jas buatan sesuai pesanan.", "Toko amal menjual pakaian bekas: itu pemakaian ulang, bukan fast fashion. Contoh: “a second-hand shop” = toko barang bekas.", "Harga tinggi dan bahan organik bukan ciri fast fashion. Contoh: “a premium organic brand” = merek organik premium."], "tip": "Tiga ciri fast fashion: cepat berganti tren, murah, dan cepat dibuang."}, {"q": "Many people have started to cut down ____ meat to reduce their carbon footprint.", "opts": ["for", "in", "at", "on"], "ans": 3, "why": ["cut down for tidak dipakai dengan arti ini. Contoh: “pay for” = membayar untuk.", "cut down in tidak ada dengan arti mengurangi konsumsi. Contoh: “cut in line” = menyerobot antrean (arti lain).", "cut down at tidak dipakai. Contoh: “look at” (pola preposisi yang benar untuk look).", "Benar. cut down on = mengurangi. Contoh: “She cut down on sugar.” = Dia mengurangi gula."], "tip": "Hafalkan sebagai satu paket: cut down ON something (bukan with, in, or at)."}, {"q": "Shoppers have been told that a plastic bottle is “planet-friendly”, but I refuse to ____ that claim.", "opts": ["buy up", "buy into", "buy out", "buy off"], "ans": 1, "why": ["buy up = memborong. Contoh: “Investors bought up all the land.” = Investor memborong semua tanah itu.", "Benar. buy into = mempercayai/menerima suatu klaim atau gagasan. Contoh: “I don’t buy into the idea that money brings happiness.” = Saya tidak percaya uang membawa kebahagiaan.", "buy out = membeli habis kepemilikan seseorang. Contoh: “She bought out her business partner.” = Dia membeli bagian rekan bisnisnya.", "buy off = menyuap. Contoh: “They tried to buy off the witness.” = Mereka mencoba menyuap saksi."], "tip": "buy into + klaim/ide/kepercayaan; buy up/out/off punya arti sangat berbeda."}, {"q": "What does “make do with” mean in this sentence? “We can’t afford a new sofa, so we’ll just make do with the old one.”", "opts": ["refuse to use the old one", "sell the old one for a profit", "accept the old one even though it isn’t ideal", "repair the old one completely"], "ans": 2, "why": ["Justru sebaliknya: mereka tetap memakainya. Contoh: “I refuse to wait any longer.” = Saya menolak menunggu lebih lama.", "Menjual untuk untung tidak disebut. Contoh: “He sold the car at a profit.” = Dia menjual mobil itu dengan untung.", "Benar. make do with = mencukupkan diri dengan yang ada walaupun tidak ideal. Contoh: “I made do with a sandwich for lunch.” = Saya cukup makan roti isi untuk makan siang.", "Memperbaiki sepenuhnya tidak disebut; ia hanya memakai apa adanya. Contoh: “They repaired the sofa completely.” = Mereka memperbaiki sofa itu sepenuhnya."], "tip": "make do with + yang tersedia; padanan santai: get by with, settle for."}, {"q": "Choose the correct word: Buying in bulk is usually more ____ than buying small packs every day.", "opts": ["economic", "economically", "economics", "economical"], "ans": 3, "why": ["economic = berkaitan dengan ekonomi (negara, sistem). Contoh: “economic growth” = pertumbuhan ekonomi.", "economically = secara ekonomi (adverb); kalimat membutuhkan adjective setelah “is more”. Contoh: “The country is economically stable.” = Negara itu stabil secara ekonomi.", "economics = ilmu ekonomi (noun), tidak cocok setelah “more … than”. Contoh: “She studies economics.” = Dia belajar ilmu ekonomi.", "Benar. economical = hemat, menguntungkan secara biaya. Contoh: “an economical car” = mobil irit."], "tip": "economic = ekonomi (negara); economical = hemat. Sama seperti sensible/sensitive: arti berbeda."}, {"q": "The advert was accused ____ greenwashing because its claims were misleading.", "opts": ["for", "of", "with", "about"], "ans": 1, "why": ["criticise for dipakai untuk mengkritik, tetapi accuse selalu memakai of. Contoh: “She was criticised for being late.” = Dia dikritik karena terlambat.", "Benar. accuse sb of + noun/-ing. Contoh: “They accused him of lying.” = Mereka menuduhnya berbohong.", "with dipakai untuk charge: “charged with theft”. Contoh: “He was charged with fraud.” = Dia didakwa penipuan.", "about tidak dipakai setelah accused. Contoh: “She complained about the noise.” = Dia mengeluh soal kebisingan."], "tip": "accuse OF, charge WITH, criticise/blame FOR."}, {"q": "“Some companies only pay lip service to sustainability.” What does this suggest?", "opts": ["They say they care but do very little in practice.", "They invest heavily in green projects.", "They are legally forbidden to talk about it.", "They write long reports about it for investors."], "ans": 0, "why": ["Benar. pay lip service to = mengaku mendukung tetapi tidak berbuat. Contoh: “Politicians pay lip service to education.” = Politisi hanya omong kosong soal pendidikan.", "Itu kebalikannya; lip service berarti omongan tanpa tindakan. Contoh: “The firm put millions into solar power.” = Perusahaan itu menanam jutaan dalam tenaga surya.", "Tidak ada larangan hukum dalam kalimat itu. Contoh: “Smoking is forbidden here.” = Merokok dilarang di sini.", "Laporan panjang bukan makna idiom ini, walau bisa menjadi contohnya. Contoh: “The annual report runs to 300 pages.” = Laporan tahunan itu 300 halaman."], "tip": "lip = bibir: hanya bibir yang bergerak, tindakan tidak ada."}, {"q": "Which noun is formed from “durable”?", "opts": ["durance", "durableness", "durability", "durating"], "ans": 2, "why": ["durance adalah kata lama berarti penahanan (“in durance vile”), bukan nomina dari durable. Contoh: “duration” = lamanya waktu (kata berbeda).", "durableness sangat jarang; bentuk baku adalah durability. Contoh: “flexible → flexibility” (bukan flexibleness).", "Benar. -able/-ible → -ability/-ibility. Contoh: “reliable → reliability”.", "durating tidak ada dalam bahasa Inggris. Contoh: “to last” = bertahan lama."], "tip": "Adjektiva -able → nomina -ability: sustainable → sustainability, reliable → reliability."}]}]}, {"id": "isian", "label": "3 · Isian", "blocks": [{"t": "fill", "title": "Isian", "instr": "Ketik jawaban lalu tekan Periksa. Huruf besar/kecil tidak berpengaruh. Soal bertanda kata dalam huruf kapital adalah word formation: ubah bentuk kata itu.", "qs": [{"q": "The company’s annual ____ report was praised by independent experts. (SUSTAIN)", "ans": ["sustainability"], "show": "<b>sustainability<\/b>", "e": "Perlu noun sebagai pengubah: sustain → sustainable → sustainability. Contoh: “The school has a strong sustainability policy.” = Sekolah itu punya kebijakan keberlanjutan yang kuat.", "hint": "word formation", "tip": "-able → -ability."}, {"q": "These jeans are famous for their ____ , and many people wear the same pair for a decade. (DURABLE)", "ans": ["durability"], "show": "<b>durability<\/b>", "e": "Setelah “their” butuh noun: durable → durability. Contoh: “We tested the durability of the phone.” = Kami menguji ketahanan ponsel itu.", "hint": "word formation", "tip": "durable → durability."}, {"q": "We’re trying to cut ____ on single-use plastic at home.", "ans": ["down"], "show": "<b>down<\/b>", "e": "cut down on = mengurangi. Contoh: “He is cutting down on coffee.” = Dia mengurangi kopi.", "hint": "satu kata", "tip": "cut DOWN on."}, {"q": "We couldn’t afford new curtains, so we made ____ with the old ones.", "ans": ["do"], "show": "<b>do<\/b>", "e": "make do with = mencukupkan diri dengan yang ada. Contoh: “I’ll make do with a cold shower.” = Saya cukup mandi air dingin.", "hint": "satu kata", "tip": "make DO with."}, {"q": "Critics dismissed the campaign as pure ____ : only the label was green. (a misleading environmental claim)", "ans": ["greenwashing"], "show": "<b>greenwashing<\/b>", "e": "Klaim ramah lingkungan menyesatkan = greenwashing. Contoh: “The report exposed the greenwashing of the airline.” = Laporan itu membongkar greenwashing maskapai tersebut.", "hint": "satu kata", "tip": "green + washing (mirip whitewashing)."}, {"q": "Cheap fast-fashion items often end up in ____ after only a few wears. (a place where rubbish is buried)", "ans": ["landfill", "a landfill"], "show": "<b>landfill<\/b>", "e": "landfill = tempat pembuangan sampah akhir; sering tanpa “a”. Contoh: “Most plastic ends up in landfill.” = Sebagian besar plastik berakhir di tempat pembuangan.", "hint": "satu kata", "tip": "in landfill (tanpa artikel) lebih umum."}, {"q": "The brand sells only ____ sourced chocolate. (ETHIC)", "ans": ["ethically"], "show": "<b>ethically<\/b>", "e": "Kata keterangan untuk memodifikasi “sourced” (participle): ethic → ethical → ethically. Contoh: “ethically produced clothing” = pakaian yang diproduksi secara etis.", "hint": "word formation", "tip": "adjective + -ly = adverb."}]}]}, {"id": "lafal", "label": "4 · Pronunciation", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">Bunyi dan tekanan yang perlu dijaga<\/h3><p class=\"instr\" lang=\"id\">Tiap baris punya audio contoh cara ngomongnya: dengarkan, lalu tirukan saat jeda.<\/p><div class=\"tw\"><table><thead><tr><th>Fitur<\/th><th>Contoh hari ini<\/th><th>Catatan<\/th><\/tr><\/thead><tbody><tr><td>Tekanan kata pada kata panjang (word stress)<\/td><td>sustainaBILity, biodeGRADable, obsoLEScence, reFURbished, disPOSable<\/td><td lang=\"id\">Satu suku kata paling kuat: lebih keras, panjang, dan tinggi. Pola -ity, -ible/-able, -ence biasanya menggeser tekanan ke suku sebelum akhiran.<br><audio controls preload=\"metadata\" src=\"audio/v13-en-fitur1.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Bunyi /ʃ/ dan /tʃ/<\/td><td>greenwashing, fashion, refurbished — wash vs watch<\/td><td lang=\"id\">/ʃ/ hanya desis; /tʃ/ diawali penutupan lidah lalu dilepas. Jangan ganti /ʃ/ dengan /s/.<br><audio controls preload=\"metadata\" src=\"audio/v13-en-fitur2.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Bunyi /θ/ (th)<\/td><td>ethical, think, throw — think vs sink<\/td><td lang=\"id\">Ujung lidah di antara gigi atas dan bawah, udara mengalir tanpa getar. Jangan jadi /t/ atau /s/.<br><audio controls preload=\"metadata\" src=\"audio/v13-en-fitur3.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Gugus konsonan di akhir kata<\/td><td>landfill, sourced /sɔːrst/, refurbished /ʃt/<\/td><td lang=\"id\">Ucapkan kedua atau ketiga konsonan berurutan dan jangan tambahkan vokal “a” atau “e” di antaranya.<br><audio controls preload=\"metadata\" src=\"audio/v13-en-fitur4.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Schwa /ə/ pada suku kata lemah<\/td><td>durable /ˈdʊr.ə.bəl/, disposable, biodegradable<\/td><td lang=\"id\">Vokal pada suku kata lemah menjadi /ə/ yang pendek dan netral. Di sinilah irama Inggris terbentuk.<br><audio controls preload=\"metadata\" src=\"audio/v13-en-fitur5.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Vokal berwarna r: /ɑːr/, /ɝː/, /ʊr/<\/td><td>carbon /ˈkɑːr.bən/, refurbished /ˈfɝː.bɪʃt/, durable /ˈdʊr.ə.bəl/<\/td><td lang=\"id\">Dalam aksen Amerika, r ikut mewarnai vokal: lidah melengkung ke belakang tanpa menggetarkan r seperti bahasa Indonesia.<br><audio controls preload=\"metadata\" src=\"audio/v13-en-fitur6.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Tekanan pada phrasal verb dan idiom<\/td><td>cut DOWN on, buy INto, make DO with, pay LIP SERvice to<\/td><td lang=\"id\">Pada phrasal verb tekanan jatuh pada partikel; kata fungsi seperti with, on, to melemah dan cepat.<br><audio controls preload=\"metadata\" src=\"audio/v13-en-fitur7.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Tekanan pada kata majemuk (compound)<\/td><td>GREENwashing, LANDfill, UPcycle, FAST fashion<\/td><td lang=\"id\">Pada kata majemuk benda, tekanan utama biasanya ada di bagian pertama: GREENwashing, bukan green-WASHing.<br><audio controls preload=\"metadata\" src=\"audio/v13-en-fitur8.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><\/tbody><\/table><\/div><p class=\"instr\" lang=\"id\">Pasangan yang sering tertukar hari ini: wash/watch, think/sink, full/fool, sourced/source. Latihan ada di bawah.<\/p>"}, {"t": "pron", "title": "Listen and repeat: 15 kata", "instr": "Setiap audio: kata, jeda 2 detik, kata lagi, jeda 2 detik. Tirukan keras-keras.", "items": [{"w": "Semua kata berurutan", "m": "listen and repeat penuh", "n": "Satu file: tiap kata diikuti jeda untuk menirukan.", "a": "audio/v13-en-semua.mp3"}, {"w": "<b>greenwashing<\/b> /ˈɡriːnˌwɑː.ʃɪŋ/", "m": "klaim ramah lingkungan yang dilebih-lebihkan atau menyesatkan", "rd": [["greenwashing", "/ˈɡriːnˌwɑː.ʃɪŋ/", "klaim ramah lingkungan yang dilebih-lebihkan atau menyesatkan"]], "n": "Tekanan di GREEN-. Suku kedua “wash” /wɑːʃ/ berakhir /ʃ/ (desis), bukan /s/.", "a": "audio/v13-en-w01.mp3"}, {"w": "<b>carbon footprint<\/b> /ˈkɑːr.bən ˈfʊt.prɪnt/", "m": "jejak karbon: total emisi gas rumah kaca akibat seseorang, produk, atau kegiatan", "rd": [["carbon footprint", "/ˈkɑːr.bən ˈfʊt.prɪnt/", "jejak karbon: total emisi gas rumah kaca akibat seseorang, produk, atau kegiatan"]], "n": "CAR-bon (/ɑːr/ panjang, “bon” = /bən/). “foot” /fʊt/ pendek, bukan “fut” /fuːt/.", "a": "audio/v13-en-w02.mp3"}, {"w": "<b>fast fashion<\/b> /ˌfæst ˈfæʃ.ən/", "m": "pakaian murah yang diproduksi cepat mengikuti tren dan cepat dibuang", "rd": [["fast fashion", "/ˌfæst ˈfæʃ.ən/", "pakaian murah yang diproduksi cepat mengikuti tren dan cepat dibuang"]], "n": "“fashion” = FASH-ion /ˈfæʃ.ən/: tekanan di suku pertama, -ion dibaca /ən/ (bukan “yon”).", "a": "audio/v13-en-w03.mp3"}, {"w": "<b>landfill<\/b> /ˈlænd.fɪl/", "m": "tempat pembuangan sampah akhir (timbunan)", "rd": [["landfill", "/ˈlænd.fɪl/", "tempat pembuangan sampah akhir (timbunan)"]], "n": "LAND-fill. Ucapkan /nd/ lalu /f/ tanpa menghilangkan /d/; jangan jadi “lanfil”.", "a": "audio/v13-en-w04.mp3"}, {"w": "<b>biodegradable<\/b> /ˌbaɪ.oʊ.dɪˈɡreɪ.də.bəl/", "m": "dapat terurai secara alami oleh mikroorganisme", "rd": [["biodegradable", "/ˌbaɪ.oʊ.dɪˈɡreɪ.də.bəl/", "dapat terurai secara alami oleh mikroorganisme"]], "n": "Tekanan utama di -GRADE-: bi-o-de-GRADE-a-ble. Dua suku terakhir melemah menjadi /də.bəl/.", "a": "audio/v13-en-w05.mp3"}, {"w": "<b>durable<\/b> /ˈdʊr.ə.bəl/", "m": "tahan lama, awet", "rd": [["durable", "/ˈdʊr.ə.bəl/", "tahan lama, awet"]], "n": "DUR-a-ble. Suku tengah adalah schwa /ə/ pendek; “-ble” = /bəl/.", "a": "audio/v13-en-w06.mp3"}, {"w": "<b>disposable<\/b> /dɪˈspoʊ.zə.bəl/", "m": "sekali pakai, dibuat untuk dibuang", "rd": [["disposable", "/dɪˈspoʊ.zə.bəl/", "sekali pakai, dibuat untuk dibuang"]], "n": "dis-POS-a-ble: tekanan di suku kedua. Huruf s di tengah dibaca /z/.", "a": "audio/v13-en-w07.mp3"}, {"w": "<b>planned obsolescence<\/b> /plænd ˌɑːb.səˈles.əns/", "m": "strategi merancang produk agar cepat usang atau rusak sehingga orang membeli yang baru", "rd": [["planned obsolescence", "/plænd ˌɑːb.səˈles.əns/", "strategi merancang produk agar cepat usang atau rusak sehingga orang membeli yang baru"]], "n": "ob-so-LES-cence: tekanan di LES. “sc” dibaca /s/ (bukan /sk/).", "a": "audio/v13-en-w08.mp3"}, {"w": "<b>refurbished<\/b> /ˌriːˈfɝː.bɪʃt/", "m": "diperbarui atau diperbaiki lalu dijual kembali", "rd": [["refurbished", "/ˌriːˈfɝː.bɪʃt/", "diperbarui atau diperbaiki lalu dijual kembali"]], "n": "re-FUR-bished. /ɝː/ = vokal “er” dengan lidah melengkung; akhiran /ʃt/ diucapkan jelas.", "a": "audio/v13-en-w09.mp3"}, {"w": "<b>upcycle<\/b> /ˈʌp.saɪ.kəl/", "m": "mengolah barang bekas menjadi sesuatu yang bernilai lebih tinggi", "rd": [["upcycle", "/ˈʌp.saɪ.kəl/", "mengolah barang bekas menjadi sesuatu yang bernilai lebih tinggi"]], "n": "UP-cy-cle. “cy” = /saɪ/ (seperti “sigh”), bukan /ki/ atau /si/.", "a": "audio/v13-en-w10.mp3"}, {"w": "<b>ethically sourced<\/b> /ˈeθ.ɪ.kli sɔːrst/", "m": "dipasok secara etis (tanpa mengeksploitasi pekerja atau merusak lingkungan)", "rd": [["ethically sourced", "/ˈeθ.ɪ.kli sɔːrst/", "dipasok secara etis (tanpa mengeksploitasi pekerja atau merusak lingkungan)"]], "n": "ETH-i-cal-ly. /θ/ di awal: ujung lidah di antara gigi. Akhir “sourced” = /rst/, jangan tambah vokal.", "a": "audio/v13-en-w11.mp3"}, {"w": "<b>cut down on<\/b> /kʌt daʊn ɑːn/", "m": "mengurangi (konsumsi atau kebiasaan)", "rd": [["cut down on", "/kʌt daʊn ɑːn/", "mengurangi (konsumsi atau kebiasaan)"]], "n": "Tekanan di DOWN: cut DOWN on. Kata “on” ringan dan menyambung ke “down”.", "a": "audio/v13-en-w12.mp3"}, {"w": "<b>buy into<\/b> /baɪ ˈɪn.tuː/", "m": "mempercayai atau menerima suatu ide atau klaim", "rd": [["buy into", "/baɪ ˈɪn.tuː/", "mempercayai atau menerima suatu ide atau klaim"]], "n": "BUY in-to. /baɪ/ diftong; “into” = /ˈɪn.tuː/ dengan /ɪ/ pendek.", "a": "audio/v13-en-w13.mp3"}, {"w": "<b>make do with<\/b> /meɪk duː wɪð/", "m": "berpuas diri dengan apa yang ada tanpa membeli yang baru", "rd": [["make do with", "/meɪk duː wɪð/", "berpuas diri dengan apa yang ada tanpa membeli yang baru"]], "n": "MAKE DO with. “with” lemah /wɪð/; akhir /ð/ dengan ujung lidah di antara gigi.", "a": "audio/v13-en-w14.mp3"}, {"w": "<b>pay lip service to<\/b> /peɪ lɪp ˈsɝː.vɪs tuː/", "m": "menyatakan dukungan tanpa benar-benar berbuat apa pun", "rd": [["pay lip service to", "/peɪ lɪp ˈsɝː.vɪs tuː/", "menyatakan dukungan tanpa benar-benar berbuat apa pun"]], "n": "pay LIP SER-vice to. “service” = /ˈsɝː.vɪs/; “to” ringan /tə/ di ujung.", "a": "audio/v13-en-w15.mp3"}]}, {"t": "pron", "title": "Pasangan bunyi dan tekanan", "instr": "Dengarkan perbedaannya, lalu tirukan.", "items": [{"w": "<b>wash /wɑːʃ/ vs watch /wɑːtʃ/<\/b>", "m": "mencuci vs menonton/jam tangan", "rd": [["wash", "/wɑːʃ/", "mencuci"], ["watch", "/wɑːtʃ/", "menonton; jam tangan"]], "n": "/ʃ/ hanya desis panjang; /tʃ/ diawali penutupan lidah seperti “c” pada “cuci”. Dengarkan akhirnya: greenwashing memakai /ʃ/.", "a": "audio/v13-en-pair1.mp3"}, {"w": "<b>think /θɪŋk/ vs sink /sɪŋk/<\/b>", "m": "berpikir vs tenggelam; wastafel", "rd": [["think", "/θɪŋk/", "berpikir"], ["sink", "/sɪŋk/", "tenggelam; wastafel"]], "n": "/θ/: ujung lidah keluar sedikit di antara gigi, udara mengalir. /s/: lidah di balik gigi. Penting untuk ethical.", "a": "audio/v13-en-pair2.mp3"}, {"w": "<b>full /fʊl/ vs fool /fuːl/<\/b>", "m": "penuh vs orang bodoh", "rd": [["full", "/fʊl/", "penuh"], ["fool", "/fuːl/", "orang bodoh"]], "n": "full pendek dan rileks (seperti pada footprint); fool panjang dengan bibir membulat.", "a": "audio/v13-en-pair3.mp3"}, {"w": "<b>sourced /sɔːrst/ vs source /sɔːrs/<\/b>", "m": "dipasok vs sumber", "rd": [["sourced", "/sɔːrst/", "dipasok (dari)"], ["source", "/sɔːrs/", "sumber"]], "n": "Tambahkan /t/ yang jelas di akhir sourced; tanpa /t/ kata berubah menjadi bentuk dasar.", "a": "audio/v13-en-pair4.mp3"}], "check": ["Saya mengucap tekanan biodegradable di -GRADE- dan disposable di -POS-.", "Saya membedakan /ʃ/ pada wash dan /tʃ/ pada watch.", "Saya mengucap /θ/ pada ethical dan think dengan ujung lidah di antara gigi.", "Saya mengucap akhir sourced /rst/ dan refurbished /ʃt/ tanpa menambah vokal.", "Saya membedakan full /fʊl/ dan fool /fuːl/ dari panjang vokalnya.", "Saya bisa mengucap seluruh daftar 15 kata tanpa melihat teks."]}, {"t": "mcq", "title": "Pilihan ganda: pronunciation", "instr": "Pilih satu jawaban.", "qs": [{"q": "Where is the main stress in “biodegradable” /ˌbaɪ.oʊ.dɪˈɡreɪ.də.bəl/?", "opts": ["on the first syllable: BI-o-de-gra-da-ble", "on the second syllable: bi-O-de-gra-da-ble", "on the fourth syllable: bi-o-de-GRADE-a-ble", "on the last syllable: bi-o-de-gra-da-BLE"], "ans": 2, "why": ["Suku pertama hanya mendapat tekanan sekunder (ˌ). Contoh: “photograph” = PHO-to-graph memang di awal, tetapi “photography” = pho-TOG-ra-phy berbeda.", "Suku kedua “o” /oʊ/ tidak menerima tekanan utama. Contoh: “biology” = bi-OL-o-gy: tekanan bergeser ke OL.", "Benar. Tekanan utama di -GRADE-, sama seperti “degrade” (de-GRADE). Contoh: “degradation” = deg-ra-DA-tion.", "Akhiran -ble tidak pernah menerima tekanan; ia melemah menjadi /bəl/. Contoh: “comfortable” = COM-for-ta-ble."], "tip": "Tekanan kata turunan sering mengikuti kata dasarnya: degrade → biodegradable (GRADE)."}, {"q": "Which word contains the /ʃ/ sound, as in “greenwashing”?", "opts": ["watch", "fashion", "chase", "sourced"], "ans": 1, "why": ["watch berakhir /tʃ/ (ch), bukan /ʃ/. Contoh: “catch” /kætʃ/.", "Benar. fashion /ˈfæʃ.ən/ memiliki /ʃ/ seperti wash. Contoh: “nation” /ˈneɪ.ʃən/.", "chase diawali /tʃ/. Contoh: “cheese” /tʃiːz/.", "sourced memakai /s/ di awal dan /st/ di akhir; tidak ada /ʃ/. Contoh: “sauce” /sɔːs/."], "tip": "Huruf “sh”, “ti” sebelum -on, dan “ss” sebelum -ion sering dibaca /ʃ/."}, {"q": "What is the first sound of “ethical” /ˈeθ.ɪ.kəl/?", "opts": ["/e/ as in “bed”", "/iː/ as in “see”", "/eɪ/ as in “day”", "/ɪ/ as in “sit”"], "ans": 0, "why": ["Benar. Vokal pertama ethical adalah /e/ pendek seperti pada “bed”, diikuti /θ/. Contoh: “method” /ˈmeθ.əd/.", "/iː/ panjang tidak dipakai di sini. Contoh: “ethics” bukan “eethics”. Kata dengan /iː/: “see”.", "/eɪ/ adalah diftong seperti “day”; ethical tidak memakainya. Contoh: “eight” /eɪt/.", "/ɪ/ muncul di suku kedua (eth-I-cal), bukan yang pertama. Contoh: “sit” /sɪt/."], "tip": "Huruf e + th + vokal biasanya /e/ pendek: method /ˈmeθ.əd/, ethic /ˈeθ.ɪk/."}, {"q": "Which pair differs mainly in vowel length?", "opts": ["wash – watch", "think – sink", "full – fool", "sourced – source"], "ans": 2, "why": ["wash – watch berbeda di bunyi akhir /ʃ/ vs /tʃ/. Contoh: “ship – chip”.", "think – sink berbeda di bunyi awal /θ/ vs /s/. Contoh: “thin – sin”.", "Benar. full /fʊl/ pendek, fool /fuːl/ panjang. Contoh: “pull – pool”.", "sourced – source berbeda karena ada /t/ di akhir. Contoh: “pass – past”."], "tip": "Pasangan pendek-panjang: /ʊ/ vs /uː/ (full/fool), /ɪ/ vs /iː/ (ship/sheep)."}, {"q": "Which syllable carries the main stress in “disposable” /dɪˈspoʊ.zə.bəl/?", "opts": ["the first: DIS-po-sa-ble", "the second: dis-POS-a-ble", "the third: dis-po-SA-ble", "the last: dis-po-sa-BLE"], "ans": 1, "why": ["Suku pertama dis- melemah (/dɪ/). Contoh: “discuss” = dis-CUSS, bukan DIS-cuss.", "Benar. Tekanan di -POS-: dis-POS-a-ble, sama seperti kata dasarnya “dispose” (dis-POSE). Contoh: “disposal” = dis-POS-al.", "Suku ketiga adalah schwa /ə/ yang lemah. Contoh: “comfortable” tidak ditekan di -ta-.", "Akhiran -ble tidak pernah menerima tekanan. Contoh: “available” = a-VAIL-a-ble."], "tip": "Kata berakhiran -able tekanannya tidak jatuh pada -able; ikuti kata dasar (dispose)."}]}]}]}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var LET='ABCD';
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var main=document.getElementById('main'),tabsEl=document.getElementById('tabs');
+var totals={}, scores={}, sumEl=document.getElementById('sumscore');
+function updSum(){var a=0,b=0;Object.keys(totals).forEach(function(k){a+=scores[k]||0;b+=totals[k]});sumEl.textContent='Skor total '+a+' dari '+b}
+function norm(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[\s。，、！？,.!?~'’"“”]+/g,'')}
+function mcq(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q+'</span></p>';
+    var os=el('div','opts');os.style.paddingLeft='0';
+    q.opts.forEach(function(o,i){var bt=el('button','o','<span class="L">'+LET[i]+'</span><span class="ot">'+o+'</span>');bt.type='button';os.appendChild(bt)});
+    qb.appendChild(os);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    os.querySelectorAll('.o').forEach(function(bt,i){bt.addEventListener('click',function(){
+      if(done)return;done=true;dn++;
+      var ok=(i===q.ans);if(ok){sc++;scores[key]=sc}
+      os.children[q.ans].classList.add('good');
+      var h='';
+      if(ok){res.textContent='Benar. Jawaban: '+LET[q.ans]+'.';res.className='res good';
+        h+='<div class="blk"><p class="pill">Kenapa benar</p><p>'+q.why[q.ans]+'</p></div>';
+      }else{os.children[i].classList.add('bad');res.textContent='Kurang tepat. Jawaban yang benar: '+LET[q.ans]+'.';res.className='res bad';
+        h+='<div class="blk"><p class="pill">Kenapa pilihanmu salah ('+LET[i]+')</p><p>'+q.why[i]+'</p></div>';
+        h+='<div class="blk"><p class="pill">Jawaban benar ('+LET[q.ans]+')</p><p>'+q.why[q.ans]+'</p></div>';
+      }
+      if(q.tip)h+='<div class="blk"><p class="pill">Tip</p><p>'+q.tip+'</p></div>';
+      h+='<details class="det"><summary>Alasan semua opsi</summary><ul>'+q.why.map(function(w,k){return '<li><b>'+LET[k]+'.</b> '+w+'</li>'}).join('')+'</ul></details>';
+      qa.innerHTML=h;qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    })});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){mcq(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function fill(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  if(b.bank)card.appendChild(el('div','bank',b.bank.map(function(w){return '<span>'+w+'</span>'}).join('')));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q.replace(/___/g,'<span class="blank"></span>')+(q.hint?' <span class="ir">('+q.hint+')</span>':'')+'</span></p>';
+    var row=el('div','fillrow');
+    var inp=el('input');inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','none');inp.setAttribute('aria-label','Jawaban soal '+(qi+1));
+    var bt=el('button','btn','Periksa');bt.type='button';
+    row.appendChild(inp);row.appendChild(bt);qb.appendChild(row);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    function check(){
+      if(done)return;if(!inp.value.trim()){res.textContent='Isi jawabannya dulu.';return}
+      done=true;dn++;
+      var ok=q.ans.some(function(a){return norm(a)===norm(inp.value)});
+      if(ok){sc++;scores[key]=sc;res.textContent='Benar.';res.className='res good';inp.className='good'}
+      else{res.textContent='Belum tepat. Jawaban: '+q.ans[0];res.className='res bad';inp.className='bad'}
+      inp.disabled=true;bt.disabled=true;
+      qa.innerHTML='<div class="blk"><p class="pill">Jawaban benar</p><p>'+q.show+'</p></div><div class="blk"><p class="pill">Alasan dan contoh</p><p>'+q.e+'</p></div>'+(ok?'':'<div class="blk"><p class="pill">Tip</p><p>'+(q.tip||'Baca lagi catatan pola di tab sebelumnya, lalu coba ulang.')+'</p></div>');
+      qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    }
+    bt.addEventListener('click',check);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){fill(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function pron(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  var chk=null;
+  (b.items||[]).forEach(function(it){
+    var r=el('div','prow');
+    r.innerHTML='<div class="top"><span class="pw">'+it.w+'</span><span class="ir">'+it.m+'</span></div>'+(it.n?'<p class="cn">'+it.n+'</p>':'')+
+      '<audio controls preload="metadata" src="'+it.a+'"></audio><a class="dl" href="'+it.a+'" download>Unduh mp3</a>';
+    card.appendChild(r);
+  });
+  if(b.check){
+    card.appendChild(el('h3',null,'Daftar periksa pelafalan (dicentang sendiri)'));
+    card.appendChild(el('p','instr','Ini penilaian mandiri, bukan penilaian suara otomatis. Dengarkan, tirukan dengan suara keras, lalu centang yang sudah terasa pas.'));
+    chk=el('div','chk');
+    b.check.forEach(function(t,i){var l=el('label',null,'<input type="checkbox"><span>'+t+'</span>');chk.appendChild(l)});
+    card.appendChild(chk);
+    var cnt=el('p','score','0 dari '+b.check.length+' tercentang');
+    chk.addEventListener('change',function(){cnt.textContent=chk.querySelectorAll('input:checked').length+' dari '+b.check.length+' tercentang'});
+    card.appendChild(cnt);
+  }
+}
+function writing(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  card.appendChild(el('div','blk','<p class="pill">Tingkat</p><p>'+b.level+'</p>'));
+  card.appendChild(el('div','blk','<p class="pill">Soal</p><p>'+b.prompt+'</p>'));
+  var ta=el('textarea','wr');ta.setAttribute('aria-label','Tulisanmu');ta.placeholder=b.placeholder||'Tulis di sini...';card.appendChild(ta);
+  var cnt=el('p','sub','');card.appendChild(cnt);
+  card.appendChild(el('p','pill','Cek mandiri otomatis (hanya memeriksa hal yang bisa dihitung)'));
+  var ul=el('ul','ck');b.checks.forEach(function(c){ul.appendChild(el('li',null,c.label))});card.appendChild(ul);
+  function sentences(t){return (t.match(/[^.!?。！？]+[.!?。！？]+|[^.!?。！？]+$/g)||[]).filter(function(x){return x.trim()}).length}
+  function words(t){return (t.trim().match(/\S+/g)||[]).length}
+  function run(){
+    var t=ta.value;cnt.textContent=sentences(t)+' kalimat · '+words(t)+' kata · '+t.length+' karakter';
+    b.checks.forEach(function(c,i){
+      var ok=false;
+      if(c.kind==='sent')ok=sentences(t)>=c.min&&sentences(t)<=c.max;
+      else if(c.kind==='re')ok=new RegExp(c.re,'i').test(t);
+      else if(c.kind==='cap'){var ss=(t.match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim()}).filter(Boolean);ok=ss.length>0&&ss.every(function(x){return /^[A-Z]/.test(x)})}
+      else if(c.kind==='end')ok=/[.!?。！？]\s*$/.test(t.trim());
+      var li=ul.children[i];li.className=t.trim()?(ok?'ok':'no'):'';
+    });
+  }
+  ta.addEventListener('input',run);run();
+  var inst=el('div','summary','<b>Koreksi oleh Claude.</b> Halaman ini tidak bisa mengoreksi tulisan bebas. Tekan tombol di bawah, lalu tempel hasilnya di Project khusus (mis. “Koreksi Writing”) di aplikasi Claude. Claude akan membalas dengan kesalahan beserta alasan, versi perbaikan, skor per kriteria, dan 3 catatan prioritas.');
+  card.appendChild(inst);
+  var cb=el('button','btn','Salin untuk dikoreksi Claude');cb.type='button';
+  var msg=el('p','sub','');msg.setAttribute('aria-live','polite');
+  cb.addEventListener('click',function(){
+    var txt=b.copy.replace('{{ANSWER}}',ta.value.trim()||'(belum ditulis)');
+    function ok(){msg.textContent='Tersalin. Tempel di Project koreksi Writing.'}
+    function fb(){var t=el('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){msg.textContent='Gagal menyalin. Blok teksnya manual.'}document.body.removeChild(t)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb)}else{fb()}
+  });
+  card.appendChild(cb);card.appendChild(msg);
+  var det=el('details','det','<summary>Contoh jawaban model dan rubrik</summary>'+'<div class="mdl" style="margin-top:8px">'+b.model+'</div><div class="blk" style="margin-top:8px"><p class="pill">Rubrik</p><ul>'+b.rubric.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul></div>');
+  card.appendChild(det);
+}
+var tabs=D.tabs;
+tabs.forEach(function(t){
+  var a=el('a',null,t.label);a.href='#'+t.id;a.setAttribute('data-t',t.id);tabsEl.querySelector('.grp').appendChild(a);
+  var pack=el('section','pack');pack.id=t.id;main.appendChild(pack);
+  t.blocks.forEach(function(b,bi){
+    var card=el('div','card');pack.appendChild(card);
+    var key=t.id+'-'+bi;
+    if(b.t==='html')card.innerHTML=b.html;
+    else if(b.t==='mcq')mcq(card,b,key);
+    else if(b.t==='fill')fill(card,b,key);
+    else if(b.t==='pron')pron(card,b);
+    else if(b.t==='writing')writing(card,b);
+  });
+});
+var packs=document.querySelectorAll('.pack'),ta=document.querySelectorAll('#tabs a');
+function show(sc){var id=(location.hash||'').replace('#','');var ok=false;packs.forEach(function(p){if(p.id===id)ok=true});if(!ok)id=tabs[0].id;
+  packs.forEach(function(p){p.hidden=(p.id!==id)});ta.forEach(function(a){if(a.getAttribute('data-t')===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sc)window.scrollTo(0,0)}
+window.addEventListener('hashchange',function(){show(true)});show(false);
+document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){
+  var c=b.getAttribute('data-tog');var on=document.body.classList.toggle(c);
+  b.setAttribute('aria-pressed',on?'false':'true');b.textContent=b.getAttribute('data-l')+': '+(on?'Off':'On');});});
+updSum();
+})();
+</script>
+</body>
+</html>
