@@ -1,0 +1,203 @@
+{
+ "tema": "Tempat dan Arah",
+ "catatan": "15 kata inti + 4 pendukung, semua ada di hsk1 (diperiksa per kata; 前边/后边 = 前 + 边, 外边 ada di hsk1). Kata yang SUDAH diajarkan sebelumnya (boleh dipakai bebas): 去, 家, 里 (Vocab-12 kartu sbg kata pendukung), 在 muncul di Vocab-8 hanya sebagai bagian 现在. Konvensi LEX untuk 儿: '哪儿':'nǎ r', '这儿':'zhè r', '那儿':'nà r' (dipisah 'r' supaya cocok jumlah suku kata di zhlib.Sent); saat ditampilkan sebagai teks pinyin tulis nǎr/zhèr/nàr. 前 dan 后 adalah kata HSK1; di kalimat dipakai sebagai 前边/后边 (边 juga HSK1; LEX: '前边':'qián bian','后边':'hòu bian'). Kata inti #14=前, #15=后. 'fix' = warna tetap per kata (zhlib.FIX), 'lex' = pinyin LEX; sudah dirancang agar kata dalam satu kalimat tidak bentrok warna. Fork Vocab-14 menulis tools/gen_zh/zh1208_s.py berisi LEX/FIX ini; fork lain boleh meng-copy.",
+ "inti": [
+  {
+   "hz": "在",
+   "py": "zài",
+   "arti": "ada di; berada di; di (preposisi tempat)",
+   "kelas": "kata kerja / preposisi",
+   "kalimat": "妈妈 在 家 。",
+   "tr": "Ibu ada di rumah."
+  },
+  {
+   "hz": "哪儿",
+   "py": "nǎ r",
+   "arti": "di mana; ke mana",
+   "kelas": "kata tanya",
+   "kalimat": "你 在 哪儿 ？",
+   "tr": "Kamu ada di mana?"
+  },
+  {
+   "hz": "这儿",
+   "py": "zhè r",
+   "arti": "di sini",
+   "kelas": "kata ganti penunjuk",
+   "kalimat": "我 在 这儿 。",
+   "tr": "Aku ada di sini."
+  },
+  {
+   "hz": "那儿",
+   "py": "nà r",
+   "arti": "di sana",
+   "kelas": "kata ganti penunjuk",
+   "kalimat": "商店 在 那儿 。",
+   "tr": "Toko ada di sana."
+  },
+  {
+   "hz": "去",
+   "py": "qù",
+   "arti": "pergi (ke)",
+   "kelas": "kata kerja",
+   "kalimat": "你 想 去 哪儿 ？",
+   "tr": "Kamu mau pergi ke mana?"
+  },
+  {
+   "hz": "回",
+   "py": "huí",
+   "arti": "pulang; kembali (ke)",
+   "kelas": "kata kerja",
+   "kalimat": "我 回 家 。",
+   "tr": "Aku pulang (ke rumah)."
+  },
+  {
+   "hz": "学校",
+   "py": "xué xiào",
+   "arti": "sekolah",
+   "kelas": "kata benda",
+   "kalimat": "我 去 学校 。",
+   "tr": "Aku pergi ke sekolah."
+  },
+  {
+   "hz": "医院",
+   "py": "yī yuàn",
+   "arti": "rumah sakit",
+   "kelas": "kata benda",
+   "kalimat": "妈妈 在 医院 。",
+   "tr": "Ibu ada di rumah sakit."
+  },
+  {
+   "hz": "商店",
+   "py": "shāng diàn",
+   "arti": "toko",
+   "kelas": "kata benda",
+   "kalimat": "我 去 商店 买 东西 。",
+   "tr": "Aku pergi ke toko untuk membeli barang."
+  },
+  {
+   "hz": "书店",
+   "py": "shū diàn",
+   "arti": "toko buku",
+   "kelas": "kata benda",
+   "kalimat": "书店 在 学校 里 。",
+   "tr": "Toko buku ada di dalam sekolah."
+  },
+  {
+   "hz": "电影院",
+   "py": "diàn yǐng yuàn",
+   "arti": "bioskop",
+   "kelas": "kata benda",
+   "kalimat": "我们 去 电影院 吧 。",
+   "tr": "Ayo kita pergi ke bioskop."
+  },
+  {
+   "hz": "里",
+   "py": "lǐ",
+   "arti": "di dalam",
+   "kelas": "kata benda arah",
+   "kalimat": "水 在 杯子 里 。",
+   "tr": "Air ada di dalam gelas."
+  },
+  {
+   "hz": "外边",
+   "py": "wài bian",
+   "arti": "di luar; bagian luar",
+   "kelas": "kata benda arah",
+   "kalimat": "他 在 学校 外边 。",
+   "tr": "Dia ada di luar sekolah."
+  },
+  {
+   "hz": "前",
+   "py": "qián",
+   "arti": "depan (dipakai dengan 边: 前边 qián bian = di depan)",
+   "kelas": "kata benda arah",
+   "kalimat": "医院 在 学校 前边 。",
+   "tr": "Rumah sakit ada di depan sekolah."
+  },
+  {
+   "hz": "后",
+   "py": "hòu",
+   "arti": "belakang (dipakai dengan 边: 后边 hòu bian = di belakang)",
+   "kelas": "kata benda arah",
+   "kalimat": "书店 在 医院 后边 。",
+   "tr": "Toko buku ada di belakang rumah sakit."
+  }
+ ],
+ "pendukung": [
+  {
+   "hz": "到",
+   "py": "dào",
+   "arti": "tiba; sampai di",
+   "kelas": "kata kerja",
+   "kalimat": "我 到 学校 了 。",
+   "tr": "Aku sudah sampai di sekolah."
+  },
+  {
+   "hz": "坐",
+   "py": "zuò",
+   "arti": "naik (kendaraan); duduk",
+   "kelas": "kata kerja",
+   "kalimat": "我 坐 出租车 去 医院 。",
+   "tr": "Aku naik taksi ke rumah sakit."
+  },
+  {
+   "hz": "出租车",
+   "py": "chū zū chē",
+   "arti": "taksi",
+   "kelas": "kata benda",
+   "kalimat": "我们 坐 出租车 去 商店 。",
+   "tr": "Kita naik taksi ke toko."
+  },
+  {
+   "hz": "超市",
+   "py": "chāo shì",
+   "arti": "supermarket",
+   "kelas": "kata benda",
+   "kalimat": "超市 在 商店 前边 。",
+   "tr": "Supermarket ada di depan toko."
+  }
+ ],
+ "fix": {
+  "学校": 1,
+  "医院": 2,
+  "商店": 3,
+  "书店": 4,
+  "电影院": 5,
+  "在": 6,
+  "去": 6,
+  "回": 6,
+  "哪儿": 7,
+  "这儿": 7,
+  "那儿": 7,
+  "里": 7,
+  "外边": 7,
+  "前": 7,
+  "后": 7,
+  "前边": 7,
+  "后边": 7
+ },
+ "lex": {
+  "哪儿": "nǎ r",
+  "这儿": "zhè r",
+  "那儿": "nà r",
+  "前边": "qián bian",
+  "后边": "hòu bian",
+  "外边": "wài bian",
+  "书": "shū",
+  "书店": "shū diàn",
+  "电影院": "diàn yǐng yuàn",
+  "医院": "yī yuàn",
+  "商店": "shāng diàn",
+  "学校": "xué xiào",
+  "出租车": "chū zū chē",
+  "超市": "chāo shì",
+  "到": "dào",
+  "坐": "zuò",
+  "回": "huí",
+  "前": "qián",
+  "后": "hòu",
+  "里": "lǐ",
+  "外": "wài",
+  "边": "bian"
+ }
+}
