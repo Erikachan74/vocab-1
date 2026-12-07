@@ -1,0 +1,23 @@
+# -*- coding: utf-8 -*-
+"""Audio klip Listening 14 bagian C: hanya klip (10-15 detik), tanpa pertanyaan. Pakai: python3 en1207_l14_c_audio.py audio|check"""
+import sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+from en_lib import *
+from en1207_l14_c import CLIPS
+OUT = ROOT + '/listening-14/2026-12/audio/'
+VOICE = {'f': 'af_heart', 'm': 'am_adam'}
+def audio():
+    for c in CLIPS:
+        p = []
+        for sp, t, _ in c['lines']: p += [E(t, VOICE[sp]), sil(0.6)]
+        save(p[:-1], OUT + 'l14-en-%s.mp3' % c['id'])
+def check():
+    bad = 0
+    for c in CLIPS:
+        for sp, t, _ in c['lines']:
+            r = asr(E(t, VOICE[sp])); k = ratio(t, r)
+            print('%.2f %s -> %s%s' % (k, t[:60], r[:60], '' if k >= .85 else '  <<< PERIKSA'), flush=True)
+            bad += k < .85
+    print('bermasalah:', bad)
+if __name__ == '__main__':
+    for a in sys.argv[1:]: globals()[a]()

@@ -2,6 +2,7 @@
 import sys, os, re, json, html
 sys.path.insert(0, os.path.dirname(__file__))
 from en1207_l14_data import STORIES, DIALOGS, GRAMMAR, VOCAB
+from en1207_l14_c import CLIPS
 ROOT = '/home/claude/vocab-1'
 OUT = ROOT + '/listening-14/2026-12/listening-14_senin_7_12_2026.html'
 SRC = ROOT + '/listening-12/2026-12/listening-12_jumat_4_12_2026.html'
@@ -42,6 +43,11 @@ def transcript():
         for sp, en, idn in d['lines']:
             h += '<div class="turn %s"><div class="who">%s</div><div class="say">%s<div class="gloss tr" lang="id">%s</div></div></div>' % ('m' if sp == 'f' else 'l', 'Woman' if sp == 'f' else 'Man', e(en), e(idn))
         h += '</div>'
+    for k, c in enumerate(CLIPS, 1):
+        h += '<h4 lang="id">Klip %d · %s</h4><div class="turns">' % (k, e(c['topic']))
+        for sp, en, idn in c['lines']:
+            h += '<div class="turn %s"><div class="who">%s</div><div class="say">%s<div class="gloss tr" lang="id">%s</div></div></div>' % ('m' if sp == 'f' else 'l', 'Woman' if sp == 'f' else 'Man', e(en), e(idn))
+        h += '</div>'
     return h + '</div>'
 
 def grammar():
@@ -61,9 +67,9 @@ def build():
     s = s.replace('l12-en', 'l14-en')
     a = s.index('<main class="wrap">'); b = s.index('</main>')
     head = ('<main class="wrap">\n  <div style="display:flex;flex-direction:column;gap:10px">\n    <h1>Listening 14: Short Conversation · Inggris B2</h1>\n'
-      '    <p class="sub" lang="id">Fase 1, Senin 7 Desember 2026. Format baru: 20 soal. Bagian A: tiga cerita berbeda, masing-masing lima soal (tiga tersurat, dua tersirat). Bagian B: lima dialog singkat, satu soal per dialog. Level B2 ke atas. Terjemahan Indonesia ada di transkrip.</p>\n'
+      '    <p class="sub" lang="id">Fase 1, Senin 7 Desember 2026. Format 25 soal. Bagian A: tiga cerita berbeda, masing-masing lima soal (tiga tersurat, dua tersirat). Bagian B: lima dialog singkat, satu soal per dialog. Bagian C: lima klip pendek (10-15 detik), satu soal per klip. Level B2 ke atas. Terjemahan Indonesia ada di transkrip.</p>\n'
       '    <ol class="how" lang="id">\n      <li>Putar audio tiap kartu (cerita dan dialog diputar dua kali), lalu jawab soalnya. Boleh diputar ulang.</li>\n'
-      '      <li>Setelah menjawab, pembahasan terbuka: alasan pilihanmu bila salah, jawaban benar, contoh, dan tip. Skor dihitung dari 20. Transkrip, grammar, dan vocabulary terbuka setelah semua soal dijawab.</li>\n    </ol>\n'
+      '      <li>Setelah menjawab, pembahasan terbuka: alasan pilihanmu bila salah, jawaban benar, contoh, dan tip. Skor dihitung dari 25. Transkrip, grammar, dan vocabulary terbuka setelah semua soal dijawab.</li>\n    </ol>\n'
       '    <div class="tools"><button type="button" class="btn" data-tog="notr" data-l="Terjemahan" aria-pressed="true">Terjemahan: On</button></div>\n  </div>\n')
     pack = '<section class="pack" id="l14-en" lang="en">'
     n = 1
@@ -73,11 +79,14 @@ def build():
     for k, d in enumerate(DIALOGS, 1):
         pack += card('Bagian B · Dialog %d: %s' % (k, d['topic']), 'Dialog singkat diputar dua kali, lalu pertanyaan dan pilihan dibacakan.', 'l14-en-%s.mp3' % d['id'], [d['q']], n)
         n += 1
+    for k, c in enumerate(CLIPS, 1):
+        pack += card('Bagian C · Klip %d: %s' % (k, c['topic']), 'Klip pendek sekitar 10-15 detik, diputar sekali (boleh diputar ulang). Pertanyaan dan pilihan ada di layar, tidak dibacakan.', 'l14-en-%s.mp3' % c['id'], [c['q']], n)
+        n += 1
     pack += ('<div class="card"><div class="bar"><span class="score" aria-live="polite" lang="id">Belum dijawab</span><span style="display:flex;gap:8px;flex-wrap:wrap">'
              '<button type="button" class="btn peek" lang="id">Lihat semua pembahasan</button><button type="button" class="btn reset" lang="id">Ulangi</button></span></div></div>')
     pack += '<div class="shared" hidden>' + transcript() + grammar() + vocab() + '</div></section>\n'
     foot = ('  <footer class="ft" lang="id">Sumber/acuan: CEFR B2 sampai C1 (Cambridge English Profile; topik environment, consumer behaviour, work, travel, leisure; grammar: past perfect continuous, gerund pasif, which merujuk klausa, future in the past, present perfect continuous). '
-            'Tiga cerita dan lima dialog dibuat sendiri dengan bantuan Claude. Audio: Kokoro TTS, suara bawaan (af_heart narator dan penutur wanita, am_adam penutur pria).</footer>\n')
+            'Tiga cerita, lima dialog, dan lima klip pendek dibuat sendiri dengan bantuan Claude. Audio: Kokoro TTS, suara bawaan (af_heart narator dan penutur wanita, am_adam penutur pria).</footer>\n')
     s = s[:a] + head + pack + foot + s[b:]
     s = s.replace('</style>', '.blk[hidden]{display:none}\n</style>', 1)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
