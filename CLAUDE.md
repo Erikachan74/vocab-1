@@ -139,3 +139,16 @@ Berlaku untuk Listening di ketiga bahasa (Mandarin, Inggris, Jepang); menggantik
 - Drive: tiap audio diunggah ke "Audio Listening" dengan NNN kelasnya, `_Part1` sampai `_Part8` (urutan: cerita 1-3, lalu dialog 1-5).
 - Evaluasi Sabtu/Minggu: audio Listening pekan itu dipakai ulang; ambil 5 soal campuran (cerita dan dialog singkat), bukan hanya satu jenis.
 - Waktu: kelas Listening jadi jauh lebih besar. Jika perlu, kerjakan bahasa kedua lewat sub-agent (fork) paralel seperti Jumat 4 Desember (generator Mandarin di `tools/gen_zh/`, PDF lewat `tools/buat_pdf.py`), dan tetap utamakan Mandarin, lalu Inggris, lalu Jepang.
+
+## Inggris: Listening 25 soal (WAJIB, permintaan Reza 7 Desember 2026; berlaku untuk Listening Inggris berikutnya)
+
+- Tambahan di atas aturan "20 soal": **Bagian C, 5 klip pendek, 1 soal per klip (5 soal)**, jadi total 25 soal. Tiap klip audionya hanya 10-15 detik (sekitar 28-35 kata; ukur durasinya), satu situasi pendek: pesan suara, pengumuman, iklan radio, instruksi kantor, atau dua baris percakapan. Topik berbeda satu sama lain dan dari cerita/dialog.
+- Klip diputar sekali tanpa membacakan pertanyaan (pertanyaan dan pilihan ada di layar). Soal campuran tersurat dan tersirat (minimal 2 tersirat). Pembahasan semua opsi seperti soal lain. File `audio/l<N>-en-c1.mp3` sampai `-c5.mp3`; skor "x dari 25". Drive: lanjutkan `_Part9` sampai `_Part13`. Evaluasi akhir pekan boleh mengambil klip ini juga.
+- Contoh: `tools/gen_en/en1207_l14_c.py` dan `en1207_l14_c_audio.py`. Hanya Inggris (Mandarin dan Jepang tidak berubah).
+
+## Inggris: section Email Writing (WAJIB, permintaan Reza 7 Desember 2026; berlaku untuk kelas Inggris berikutnya)
+
+- Tiap kelas Grammar+Writing Inggris punya tab tambahan "Email" (setelah tab Writing): panduan struktur email akademik (subject, salutation, opening, body, closing, sign-off), tangga register satu pesan di level B1/B2/C1/C2, tabel frasa per fungsi (ada kolom sehari-hari), pilihan ganda register/frasa (semua opsi dibahas), dan dua tugas Writing: satu B1-B2 (100-140 kata) dan satu C1-C2 (180-230 kata). Topik bebas, gaya academic English (dosen, pembimbing, konferensi, editor), ganti topik tiap kelas.
+- Section ini BOLEH berlevel B1 sampai C2 (permintaan eksplisit Reza). Ini pengecualian dari aturan "minimal B2" hanya untuk section Email; materi Inggris lain tetap B2 ke atas.
+- Writing email: cek mandiri (kata, subject, salam, permintaan sopan, penutup, tanpa kontraksi), contoh jawaban model, rubrik, dan tombol salin ke Claude. Cek `end` (diakhiri tanda baca) jangan dipakai, karena email berakhir dengan nama.
+- Contoh: `tools/gen_en/en_email.py` (dipakai `en1207_gw_build.py`).
