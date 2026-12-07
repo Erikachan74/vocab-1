@@ -71,6 +71,12 @@ Dipakai sebagai pola, bukan disalin (repo `OleksiiDotsenko/english-exam-coach`, 
 - Katalog kesalahan (evaluasi Sabtu dan Minggu): catat tiap kesalahan Reza dengan tag `kategori/subtipe` (grammar: verb-form, article, preposition, word-order, clause, dst.; lexis: collocation, word-choice, register; discourse: cohesion; task: content-point, length) dan satu "poin" yang bisa diuji ulang dengan soal baru. Uji ulang poin yang sama dengan soal baru, bukan soal yang sama.
 - Aturan penutupan: poin dianggap tuntas hanya setelah empat tes bersih berturut-turut. Dua kali bersih belum tuntas. Bila muncul lagi, buka kembali.
 
+## Jepang: topik harus beragam, tidak hanya sekolah (permintaan Reza 7 Desember 2026, berlaku seterusnya)
+
+- Topik kelas Jepang (Listening, Vocab, Grammar+Writing) jangan berkutat di sekolah dan kelas. Pilih situasi hidup sehari-hari yang beragam dan menarik, tetap di cakupan N5: makan di restoran dan konbini, belanja di toko dan pasar, naik kereta dan bus, tanya arah, hotel dan penginapan, cuaca dan musim, hobi (musik, film, olahraga, memasak, anime, game), hewan peliharaan, rumah dan kamar, kesehatan dan ke dokter, telepon dan janji, pesta dan hari libur, liburan dan oleh-oleh, pekerjaan sederhana, kafe dan minuman, festival dan tempat wisata.
+- Cek kelas Jepang yang sudah ada di repo supaya topik tidak berulang; tiga cerita Listening dan lima dialog singkat dalam satu kelas juga harus beda tempat dan situasi (mis. restoran, stasiun, toko, rumah, taman), bukan semuanya di sekolah.
+- Kosakata dan pola tetap bertahap (hanya kata yang sudah diajarkan atau diberi catatan "tambahan").
+
 ## Jepang: acuan data dan pola latihan (JLPT N5)
 
 Dipilih dari topik GitHub `japanese-language`. Hanya sebagai acuan; tidak ada kode atau isi yang disalin.
