@@ -27,11 +27,20 @@ Berlaku mulai 30 November 2026. Suara "Erika" dan "Nabila" TIDAK dipakai lagi (R
 
 - Jalankan ASR SenseVoice (sherpa-onnx, rilis GitHub `asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17`) pada kalimat Listening; teksnya harus cocok dengan transkrip. Untuk suku kata Mandarin tunggal ASR tidak bisa diandalkan, jadi cukup cek kalimat.
 
-## Jepang: hanya VOICEVOX (tidak berubah)
+## Jepang: Listening pakai Kokoro (berlaku mulai 7 Desember 2026)
 
-- Semua audio Jepang pakai VOICEVOX saja. Kelas Jepang bernomor ganjil pakai 春日部つむぎ (style_id 8), bernomor genap pakai 四国めたん (style_id 2, ノーマル). Pasang VOICEVOX seperti di aturan tugas (unduh lewat curl dari rilis resmi di GitHub).
-- Cantumkan kredit "VOICEVOX:春日部つむぎ" atau "VOICEVOX:四国めたん" di footer halaman dan di PDF.
-- Jika VOICEVOX gagal dipasang, baru pakai Kokoro (jf_alpha) dan sebutkan di laporan akhir.
+- Reza menilai VOICEVOX untuk dialog Listening kaku, tanpa ekspresi, seperti dieja. Mulai kelas Jepang berikutnya, SEMUA audio Listening Jepang (cerita dan dialog) pakai Kokoro v1.0 lewat `ja()` di `tts/suara.py`: narator/penutur wanita `jf_alpha`, penutur pria `jm_kumo` (boleh `jf_tebukuro` atau `jf_nezumi` sebagai penutur wanita kedua). Speed 1,0.
+- WAJIB lewat `ja()`: teks diubah dulu ke fonem dengan misaki (`pip install --break-system-packages "misaki[ja]"`) lalu `is_phonemes=True`. Teks mentah ke Kokoro dibaca espeak seperti bahasa Inggris dan hasilnya kacau (teruji ASR).
+- Tulis teks dengan tanda baca (、。？) supaya jeda natural; kalimat sangat pendek (mis. "はい、またあした。") kadang salah baca, jadi gabungkan dengan kalimat lain atau cek ASR dan perbaiki.
+- Cek ASR SenseVoice (bahasa ja) per kalimat seperti biasa; footer menyebut "Kokoro TTS, suara bawaan jf_alpha / jm_kumo". Kredit VOICEVOX tidak perlu di halaman Listening.
+- Audio PELAFALAN Jepang (kata tunggal, tabel bunyi) tetap VOICEVOX (kelas ganjil 春日部つむぎ style_id 8, genap 四国めたん style_id 2) dengan kredit "VOICEVOX:<nama karakter>" di footer dan PDF, sampai Reza minta lain. Pasang VOICEVOX seperti di aturan tugas (curl dari rilis GitHub).
+- Kelas Jepang yang sudah terbit (Listening 6 dan 10, Review 6) tidak diubah.
+
+## Jepang: bacaan selalu tampil di bawah tiap teks (WAJIB, permintaan Reza 7 Desember 2026, berlaku seterusnya)
+
+- Setiap teks Jepang yang tampil di halaman kelas dan PDF (kanji, hiragana, KATAKANA, atau romaji, termasuk kata di opsi soal, pembahasan, kartu kosakata, transkrip, contoh grammar, jawaban model Writing) WAJIB diikuti bacaannya langsung di bawahnya, selalu terlihat. Contoh: 日本 (ruby にほん) lalu baris "nihon"; katakana アメリカ lalu "amerika"; kata yang ditulis romaji "nihon" tetap diberi baris bacaan "nihon" di bawahnya, jangan dibiarkan tanpa bacaan.
+- Bacaan = romaji (Hepburn, vokal panjang ditulis ō/ū atau oo konsisten satu kelas). Kanji tetap memakai furigana di atas dan romaji di bawah; katakana dan hiragana memakai romaji di bawah.
+- Tombol Kana/Romaji boleh tetap ada, tapi baris bacaan di bawah teks tidak boleh hilang saat toggle dimatikan. Cek sebelum push: tidak ada teks Jepang tanpa baris bacaan di halaman maupun PDF.
 
 - Jangan unggah model suara asli (file `.pth` atau `.index`) ke repo ini. Repo ini publik.
 

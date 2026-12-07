@@ -1,10 +1,10 @@
-"""Mesin suara standar kelas (Mandarin dan Inggris). Tidak memakai suara Erika/Nabila lagi.
+"""Mesin suara standar kelas (Mandarin, Inggris, dan Listening Jepang). Tidak memakai suara Erika/Nabila lagi.
 
 Pasang (sekali per sesi):
   pip install --break-system-packages kokoro-onnx sherpa-onnx soundfile scipy
   # Mandarin: Kokoro v1.1-zh (jauh lebih natural daripada Kokoro v1.0 untuk Mandarin)
   curl -sL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_1.tar.bz2 | tar xj -C /tmp/tts
-  # Inggris: Kokoro v1.0 (af_heart, am_adam)
+  # Inggris dan Jepang: Kokoro v1.0 (af_heart, am_adam; jf_alpha, jm_kumo). Jepang butuh: pip install --break-system-packages "misaki[ja]"
   curl -sL -o /tmp/tts/kokoro-v1.0.int8.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx
   curl -sL -o /tmp/tts/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
 
@@ -13,6 +13,7 @@ Pakai:
   zh("你好！我叫小红。", sid=ZH_WANITA)  -> numpy float32 pada ZH_SR
   en_kalimat("My name is Anna.")          -> numpy float32 pada EN_SR (af_heart)
   en_kata("country")                      -> satu kata Inggris yang jelas (lihat catatan)
+  ja("こんにちは。わたしはアリです。")        -> Listening Jepang, Kokoro jf_alpha (penutur kedua: voice=JA_PRIA)
 """
 import os
 import numpy as np
@@ -48,6 +49,22 @@ def _en_engine():
 
 
 ZH_SR = 24000
+JA_WANITA, JA_PRIA = "jf_alpha", "jm_kumo"   # narator/penutur wanita, penutur pria (Kokoro v1.0)
+_ja_g2p = None
+
+
+def ja(text, voice=JA_WANITA, speed=1.0):
+    """Jepang (Listening). JANGAN kirim teks mentah ke Kokoro (espeak membaca Jepang seperti bahasa Inggris, hasilnya kacau):
+    teks diubah dulu ke fonem lewat misaki (OpenJTalk) lalu is_phonemes=True. Teks boleh kanji+kana; beri tanda baca (、。？) supaya jeda natural.
+    Uji dengan ASR SenseVoice (bahasa ja): teks hasil ASR harus cocok dengan transkrip."""
+    global _ja_g2p
+    if _ja_g2p is None:
+        from misaki import ja as _mj
+        _ja_g2p = _mj.JAG2P()
+    r = _ja_g2p(text)
+    ps = r[0] if isinstance(r, tuple) else r
+    a, _ = _en_engine().create(ps, voice=voice, lang="ja", is_phonemes=True, speed=speed)
+    return np.asarray(a, dtype=np.float32)
 
 
 def zh(text, sid=ZH_GURU, speed=1.0):
