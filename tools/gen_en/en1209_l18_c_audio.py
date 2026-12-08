@@ -9,7 +9,7 @@ VOICE = {'f': 'af_heart', 'm': 'am_adam'}
 def audio():
     for c in CLIPS:
         p = []
-        for sp, t, _ in c['lines']: p += [E(t, VOICE[sp]), sil(0.6)]
+        for sp, t, _ in c['lines']: p += [E(t, VOICE[sp]), sil(1.0 if c['id'] == 'c3' else 0.6)]
         save(p[:-1], OUT + 'l18-en-%s.mp3' % c['id'])
 def check():
     bad = 0

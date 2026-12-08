@@ -126,14 +126,14 @@ CLIPS.append(dict(id='c4', topic='Iklan radio untuk tur jalan kaki',
   ["Soal tujuan iklan: tanyakan masalah apa yang diselesaikan (crowded beaches).", "off the beaten track = di luar jalur wisata yang lazim."])))
 
 CLIPS.append(dict(id='c5', topic='Pesan dari agen perjalanan',
- lines=[('m', "Hello, Mr Evans. The airline has cancelled your morning flight, but we have found a seat on the afternoon one. Please confirm by noon, or we will release it.",
-         "Halo, Pak Evans. Maskapai telah membatalkan penerbangan pagi Anda, tetapi kami menemukan kursi di penerbangan sore. Mohon konfirmasi sebelum tengah hari, atau kami akan melepasnya.")],
+ lines=[('m', "Hello, Mr Evans. The airline has cancelled your morning flight, but we have found a seat on the afternoon one. Please confirm by noon, or we will release it for someone else.",
+         "Halo, Pak Evans. Maskapai telah membatalkan penerbangan pagi Anda, tetapi kami menemukan kursi di penerbangan sore. Mohon konfirmasi sebelum tengah hari, atau kami akan melepasnya untuk orang lain.")],
  q=Q("What will happen if Mr Evans does not confirm by noon?", 'tersurat: konsekuensi',
   "The seat will be given up.",
   [("The morning flight will be restored.", "Penerbangan pagi dibatalkan oleh maskapai. Contoh: “The flight was restored after the storm.” = Penerbangan dipulihkan setelah badai."),
    ("He will receive a full refund automatically.", "Pengembalian uang tidak disebut. Contoh: “You will receive a full refund.” = Anda akan menerima pengembalian penuh."),
    ("The agency will call him again at noon.", "Tidak ada janji menelepon lagi. Contoh: “We will call you again at noon.” = Kami akan menelepon Anda lagi pukul dua belas.")],
-  "“Please confirm by noon, or we will have to release it.” = jika tidak dikonfirmasi sebelum tengah hari, kursi itu dilepas (diberikan kepada orang lain).",
+  "“Please confirm by noon, or we will release it for someone else.” = jika tidak dikonfirmasi sebelum tengah hari, kursi itu dilepas (diberikan kepada orang lain).",
   [("Confirm by Friday or we’ll release the room.", "Konfirmasi sebelum Jumat atau kami lepaskan kamarnya."), ("The seat will go to another passenger.", "Kursi itu akan diberikan ke penumpang lain.")],
   ["release (a booking/seat) = melepas pesanan agar dipakai orang lain.", "by noon = paling lambat tengah hari; or = kalau tidak."])))
 
