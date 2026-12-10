@@ -55,7 +55,7 @@ with sync_playwright() as p:
         # tulisan + salin
         tas = pg.query_selector_all('textarea.wr')
         for ta in tas:
-            ta.evaluate('e=>{e.value="我喜欢唱歌，也喜欢听歌。我会写汉字。我有一只狗，它真好玩儿。我朋友也都喜欢狗。你喜欢猫吗？";e.dispatchEvent(new Event("input"))}')
+            ta.evaluate('e=>{e.value="我早上六点半起床。我坐火车去上班。中午我在公司吃午饭。现在我正在做饭，你可以来吃饭吗？";e.dispatchEvent(new Event("input"))}')
         if tas:
             pg.evaluate("[...document.querySelectorAll('button')].filter(b=>/Salin/.test(b.textContent)).forEach(b=>b.click())")
             pg.wait_for_timeout(200)
