@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocab 21 · Inggris B2 · Artificial Intelligence in Everyday Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; sticky tabs pick a lesson and language; each pack runs audio, quiz, summary, transcript, grammar, vocabulary. */
+:root{
+  --bg:#E8F0FC; --surface:#ffffff; --ink:#14204a; --muted:#56638a;
+  --head:#1C3275; --fill:#1C3275; --on-fill:#ffffff; --gold:#F5A623; --line:#cfdaf0;
+  --good:#17724a; --good-bg:#e0f3e8; --bad:#a8231b; --bad-bg:#fbe6e4; --soft:#f3f7fe; --zebra:#f1f3f7;
+  --f-body:'Noto Sans','Noto Sans SC','Noto Sans JP','Noto Sans CJK SC','Noto Sans CJK JP','Noto Sans CJK TC',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+    --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+    --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+  --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+  --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:1.7rem;line-height:1.2;color:var(--head);text-wrap:balance}
+h2{margin:0;font-size:1.25rem;line-height:1.3;color:var(--head);text-wrap:balance}
+h3{margin:0;font-size:1.05rem;color:var(--head)}
+h4{margin:0;font-size:1rem;color:var(--head)}
+p{margin:0}
+.sub{color:var(--muted)}
+.how{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gl{font-size:.8rem;font-weight:700;color:var(--muted);width:100%}
+.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--head);text-decoration:none;font-weight:500;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current="page"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill);font-weight:700}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pack{display:flex;flex-direction:column;gap:20px}
+.pack[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;gap:16px}
+.card header{display:flex;flex-direction:column;gap:4px}
+audio{width:100%;color-scheme:light dark}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;counter-reset:q}
+.q{counter-increment:q;display:flex;flex-direction:column;gap:10px}
+.qt{font-weight:700;display:flex;gap:10px}
+.qt::before{content:counter(q);flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-size:.85rem;font-weight:700;margin-top:2px}
+.qx{flex:1;min-width:0}
+.opts{display:flex;flex-direction:column;gap:8px;padding-left:2.5rem}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.ot{flex:1;min-width:0}
+.o:hover{border-color:var(--head)}
+.o .L{flex:none;width:1.5rem;height:1.5rem;border-radius:6px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--head);margin-top:1px}
+.q.answered .o{cursor:default}
+.q.answered .o:hover{border-color:var(--line)}
+.o.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.o.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.ex{margin-left:2.5rem;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0;font-size:.93rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.score{font-weight:700;color:var(--head)}
+.btn{font:inherit;font-weight:500;background:transparent;color:var(--head);border:1px solid var(--head);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.btn[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.seg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quizbox{display:flex;flex-direction:column;gap:16px}
+.summary{background:var(--soft);border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0}
+/* stacked foreign text over reading */
+.g{display:inline-block;white-space:nowrap;margin-block:3px;vertical-align:top}
+.c{display:inline-flex;flex-direction:column;align-items:center;padding:0 1px;vertical-align:top}
+.h{font-size:1.28em;line-height:1.3}
+.p{font-size:.6em;line-height:1.15;color:var(--muted);font-weight:500;letter-spacing:.01em}
+.zhq{font-size:1.05rem}
+.o .zhq,.qt.zhq{font-size:1rem}
+.pack.ja-r .pk{display:none}
+.pack:not(.ja-r) .pr{display:none}
+.turns{display:flex;flex-direction:column;gap:10px}
+.turn{display:grid;grid-template-columns:4.6rem 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--soft);border-left:5px solid var(--line)}
+.turn.m{border-left-color:var(--gold)}
+.turn.l{border-left-color:var(--fill)}
+.turn.n .say{color:var(--muted)}
+.who{font-weight:700;color:var(--head);text-align:center}
+.say{line-height:1.45}
+.gp{background:var(--soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.gp .mean{font-weight:500}
+.gp .note{font-size:.92rem;color:var(--muted)}
+.exs{display:flex;flex-direction:column;gap:8px}
+.exl{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--surface);border-radius:8px;border:1px solid var(--line)}
+.exl .gloss{font-size:.9rem;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--fill);color:var(--on-fill);text-align:left;font-weight:700;padding:8px 12px;white-space:nowrap}
+td{padding:6px 12px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+td.w{font-weight:700;font-size:1.02rem;white-space:nowrap}
+td.mn{min-width:9rem}
+.gph{display:block;line-height:1.5}
+.kw{display:flex;flex-direction:column;gap:6px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.kwr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kw .eq{color:var(--muted)}
+.ir{color:var(--muted);font-size:.88em}
+.pill{font-weight:700;color:var(--head)}
+@media (max-width:420px){.turn{grid-template-columns:1fr;gap:4px}.who{text-align:left}.opts,.ex{padding-left:0;margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.chip{display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--fill);color:var(--on-fill);font-size:.85rem;font-weight:700}
+.qa[hidden],.shared[hidden]{display:none}
+.qa{display:flex;flex-direction:column;gap:12px}
+.qb{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.qb:first-of-type{border-top:0;padding-top:0}
+.qline{font-weight:700;font-size:1.05rem;display:flex;gap:10px}
+.qline .qx{flex:1;min-width:0}
+.qn{flex:none;background:var(--fill);color:var(--on-fill);border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:700;height:fit-content;margin-top:3px}
+.res{font-weight:700}
+.res.good{color:var(--good)}.res.bad{color:var(--bad)}
+.blk{display:flex;flex-direction:column;gap:6px}
+.blk ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.pill{font-weight:700;color:var(--head)}
+.shared{display:flex;flex-direction:column;gap:20px}
+
+.nopy .p{display:none}
+.notr .tr{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card h3{margin-top:4px}
+.instr{color:var(--muted);font-size:.93rem}
+.scoreline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+.fillrow input[type=text]{flex:1;min-width:8rem;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+.fillrow input.good{border-color:var(--good);background:var(--good-bg)}
+.fillrow input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.blank{display:inline-block;min-width:3em;border-bottom:2px dotted var(--muted);margin:0 2px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--soft);border:1px dashed var(--line);border-radius:10px}
+.bank span{padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.det summary{cursor:pointer;color:var(--head);font-weight:700;min-height:32px}
+.det ul{margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.prow .top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.prow .pw{font-size:1.15rem;font-weight:700}
+.dl{font-size:.85rem;color:var(--head)}
+.chk{display:flex;flex-direction:column;gap:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;min-height:36px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+textarea.wr{width:100%;min-height:150px;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ck li::before{content:"○ ";color:var(--muted)}
+.ck li.ok::before{content:"✓ ";color:var(--good);font-weight:700}
+.ck li.no::before{content:"✗ ";color:var(--bad);font-weight:700}
+.mdl{background:var(--soft);border-left:4px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0}
+.tw table{min-width:520px}
+.fp{display:flex;flex-direction:column;gap:2px}
+.cn{font-size:.82rem;color:var(--muted)}
+footer.ft{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.fillrow .btn{white-space:nowrap}
+.hanw{font-size:1.3rem}
+.tabs a{cursor:pointer}
+.vcs{display:flex;flex-direction:column;gap:10px}
+.vc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.vh{min-width:4.2rem;font-size:1.15rem;font-weight:700}
+.vb{flex:1;min-width:11rem;display:flex;flex-direction:column;gap:4px}
+.vc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+@media (max-width:480px){.vc2{grid-template-columns:1fr}}
+.sumbar{position:static}
+.rd{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:.95rem}
+.rd .rdr{font-style:italic;color:var(--head,inherit)}
+.rd .rda{color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h1>Vocab 21: Inggris B2 · Artificial Intelligence in Everyday Life</h1>
+    <p class="sub" lang="id">Fase 1, Jumat 11 Desember 2026. 15 kata dan ungkapan tema kecerdasan buatan (AI) dalam kehidupan sehari-hari (sama dengan Listening 22 dan Grammar+Writing 21), pilihan ganda, isian, dan bagian Pronunciation dengan IPA, tekanan kata, dan audio “listen and repeat”.</p>
+    <ol class="how" lang="id"><li>Mulai dari tab Kartu: kata, IPA, arti, dan contoh. Tombol Terjemahan On/Off menyembunyikan terjemahan Indonesia.</li><li>Kerjakan Pilihan ganda dan Isian. Setiap jawaban salah dibahas: kenapa salah, jawaban benar, contoh, dan tip.</li><li>Buka tab Pronunciation: putar audio (tiap baris tabel punya audio sendiri), tirukan, lalu centang daftar periksa. Daftar itu penilaian mandiri, bukan penilaian suara otomatis.</li></ol>
+    <div class="tools"><span class="score" id="sumscore">Skor total 0 dari 0</span><button type="button" class="btn" data-tog="notr" data-l="Terjemahan" aria-pressed="true">Terjemahan: On</button></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Bagian kelas"><div class="grp"></div></nav>
+  <div id="main" style="display:flex;flex-direction:column;gap:20px"></div>
+  <footer class="ft" lang="id">Sumber/acuan: CEFR B2 sampai C1 (Cambridge English Profile, topik technology, work, ethics, dan society), Cambridge Dictionary untuk IPA (aksen Amerika). Audio: Kokoro TTS, suara bawaan af_heart (Inggris Amerika); kata tunggal lewat kalimat pembawa lalu dipotong. Kelas dibuat dengan bantuan Claude.</footer>
+</main>
+<script type="application/json" id="data">{"tabs": [{"id": "kartu", "label": "1 · Kartu", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">15 kata tema “Artificial Intelligence in Everyday Life”<\/h3><p class=\"instr\" lang=\"id\">Tema sama dengan Listening 22 dan Grammar+Writing 21 hari ini. Level B2 ke atas: kosakata AI dan dunia kerja (algorithm, bias, automation, surveillance, transparency, accountable), kolokasi dan frasa kerja (keep pace with, opt out, upskill), dan idiom (double-edged sword, game changer, black box). IPA memakai aksen Amerika.<\/p><div class=\"vcs\"><div class=\"vc\"><div class=\"vh\">algorithm<\/div><div class=\"vb\"><p><b>/ˈæl.ɡə.rɪ.ðəm/<\/b> · <span lang=\"id\">serangkaian aturan atau langkah yang diikuti komputer untuk memecahkan masalah<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">The app’s algorithm decides which videos appear first on your screen.<br><span class=\"ir tr\" lang=\"id\">Algoritma aplikasi itu menentukan video mana yang muncul lebih dulu di layarmu.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">bias<\/div><div class=\"vb\"><p><b>/ˈbaɪ.əs/<\/b> · <span lang=\"id\">kecenderungan berat sebelah yang tidak adil terhadap kelompok atau hal tertentu<\/span> <span class=\"ir\" lang=\"id\">(noun / verb)<\/span><\/p><p class=\"exl2\">The audit revealed a bias against applicants from poorer neighbourhoods.<br><span class=\"ir tr\" lang=\"id\">Audit itu mengungkap bias terhadap pemohon dari lingkungan yang lebih miskin.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">automation<\/div><div class=\"vb\"><p><b>/ˌɔː.t̬əˈmeɪ.ʃən/<\/b> · <span lang=\"id\">penggunaan mesin atau perangkat lunak untuk mengerjakan tugas tanpa tenaga manusia<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Automation has removed many routine jobs from the factory floor.<br><span class=\"ir tr\" lang=\"id\">Otomatisasi telah menghilangkan banyak pekerjaan rutin dari lantai pabrik.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">redundant<\/div><div class=\"vb\"><p><b>/rɪˈdʌn.dənt/<\/b> · <span lang=\"id\">diberhentikan karena pekerjaannya tidak lagi diperlukan (BrE); berlebihan<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">Two hundred workers were made redundant when the call centre closed.<br><span class=\"ir tr\" lang=\"id\">Dua ratus pekerja diberhentikan ketika pusat panggilan itu ditutup.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">upskill<\/div><div class=\"vb\"><p><b>/ʌpˈskɪl/<\/b> · <span lang=\"id\">meningkatkan keterampilan seseorang agar bisa mengerjakan tugas yang lebih maju<\/span> <span class=\"ir\" lang=\"id\">(verb)<\/span><\/p><p class=\"exl2\">The firm pays for staff to upskill in data analysis every year.<br><span class=\"ir tr\" lang=\"id\">Perusahaan itu membiayai staf untuk meningkatkan keterampilan analisis data setiap tahun.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">surveillance<\/div><div class=\"vb\"><p><b>/sɚˈveɪ.ləns/<\/b> · <span lang=\"id\">pengawasan ketat terhadap orang atau tempat, biasanya dengan kamera atau data<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Facial recognition makes mass surveillance cheaper than ever before.<br><span class=\"ir tr\" lang=\"id\">Pengenalan wajah membuat pengawasan massal lebih murah daripada sebelumnya.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">transparency<\/div><div class=\"vb\"><p><b>/trænˈsper.ən.si/<\/b> · <span lang=\"id\">keterbukaan; kemudahan bagi orang lain untuk melihat bagaimana keputusan dibuat<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Campaigners are demanding greater transparency about how the software makes decisions.<br><span class=\"ir tr\" lang=\"id\">Para pegiat menuntut transparansi yang lebih besar tentang bagaimana perangkat lunak itu mengambil keputusan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">accountable<\/div><div class=\"vb\"><p><b>/əˈkaʊn.t̬ə.bəl/<\/b> · <span lang=\"id\">bertanggung jawab dan dapat dimintai pertanggungjawaban<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">Developers should be held accountable for the harm their systems cause.<br><span class=\"ir tr\" lang=\"id\">Pengembang harus dimintai pertanggungjawaban atas kerugian yang ditimbulkan sistemnya.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">augment<\/div><div class=\"vb\"><p><b>/ɔːɡˈment/<\/b> · <span lang=\"id\">menambah atau memperkuat sesuatu yang sudah ada<\/span> <span class=\"ir\" lang=\"id\">(verb)<\/span><\/p><p class=\"exl2\">The hospital uses software to augment, not replace, the radiologists’ judgement.<br><span class=\"ir tr\" lang=\"id\">Rumah sakit itu memakai perangkat lunak untuk memperkuat, bukan menggantikan, penilaian ahli radiologi.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">oversight<\/div><div class=\"vb\"><p><b>/ˈoʊ.vɚ.saɪt/<\/b> · <span lang=\"id\">pengawasan atau supervisi; juga kekeliruan karena lupa memperhatikan<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Without proper human oversight, an automated system can repeat the same mistake thousands of times.<br><span class=\"ir tr\" lang=\"id\">Tanpa pengawasan manusia yang memadai, sistem otomatis dapat mengulang kesalahan yang sama ribuan kali.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">black box<\/div><div class=\"vb\"><p><b>/ˌblæk ˈbɑːks/<\/b> · <span lang=\"id\">sistem yang masukan dan keluarannya terlihat, tetapi cara kerjanya tidak dapat dipahami<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Many deep-learning models are a black box: even their designers cannot fully explain their answers.<br><span class=\"ir tr\" lang=\"id\">Banyak model pembelajaran mendalam adalah kotak hitam: bahkan perancangnya tak sepenuhnya bisa menjelaskan jawabannya.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">opt out<\/div><div class=\"vb\"><p><b>/ˌɑːpt ˈaʊt/<\/b> · <span lang=\"id\">memilih untuk tidak ikut serta dalam suatu program atau pengumpulan data<\/span> <span class=\"ir\" lang=\"id\">(phrasal verb)<\/span><\/p><p class=\"exl2\">You can opt out of personalised advertising in the privacy settings.<br><span class=\"ir tr\" lang=\"id\">Kamu dapat memilih keluar dari iklan yang dipersonalisasi di pengaturan privasi.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">double-edged sword<\/div><div class=\"vb\"><p><b>/ˌdʌb.əl.edʒd ˈsɔːrd/<\/b> · <span lang=\"id\">sesuatu yang membawa manfaat sekaligus bahaya<\/span> <span class=\"ir\" lang=\"id\">(idiom)<\/span><\/p><p class=\"exl2\">Social media is a double-edged sword: it connects people but also spreads rumours.<br><span class=\"ir tr\" lang=\"id\">Media sosial adalah pedang bermata dua: menghubungkan orang tetapi juga menyebarkan desas-desus.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">game changer<\/div><div class=\"vb\"><p><b>/ˈɡeɪm ˌtʃeɪn.dʒɚ/<\/b> · <span lang=\"id\">sesuatu yang mengubah situasi secara mendasar<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Instant translation could be a game changer for small exporters.<br><span class=\"ir tr\" lang=\"id\">Terjemahan seketika dapat menjadi pengubah permainan bagi eksportir kecil.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">keep pace with<\/div><div class=\"vb\"><p><b>/kiːp peɪs wɪð/<\/b> · <span lang=\"id\">bergerak atau berkembang secepat sesuatu yang lain<\/span> <span class=\"ir\" lang=\"id\">(collocation)<\/span><\/p><p class=\"exl2\">Schools struggle to keep pace with the speed of technological change.<br><span class=\"ir tr\" lang=\"id\">Sekolah kesulitan mengimbangi cepatnya perubahan teknologi.<\/span><\/p><\/div><\/div><\/div>"}, {"t": "html", "html": "<h3 lang=\"id\">Formal dan sehari-hari<\/h3><div class=\"vcs\"><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>Employers are obliged to ensure human oversight of automated decision-making.<br><span class=\"ir tr\" lang=\"id\">Resmi: Pemberi kerja wajib memastikan pengawasan manusia atas pengambilan keputusan otomatis.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>Companies have to make sure a real person checks what the computer decides.<br><span class=\"ir tr\" lang=\"id\">Santai: Perusahaan harus memastikan ada orang sungguhan yang mengecek apa yang diputuskan komputer.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>Individuals should be entitled to opt out of data collection.<br><span class=\"ir tr\" lang=\"id\">Resmi: Individu seharusnya berhak memilih keluar dari pengumpulan data.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>People should be able to say “no thanks” to having their data tracked.<br><span class=\"ir tr\" lang=\"id\">Santai: Orang seharusnya bisa bilang “tidak, terima kasih” pada pelacakan data mereka.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>Automation is anticipated to render a number of clerical positions redundant.<br><span class=\"ir tr\" lang=\"id\">Resmi: Otomatisasi diperkirakan akan membuat sejumlah posisi administrasi tidak lagi diperlukan.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>A lot of office jobs are going to disappear because of machines.<br><span class=\"ir tr\" lang=\"id\">Santai: Banyak pekerjaan kantor akan hilang gara-gara mesin.<\/span><\/p><\/div><\/div>"}]}, {"id": "pilihan", "label": "2 · Pilihan ganda", "blocks": [{"t": "mcq", "title": "Pilihan ganda: kosakata B2", "instr": "Pilih satu jawaban. Pembahasan muncul setelah menjawab.", "qs": [{"q": "Which situation is the clearest example of algorithmic bias?", "opts": ["A navigation app suggests a longer road because of roadworks.", "A spell-checker corrects a typing error.", "A hiring program consistently ranks women lower because it was trained on past data from mostly male employees.", "A phone battery runs out after eight hours."], "ans": 2, "why": ["Itu keputusan wajar berdasarkan kondisi jalan, bukan bias. Contoh: “a detour” = jalan memutar.", "Itu fungsi teknis biasa. Contoh: “autocorrect” = koreksi otomatis.", "Benar. Bias algoritmik = sistem memperlakukan kelompok tertentu tidak adil karena data atau desainnya. Contoh: “The tool showed bias against older applicants.” = Alat itu menunjukkan bias terhadap pelamar yang lebih tua.", "Itu masalah perangkat keras. Contoh: “a flat battery” = baterai habis."], "tip": "bias = kecenderungan tidak adil; biased = berat sebelah (adjektiva)."}, {"q": "“Automation has changed the factory.” What does automation mean here?", "opts": ["using machines or software to do tasks without people", "building a new factory", "training workers to drive vehicles", "selling goods through the internet"], "ans": 0, "why": ["Benar. automation = penggunaan mesin atau perangkat lunak untuk mengerjakan tugas tanpa tenaga manusia. Contoh: “the automation of payroll” = otomatisasi penggajian.", "Membangun pabrik adalah konstruksi, bukan otomatisasi. Contoh: “construction of a plant” = pembangunan pabrik.", "Itu pelatihan, bukan otomatisasi. Contoh: “driver training” = pelatihan mengemudi.", "Itu perdagangan daring. Contoh: “e-commerce” = perdagangan elektronik."], "tip": "automate (verb) → automation (noun) → automatic (adj)."}, {"q": "“Three hundred employees were made redundant.” (British English) What happened to them?", "opts": ["They were promoted.", "They moved to another country.", "They were asked to work extra hours.", "They lost their jobs because the company no longer needed them."], "ans": 3, "why": ["Promosi adalah kenaikan jabatan. Contoh: “She was promoted to manager.” = Ia dipromosikan menjadi manajer.", "Pindah negara tidak tersirat. Contoh: “relocate” = pindah lokasi kerja.", "Lembur tidak disebut. Contoh: “work overtime” = bekerja lembur.", "Benar. be made redundant = diberhentikan karena posisinya tak lagi dibutuhkan (bukan karena kesalahan pribadi). Contoh: “He was made redundant in March.” = Ia diberhentikan pada Maret."], "tip": "redundant (BrE) ≠ fired. fired = dipecat karena kesalahan; redundant = posisi dihapus."}, {"q": "Which sentence uses “upskill” correctly?", "opts": ["The company will upskill its drivers by selling their old trucks.", "The company will upskill its staff by paying for evening courses in data analysis.", "The company will upskill the building by painting it.", "The company will upskill customers by raising prices."], "ans": 1, "why": ["Menjual truk tidak meningkatkan keterampilan. Contoh: “sell old equipment” = menjual peralatan lama.", "Benar. upskill = meningkatkan keterampilan orang. Contoh: “Workers need to upskill to stay employable.” = Pekerja perlu meningkatkan keterampilan agar tetap laku di pasar kerja.", "upskill hanya untuk orang, bukan benda. Contoh: “renovate the building” = merenovasi gedung.", "Menaikkan harga tidak berkaitan. Contoh: “raise prices” = menaikkan harga."], "tip": "upskill = tambah keterampilan; reskill = belajar keterampilan baru untuk peran berbeda."}, {"q": "Which of these is an example of surveillance?", "opts": ["A shop owner greets customers at the door.", "A teacher marks homework.", "Cameras in a city centre record people’s movements all day.", "A tourist asks for directions."], "ans": 2, "why": ["Menyapa pelanggan bukan pengawasan. Contoh: “a warm welcome” = sambutan hangat.", "Menilai PR adalah penilaian. Contoh: “marking” = penilaian tugas (BrE).", "Benar. surveillance = pengawasan ketat, biasanya dengan kamera atau data. Contoh: “The park is under CCTV surveillance.” = Taman itu diawasi CCTV.", "Bertanya arah adalah komunikasi biasa. Contoh: “ask for directions” = bertanya arah."], "tip": "under surveillance = sedang diawasi; keep someone under surveillance = mengawasi seseorang."}, {"q": "Campaigners demand greater transparency from technology companies. This means they want companies to…", "opts": ["make their buildings from glass", "lower their prices", "stop selling products abroad", "be open about how their systems work and decide"], "ans": 3, "why": ["Transparan secara harfiah = bening, tetapi di sini maknanya kiasan. Contoh: “a transparent window” = jendela bening.", "Harga bukan soal transparansi. Contoh: “price cut” = pemotongan harga.", "Tidak ada kaitan dengan ekspor. Contoh: “export ban” = larangan ekspor.", "Benar. transparency = keterbukaan: orang dapat melihat bagaimana keputusan dibuat. Contoh: “The council promised full transparency over the budget.” = Dewan berjanji transparansi penuh atas anggaran."], "tip": "transparent (adj) → transparency (noun); lawan: opacity, secrecy."}, {"q": "Who should be held ____ when a self-driving car causes an accident?", "opts": ["accountable", "accounted", "accountant", "accounting"], "ans": 0, "why": ["Benar. be held accountable (for) = dimintai pertanggungjawaban. Contoh: “Leaders must be held accountable for their decisions.” = Pemimpin harus dimintai pertanggungjawaban atas keputusannya.", "accounted dipakai dalam “be accounted for” (terhitung). Contoh: “All passengers were accounted for.” = Semua penumpang terhitung.", "accountant = akuntan (orang). Contoh: “My accountant filed the tax form.” = Akuntan saya mengisi formulir pajak.", "accounting = akuntansi. Contoh: “She studies accounting.” = Ia belajar akuntansi."], "tip": "accountable (adj) – accountability (noun) – account for (phrasal verb)."}, {"q": "Doctors say the software should ____ their judgement, not replace it.", "opts": ["argue", "augment", "adjust", "abandon"], "ans": 1, "why": ["argue = berdebat. Contoh: “They argue about money.” = Mereka berdebat soal uang.", "Benar. augment = menambah atau memperkuat. Contoh: “Glasses augment poor eyesight.” = Kacamata memperkuat penglihatan yang lemah.", "adjust = menyesuaikan. Contoh: “Adjust the volume.” = Atur volumenya.", "abandon = meninggalkan. Contoh: “abandon the plan” = membatalkan rencana. Maknanya kebalikan dari memperkuat."], "tip": "augment ≈ enhance, supplement; kata benda: augmentation."}, {"q": "“Without human oversight, the system could repeat the same mistake.” Here, oversight means…", "opts": ["a new kind of software", "a mistake caused by forgetting something", "a very high place with a good view", "a careful look from a person who checks what happens"], "ans": 3, "why": ["Bukan nama perangkat lunak. Contoh: “a new app” = aplikasi baru.", "Itu arti lain dari oversight (kelalaian). Dalam kalimat ini, konteksnya pengawasan. Contoh: “It was an oversight on my part.” = Itu kelalaian saya.", "Bukan tempat tinggi. Contoh: “a viewpoint” = tempat pemandangan.", "Benar. oversight (di sini) = pengawasan oleh orang yang memeriksa proses. Contoh: “The agency provides oversight of banks.” = Lembaga itu mengawasi bank."], "tip": "oversight punya dua arti: pengawasan dan kelalaian. Lihat konteks."}, {"q": "Users can ____ of data collection by changing a setting.", "opts": ["opt up", "opt on", "opt out", "opt down"], "ans": 2, "why": ["opt up tidak ada artinya. Contoh: “speed up” = mempercepat.", "opt on bukan frasa baku. Contoh: “opt in” adalah lawan opt out.", "Benar. opt out (of) = memilih tidak ikut serta. Contoh: “You can opt out of the newsletter.” = Kamu bisa berhenti dari buletin itu.", "opt down tidak ada artinya. Contoh: “calm down” = menenangkan diri."], "tip": "opt in = memilih ikut; opt out = memilih keluar. Pola: opt out OF something."}, {"q": "“Social media is a double-edged sword.” What does the speaker mean?", "opts": ["Social media has both benefits and harmful effects.", "Social media is extremely dangerous and should be banned.", "Social media is sharp and difficult to use.", "Social media is only good for young people."], "ans": 0, "why": ["Benar. a double-edged sword = sesuatu yang memberi manfaat sekaligus bahaya. Contoh: “Fame is a double-edged sword.” = Ketenaran adalah pedang bermata dua.", "Terlalu ekstrem; idiom ini tidak berarti semata-mata berbahaya. Contoh: “a total ban” = larangan total.", "Idiom ini kiasan, bukan fisik. Contoh: “a sharp knife” = pisau tajam.", "Tidak ada kaitan dengan usia. Contoh: “for young people” = untuk anak muda."], "tip": "Sinonim: it cuts both ways; it has pros and cons."}]}]}, {"id": "isian", "label": "3 · Isian", "blocks": [{"t": "fill", "title": "Isian", "instr": "Ketik jawaban lalu tekan Periksa. Huruf besar/kecil tidak berpengaruh. Soal bertanda kata dalam huruf kapital adalah word formation: ubah bentuk kata itu.", "qs": [{"q": "The invention of the smartphone was a real game ____ for the industry.", "ans": ["changer"], "show": "<b>changer<\/b>", "e": "a game changer = sesuatu yang mengubah situasi secara mendasar. Contoh: “Electric cars are a game changer.” = Mobil listrik adalah pengubah permainan.", "hint": "satu kata", "tip": "game CHANGER."}, {"q": "Schools struggle to keep ____ with the speed of technological change.", "ans": ["pace"], "show": "<b>pace<\/b> (keep pace with)", "e": "keep pace with = mengimbangi. Contoh: “Wages have not kept pace with prices.” = Upah tidak mengimbangi harga.", "hint": "satu kata", "tip": "keep PACE with."}, {"q": "Nobody can explain how the model decides; it is a black ____ .", "ans": ["box"], "show": "<b>box<\/b>", "e": "black box = sistem yang cara kerjanya tak terlihat. Contoh: “The algorithm is a black box.” = Algoritma itu kotak hitam.", "hint": "satu kata", "tip": "black BOX."}, {"q": "Campaigners are asking for full ____ about how personal data is used. (TRANSPARENT)", "ans": ["transparency"], "show": "<b>transparency<\/b>", "e": "Perlu noun: transparent → transparency. Contoh: “the clarity of the rules” = kejelasan aturan.", "hint": "word formation", "tip": "-ent → -ency: efficient → efficiency."}, {"q": "When the call centre closed, two hundred staff were made ____ . (BrE)", "ans": ["redundant"], "show": "<b>redundant<\/b>", "e": "be made redundant = diberhentikan karena posisi tak diperlukan lagi. Contoh: “He was made redundant after ten years.” = Ia diberhentikan setelah sepuluh tahun.", "hint": "satu kata", "tip": "made redundant."}, {"q": "Researchers found that the software was ____ against older applicants. (BIAS)", "ans": ["biased"], "show": "<b>biased<\/b>", "e": "Perlu adjektiva setelah was: bias → biased (be biased against). Contoh: “a biased referee” = wasit yang berat sebelah.", "hint": "word formation", "tip": "biased against / biased towards."}, {"q": "Developers should be held ____ for the harm their systems cause. (ACCOUNT)", "ans": ["accountable"], "show": "<b>accountable<\/b>", "e": "be held accountable for = dimintai pertanggungjawaban. Contoh: “Banks must be held accountable.” = Bank harus dimintai pertanggungjawaban.", "hint": "word formation", "tip": "account → accountable."}, {"q": "You can ____ out of personalised advertising in the privacy settings.", "ans": ["opt"], "show": "<b>opt<\/b> (opt out)", "e": "opt out (of) = memilih keluar. Contoh: “They opted out of the scheme.” = Mereka memilih keluar dari skema itu.", "hint": "satu kata", "tip": "OPT out."}, {"q": "Many adults take evening courses to ____ and stay employable. (improve their skills)", "ans": ["upskill", "reskill"], "show": "<b>upskill<\/b> (juga: reskill)", "e": "upskill = meningkatkan keterampilan. Contoh: “We offer free courses to help staff upskill.” = Kami menawarkan kursus gratis untuk membantu staf meningkatkan keterampilan.", "hint": "satu kata", "tip": "upskill / reskill."}, {"q": "AI is a double-edged ____ : it saves time but also raises privacy concerns.", "ans": ["sword"], "show": "<b>sword<\/b>", "e": "a double-edged sword = manfaat sekaligus risiko. Contoh: “Technology is a double-edged sword.” = Teknologi adalah pedang bermata dua.", "hint": "satu kata", "tip": "double-edged SWORD (w tak dibunyikan)."}]}]}, {"id": "lafal", "label": "4 · Pronunciation", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">Bunyi dan tekanan yang perlu dijaga<\/h3><p class=\"instr\" lang=\"id\">Tiap baris punya audio contoh cara ngomongnya: dengarkan, lalu tirukan saat jeda.<\/p><div class=\"tw\"><table><thead><tr><th>Fitur<\/th><th>Contoh hari ini<\/th><th>Catatan<\/th><\/tr><\/thead><tbody><tr><td>Tekanan kata pada kata panjang (word stress)<\/td><td>ALgorithm, auTOmation → autoMAtion, transPARency, acCOUNTable, surVEILlance<\/td><td lang=\"id\">Satu suku kata paling kuat. Akhiran -tion, -ency, dan -ance menggeser tekanan ke suku sebelum akhiran: autoMAtion, transPARency. Pada algorithm, tekanan tetap di awal.<br><audio controls preload=\"metadata\" src=\"audio/vocab-21-fitur1.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Bunyi /ð/ (th bergetar)<\/td><td>algorithm, with — then vs den<\/td><td lang=\"id\">/ð/: ujung lidah di antara gigi, pita suara bergetar. Jangan ganti dengan /d/ (den) atau /z/. Rasakan getar di tenggorokan.<br><audio controls preload=\"metadata\" src=\"audio/vocab-21-fitur2.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Bunyi /v/ dan /w/<\/td><td>surveillance, oversight — veil vs wail<\/td><td lang=\"id\">/v/: gigi atas menyentuh bibir bawah dan bergetar. /w/: bibir membulat tanpa menyentuh gigi. Penutur Indonesia sering mengucapkan /v/ seperti /f/ atau /w/.<br><audio controls preload=\"metadata\" src=\"audio/vocab-21-fitur3.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Vokal /æ/ dan /e/<\/td><td>algorithm, transparency, black box — bad vs bed<\/td><td lang=\"id\">/æ/ lebih terbuka daripada /e/: rahang turun, bibir agak melebar. Black, bad, dan trans- pada transparency memakai /æ/; bed dan -par- pada transparency (/sper/) memakai bunyi /e/.<br><audio controls preload=\"metadata\" src=\"audio/vocab-21-fitur4.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Akhiran lemah (-ance, -ency, -ant)<\/td><td>surveillance /-ləns/, transparency /-ən.si/, redundant /-dənt/<\/td><td lang=\"id\">Suku kata akhir tidak ditekan: pendek, lemah, dan sering memakai schwa /ə/. Jangan menekankan -lance, -cy, atau -dant.<br><audio controls preload=\"metadata\" src=\"audio/vocab-21-fitur5.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Tekanan pada kata majemuk (compound)<\/td><td>BLACK box, OVERsight, GAME changer<\/td><td lang=\"id\">Pada kata majemuk benda, tekanan utama biasanya di bagian pertama: BLACK box, OVERsight, GAME changer. Bandingkan kata kerja overSEE.<br><audio controls preload=\"metadata\" src=\"audio/vocab-21-fitur6.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Konsonan akhir /s/ dan /z/<\/td><td>bias /ˈbaɪ.əs/ — price vs prize<\/td><td lang=\"id\">/s/ tanpa getar, /z/ dengan getar. Bias berakhir /s/ (tajam). Letakkan jari di tenggorokan: pada prize ada getar, pada price tidak.<br><audio controls preload=\"metadata\" src=\"audio/vocab-21-fitur7.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Bentuk lemah pada frasa (weak forms)<\/td><td>keep PACE with, opt OUT, double-edged SWORD<\/td><td lang=\"id\">Kata fungsi (with, a, of) diucapkan lemah dan cepat; yang kuat adalah kata isi (pace, out, sword). With = /wɪð/ dengan /ð/ bergetar.<br><audio controls preload=\"metadata\" src=\"audio/vocab-21-fitur8.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><\/tbody><\/table><\/div><p class=\"instr\" lang=\"id\">Pasangan yang sering tertukar hari ini: then/den, veil/wail, bad/bed, price/prize. Latihan ada di bawah.<\/p>"}, {"t": "pron", "title": "Listen and repeat: 15 kata", "instr": "Setiap audio: kata, jeda 2 detik, kata lagi, jeda 2 detik. Tirukan keras-keras.", "items": [{"w": "Semua kata berurutan", "m": "listen and repeat penuh", "n": "Satu file: tiap kata diikuti jeda untuk menirukan.", "a": "audio/vocab-21-semua.mp3"}, {"w": "<b>algorithm<\/b> /ˈæl.ɡə.rɪ.ðəm/", "m": "serangkaian aturan atau langkah yang diikuti komputer untuk memecahkan masalah", "rd": [["algorithm", "/ˈæl.ɡə.rɪ.ðəm/", "serangkaian aturan atau langkah yang diikuti komputer untuk memecahkan masalah"]], "n": "AL-go-rith-m: tekanan di suku pertama. Bunyi “th” di tengah adalah /ð/ (bergetar), bukan /θ/ atau /d/.", "a": "audio/vocab-21-w01.mp3"}, {"w": "<b>bias<\/b> /ˈbaɪ.əs/", "m": "kecenderungan berat sebelah yang tidak adil terhadap kelompok atau hal tertentu", "rd": [["bias", "/ˈbaɪ.əs/", "kecenderungan berat sebelah yang tidak adil terhadap kelompok atau hal tertentu"]], "n": "BI-as: dua suku kata, tekanan di BI (/baɪ/ seperti buy). Akhir /s/ tajam, bukan /z/.", "a": "audio/vocab-21-w02.mp3"}, {"w": "<b>automation<\/b> /ˌɔː.t̬əˈmeɪ.ʃən/", "m": "penggunaan mesin atau perangkat lunak untuk mengerjakan tugas tanpa tenaga manusia", "rd": [["automation", "/ˌɔː.t̬əˈmeɪ.ʃən/", "penggunaan mesin atau perangkat lunak untuk mengerjakan tugas tanpa tenaga manusia"]], "n": "au-to-MA-tion: tekanan di MA (sebelum -tion). -tion = /ʃən/ lemah. Suku pertama punya tekanan sekunder.", "a": "audio/vocab-21-w03.mp3"}, {"w": "<b>redundant<\/b> /rɪˈdʌn.dənt/", "m": "diberhentikan karena pekerjaannya tidak lagi diperlukan (BrE); berlebihan", "rd": [["redundant", "/rɪˈdʌn.dənt/", "diberhentikan karena pekerjaannya tidak lagi diperlukan (BrE); berlebihan"]], "n": "re-DUN-dant: tekanan di DUN; suku pertama /rɪ/ lemah; akhir /dənt/ pendek.", "a": "audio/vocab-21-w04.mp3"}, {"w": "<b>upskill<\/b> /ʌpˈskɪl/", "m": "meningkatkan keterampilan seseorang agar bisa mengerjakan tugas yang lebih maju", "rd": [["upskill", "/ʌpˈskɪl/", "meningkatkan keterampilan seseorang agar bisa mengerjakan tugas yang lebih maju"]], "n": "up-SKILL: tekanan di SKILL pada kata kerja. Gugus /sk/ diucapkan langsung, tanpa vokal sisipan.", "a": "audio/vocab-21-w05.mp3"}, {"w": "<b>surveillance<\/b> /sɚˈveɪ.ləns/", "m": "pengawasan ketat terhadap orang atau tempat, biasanya dengan kamera atau data", "rd": [["surveillance", "/sɚˈveɪ.ləns/", "pengawasan ketat terhadap orang atau tempat, biasanya dengan kamera atau data"]], "n": "sur-VEIL-lance: tekanan di VEIL (/eɪ/ panjang). /v/ bergetar, bukan /w/. Akhir -ance = /ləns/ lemah.", "a": "audio/vocab-21-w06.mp3"}, {"w": "<b>transparency<\/b> /trænˈsper.ən.si/", "m": "keterbukaan; kemudahan bagi orang lain untuk melihat bagaimana keputusan dibuat", "rd": [["transparency", "/trænˈsper.ən.si/", "keterbukaan; kemudahan bagi orang lain untuk melihat bagaimana keputusan dibuat"]], "n": "trans-PAR-en-cy: tekanan di PAR (/sper/). Gugus /tr/ di awal; akhiran -cy = /si/ lemah.", "a": "audio/vocab-21-w07.mp3"}, {"w": "<b>accountable<\/b> /əˈkaʊn.t̬ə.bəl/", "m": "bertanggung jawab dan dapat dimintai pertanggungjawaban", "rd": [["accountable", "/əˈkaʊn.t̬ə.bəl/", "bertanggung jawab dan dapat dimintai pertanggungjawaban"]], "n": "ac-COUNT-a-ble: tekanan di COUNT (/kaʊnt/ seperti count). Suku terakhir -ble = /bəl/ sangat lemah.", "a": "audio/vocab-21-w08.mp3"}, {"w": "<b>augment<\/b> /ɔːɡˈment/", "m": "menambah atau memperkuat sesuatu yang sudah ada", "rd": [["augment", "/ɔːɡˈment/", "menambah atau memperkuat sesuatu yang sudah ada"]], "n": "aug-MENT (kata kerja): tekanan di MENT. Kata benda augmentation memakai tekanan -TA-.", "a": "audio/vocab-21-w09.mp3"}, {"w": "<b>oversight<\/b> /ˈoʊ.vɚ.saɪt/", "m": "pengawasan atau supervisi; juga kekeliruan karena lupa memperhatikan", "rd": [["oversight", "/ˈoʊ.vɚ.saɪt/", "pengawasan atau supervisi; juga kekeliruan karena lupa memperhatikan"]], "n": "O-ver-sight: tekanan di O- (kata majemuk benda). Bandingkan kata kerja overSEE (tekanan di akhir).", "a": "audio/vocab-21-w10.mp3"}, {"w": "<b>black box<\/b> /ˌblæk ˈbɑːks/", "m": "sistem yang masukan dan keluarannya terlihat, tetapi cara kerjanya tidak dapat dipahami", "rd": [["black box", "/ˌblæk ˈbɑːks/", "sistem yang masukan dan keluarannya terlihat, tetapi cara kerjanya tidak dapat dipahami"]], "n": "BLACK box: sebagai kata benda majemuk, tekanan utama di BLACK; /æ/ pada black terbuka lebar.", "a": "audio/vocab-21-w11.mp3"}, {"w": "<b>opt out<\/b> /ˌɑːpt ˈaʊt/", "m": "memilih untuk tidak ikut serta dalam suatu program atau pengumpulan data", "rd": [["opt out", "/ˌɑːpt ˈaʊt/", "memilih untuk tidak ikut serta dalam suatu program atau pengumpulan data"]], "n": "opt OUT: tekanan di OUT; /pt/ di opt diucapkan jelas, dilanjutkan ke /aʊt/ tanpa jeda.", "a": "audio/vocab-21-w12.mp3"}, {"w": "<b>double-edged sword<\/b> /ˌdʌb.əl.edʒd ˈsɔːrd/", "m": "sesuatu yang membawa manfaat sekaligus bahaya", "rd": [["double-edged sword", "/ˌdʌb.əl.edʒd ˈsɔːrd/", "sesuatu yang membawa manfaat sekaligus bahaya"]], "n": "DOUBLE-edged SWORD: dua tekanan. “w” pada sword tidak dibunyikan: /sɔːrd/.", "a": "audio/vocab-21-w13.mp3"}, {"w": "<b>game changer<\/b> /ˈɡeɪm ˌtʃeɪn.dʒɚ/", "m": "sesuatu yang mengubah situasi secara mendasar", "rd": [["game changer", "/ˈɡeɪm ˌtʃeɪn.dʒɚ/", "sesuatu yang mengubah situasi secara mendasar"]], "n": "GAME changer: tekanan utama di GAME. /dʒ/ pada changer bergetar; “changer” = /ˈtʃeɪn.dʒɚ/.", "a": "audio/vocab-21-w14.mp3"}, {"w": "<b>keep pace with<\/b> /kiːp peɪs wɪð/", "m": "bergerak atau berkembang secepat sesuatu yang lain", "rd": [["keep pace with", "/kiːp peɪs wɪð/", "bergerak atau berkembang secepat sesuatu yang lain"]], "n": "keep PACE with: tekanan di PACE; with lemah /wɪð/ dengan /ð/ bergetar.", "a": "audio/vocab-21-w15.mp3"}]}, {"t": "pron", "title": "Pasangan bunyi dan tekanan", "instr": "Dengarkan perbedaannya, lalu tirukan.", "items": [{"w": "<b>then /ðen/ vs den /den/<\/b>", "m": "lalu vs sarang", "rd": [["then", "/ðen/", "lalu, kemudian"], ["den", "/den/", "sarang; ruang santai"]], "n": "/ð/: ujung lidah di antara gigi dan pita suara bergetar (seperti “th” pada algorithm). /d/: ujung lidah menempel di gusi atas. Penutur Indonesia sering mengganti /ð/ dengan /d/.", "a": "audio/vocab-21-pair1.mp3"}, {"w": "<b>veil /veɪl/ vs wail /weɪl/<\/b>", "m": "kerudung vs ratapan", "rd": [["veil", "/veɪl/", "kerudung, selubung"], ["wail", "/weɪl/", "meratap, merengek"]], "n": "/v/: gigi atas menyentuh bibir bawah (seperti surveillance). /w/: bibir membulat tanpa menyentuh gigi. Jangan ganti /v/ dengan /w/ atau /f/.", "a": "audio/vocab-21-pair2.mp3"}, {"w": "<b>bad /bæd/ vs bed /bed/<\/b>", "m": "buruk vs tempat tidur", "rd": [["bad", "/bæd/", "buruk"], ["bed", "/bed/", "tempat tidur"]], "n": "/æ/ pada bad: mulut terbuka lebar, rahang turun (seperti algorithm, black). /e/ pada bed: mulut lebih sempit dan datar.", "a": "audio/vocab-21-pair3.mp3"}, {"w": "<b>price /praɪs/ vs prize /praɪz/<\/b>", "m": "harga vs hadiah", "rd": [["price", "/praɪs/", "harga"], ["prize", "/praɪz/", "hadiah"]], "n": "Konsonan akhir /s/ tanpa getar vs /z/ dengan getar. Panjang vokal juga sedikit berbeda: sebelum /z/ vokal terdengar lebih panjang. Penting untuk bias /ˈbaɪ.əs/ (berakhir /s/).", "a": "audio/vocab-21-pair4.mp3"}], "check": ["Saya mengucap tekanan automation di -MA- dan transparency di -PAR-.", "Saya membedakan /v/ pada veil dan /w/ pada wail (v: gigi menyentuh bibir bawah).", "Saya membedakan /ð/ pada then (lidah di antara gigi, bergetar) dan /d/ pada den.", "Saya mengucap surveillance dengan tekanan di -VEIL- dan akhir -lance yang lemah.", "Saya membedakan /s/ pada price dan /z/ pada prize (rasakan getar di tenggorokan).", "Saya bisa mengucap seluruh daftar 15 kata tanpa melihat teks."]}, {"t": "mcq", "title": "Pilihan ganda: pronunciation", "instr": "Pilih satu jawaban.", "qs": [{"q": "Where is the main stress in “automation” /ˌɔː.t̬əˈmeɪ.ʃən/?", "opts": ["on the first syllable: AU-to-ma-tion", "on the second syllable: au-TO-ma-tion", "on the third syllable: au-to-MA-tion", "on the last syllable: au-to-ma-TION"], "ans": 2, "why": ["Suku pertama hanya punya tekanan sekunder (ˌ). Contoh: “automatic” = au-to-MAT-ic: tekanan juga di tengah.", "Suku kedua melemah menjadi /t̬ə/. Contoh: “photograph” = PHO-to-graph, tetapi “photography” = pho-TO-gra-phy (pola berbeda).", "Benar. Tekanan jatuh tepat sebelum akhiran -tion: au-to-MA-tion. Contoh: “education” = ed-u-CA-tion.", "Akhiran -tion tidak pernah ditekan. Contoh: “information” = in-for-MA-tion."], "tip": "Kata berakhiran -tion, -sion, -ic, -ity ditekan tepat sebelum akhiran."}, {"q": "Which pair differs mainly in /v/ versus /w/?", "opts": ["bad – bed", "veil – wail", "price – prize", "then – den"], "ans": 1, "why": ["bad – bed berbeda di vokal /æ/ vs /e/. Contoh: “man – men”.", "Benar. veil /veɪl/ memakai gigi dan bibir bawah, wail /weɪl/ memakai bibir bulat. Contoh: “vine – wine”.", "price – prize berbeda di konsonan akhir /s/ vs /z/. Contoh: “face – phase”.", "then – den berbeda di konsonan awal /ð/ vs /d/. Contoh: “they – day”."], "tip": "Letakkan gigi atas di bibir bawah untuk /v/; bulatkan bibir untuk /w/."}, {"q": "How is the final consonant pronounced in “bias” /ˈbaɪ.əs/?", "opts": ["/s/ as in “bus”", "/z/ as in “buzz”", "/ʃ/ as in “bush”", "/tʃ/ as in “beach”"], "ans": 0, "why": ["Benar. Bias berakhir /s/ tanpa getar. Contoh: “focus” /ˈfoʊ.kəs/, “bonus” /ˈboʊ.nəs/.", "/z/ dipakai pada prize atau buzz. Contoh: “raise” /reɪz/. Bias bukan /ˈbaɪ.əz/.", "/ʃ/ muncul pada -tion atau sh. Contoh: “station” /ˈsteɪ.ʃən/.", "/tʃ/ muncul pada ch. Contoh: “teacher” /ˈtiː.tʃɚ/."], "tip": "Akhiran -us/-as pada kata benda sering dibaca /əs/ dengan /s/ tajam."}, {"q": "Which syllable carries the main stress in “accountable” /əˈkaʊn.t̬ə.bəl/?", "opts": ["the first: AC-count-a-ble", "the third: ac-count-A-ble", "the second: ac-COUNT-a-ble", "the last: ac-count-a-BLE"], "ans": 2, "why": ["Suku pertama /ə/ adalah schwa yang lemah. Contoh: “attention” = at-TEN-tion.", "Suku ketiga /t̬ə/ lemah. Contoh: “comfortable” = COM-fort-a-ble.", "Benar. Tekanan mengikuti kata dasar “count”: ac-COUNT-a-ble. Contoh: “account” = ac-COUNT.", "Akhiran -ble sangat lemah /bəl/. Contoh: “possible” = POS-si-ble."], "tip": "Akhiran -able tidak menggeser tekanan; tekanan tetap seperti kata dasarnya."}, {"q": "In the noun “black box”, which part is usually stronger?", "opts": ["black BOX (the second word)", "BLACK box (the first word)", "both words equally, with no difference", "neither word is stressed"], "ans": 1, "why": ["Pola black BOX terdengar seperti frasa biasa (kotak yang berwarna hitam). Contoh: “a black BOX” = kotak hitam sembarang.", "Benar. Kata majemuk benda menekankan bagian pertama: BLACK box, GREENhouse. Contoh: “a BLACKboard” (papan tulis).", "Tekanan sama rata membuat kedua kata terdengar terpisah. Contoh: “a black cat” biasanya ditekan di CAT.", "Setiap frasa punya suku yang ditekan. Contoh: “box” dan “black” keduanya punya vokal jelas."], "tip": "Kata majemuk benda: tekanan di bagian pertama (BLACKbird, HOTdog)."}, {"q": "How is “th” pronounced in “algorithm” /ˈæl.ɡə.rɪ.ðəm/?", "opts": ["/θ/ without a buzz, as in “think”", "/t/ as in “top”", "/d/ as in “dog”", "/ð/ with a buzz, as in “this”"], "ans": 3, "why": ["/θ/ tanpa getar dipakai pada think atau math. Contoh: “thank” /θæŋk/.", "/t/ meletup tanpa getar. Contoh: “tin” /tɪn/ bukan “thin”.", "/d/ menempelkan lidah ke gusi. Contoh: “den” /den/ bukan “then”.", "Benar. Pada algorithm bunyinya /ð/ bergetar, ujung lidah di antara gigi. Contoh: “rhythm” /ˈrɪ.ðəm/ dan “this” /ðɪs/."], "tip": "algorithm dan rhythm berakhir -thm dengan /ð/ bergetar."}]}]}]}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var LET='ABCD';
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var main=document.getElementById('main'),tabsEl=document.getElementById('tabs');
+var totals={}, scores={}, sumEl=document.getElementById('sumscore');
+function updSum(){var a=0,b=0;Object.keys(totals).forEach(function(k){a+=scores[k]||0;b+=totals[k]});sumEl.textContent='Skor total '+a+' dari '+b}
+function norm(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[\s。，、！？,.!?~'’"“”]+/g,'')}
+function mcq(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q+'</span></p>';
+    var os=el('div','opts');os.style.paddingLeft='0';
+    q.opts.forEach(function(o,i){var bt=el('button','o','<span class="L">'+LET[i]+'</span><span class="ot">'+o+'</span>');bt.type='button';os.appendChild(bt)});
+    qb.appendChild(os);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    os.querySelectorAll('.o').forEach(function(bt,i){bt.addEventListener('click',function(){
+      if(done)return;done=true;dn++;
+      var ok=(i===q.ans);if(ok){sc++;scores[key]=sc}
+      os.children[q.ans].classList.add('good');
+      var h='';
+      if(ok){res.textContent='Benar. Jawaban: '+LET[q.ans]+'.';res.className='res good';
+        h+='<div class="blk"><p class="pill">Kenapa benar</p><p>'+q.why[q.ans]+'</p></div>';
+      }else{os.children[i].classList.add('bad');res.textContent='Kurang tepat. Jawaban yang benar: '+LET[q.ans]+'.';res.className='res bad';
+        h+='<div class="blk"><p class="pill">Kenapa pilihanmu salah ('+LET[i]+')</p><p>'+q.why[i]+'</p></div>';
+        h+='<div class="blk"><p class="pill">Jawaban benar ('+LET[q.ans]+')</p><p>'+q.why[q.ans]+'</p></div>';
+      }
+      if(q.tip)h+='<div class="blk"><p class="pill">Tip</p><p>'+q.tip+'</p></div>';
+      h+='<details class="det"><summary>Alasan semua opsi</summary><ul>'+q.why.map(function(w,k){return '<li><b>'+LET[k]+'.</b> '+w+'</li>'}).join('')+'</ul></details>';
+      qa.innerHTML=h;qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    })});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){mcq(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function fill(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  if(b.bank)card.appendChild(el('div','bank',b.bank.map(function(w){return '<span>'+w+'</span>'}).join('')));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q.replace(/___/g,'<span class="blank"></span>')+(q.hint?' <span class="ir">('+q.hint+')</span>':'')+'</span></p>';
+    var row=el('div','fillrow');
+    var inp=el('input');inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','none');inp.setAttribute('aria-label','Jawaban soal '+(qi+1));
+    var bt=el('button','btn','Periksa');bt.type='button';
+    row.appendChild(inp);row.appendChild(bt);qb.appendChild(row);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    function check(){
+      if(done)return;if(!inp.value.trim()){res.textContent='Isi jawabannya dulu.';return}
+      done=true;dn++;
+      var ok=q.ans.some(function(a){return norm(a)===norm(inp.value)});
+      if(ok){sc++;scores[key]=sc;res.textContent='Benar.';res.className='res good';inp.className='good'}
+      else{res.textContent='Belum tepat. Jawaban: '+q.ans[0];res.className='res bad';inp.className='bad'}
+      inp.disabled=true;bt.disabled=true;
+      qa.innerHTML='<div class="blk"><p class="pill">Jawaban benar</p><p>'+q.show+'</p></div><div class="blk"><p class="pill">Alasan dan contoh</p><p>'+q.e+'</p></div>'+(ok?'':'<div class="blk"><p class="pill">Tip</p><p>'+(q.tip||'Baca lagi catatan pola di tab sebelumnya, lalu coba ulang.')+'</p></div>');
+      qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    }
+    bt.addEventListener('click',check);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){fill(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function pron(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  var chk=null;
+  (b.items||[]).forEach(function(it){
+    var r=el('div','prow');
+    var rd=(it.rd||[]).map(function(x){return '<li class="rw"><b>'+x[0]+'</b> <span class="rdr">'+x[1]+'</span>'+(x[2]?' = <span class="rda">'+x[2]+'</span>':'')+'</li>'}).join('');
+    r.innerHTML='<div class="top"><span class="pw">'+it.w+'</span><span class="ir">'+it.m+'</span></div>'+(rd?'<ul class="rd">'+rd+'</ul>':'')+(it.n?'<p class="cn">'+it.n+'</p>':'')+
+      '<audio controls preload="metadata" src="'+it.a+'"></audio><a class="dl" href="'+it.a+'" download>Unduh mp3</a>';
+    card.appendChild(r);
+  });
+  if(b.check){
+    card.appendChild(el('h3',null,'Daftar periksa pelafalan (dicentang sendiri)'));
+    card.appendChild(el('p','instr','Ini penilaian mandiri, bukan penilaian suara otomatis. Dengarkan, tirukan dengan suara keras, lalu centang yang sudah terasa pas.'));
+    chk=el('div','chk');
+    b.check.forEach(function(t,i){var l=el('label',null,'<input type="checkbox"><span>'+t+'</span>');chk.appendChild(l)});
+    card.appendChild(chk);
+    var cnt=el('p','score','0 dari '+b.check.length+' tercentang');
+    chk.addEventListener('change',function(){cnt.textContent=chk.querySelectorAll('input:checked').length+' dari '+b.check.length+' tercentang'});
+    card.appendChild(cnt);
+  }
+}
+function writing(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  card.appendChild(el('div','blk','<p class="pill">Tingkat</p><p>'+b.level+'</p>'));
+  card.appendChild(el('div','blk','<p class="pill">Soal</p><p>'+b.prompt+'</p>'));
+  var ta=el('textarea','wr');ta.setAttribute('aria-label','Tulisanmu');ta.placeholder=b.placeholder||'Tulis di sini...';card.appendChild(ta);
+  var cnt=el('p','sub','');card.appendChild(cnt);
+  card.appendChild(el('p','pill','Cek mandiri otomatis (hanya memeriksa hal yang bisa dihitung)'));
+  var ul=el('ul','ck');b.checks.forEach(function(c){ul.appendChild(el('li',null,c.label))});card.appendChild(ul);
+  function sentences(t){return (t.match(/[^.!?。！？]+[.!?。！？]+|[^.!?。！？]+$/g)||[]).filter(function(x){return x.trim()}).length}
+  function words(t){return (t.trim().match(/\S+/g)||[]).length}
+  function run(){
+    var t=ta.value;cnt.textContent=sentences(t)+' kalimat · '+words(t)+' kata · '+t.length+' karakter';
+    b.checks.forEach(function(c,i){
+      var ok=false;
+      if(c.kind==='sent')ok=sentences(t)>=c.min&&sentences(t)<=c.max;
+      else if(c.kind==='re')ok=new RegExp(c.re,'i').test(t);
+      else if(c.kind==='cap'){var ss=(t.match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim()}).filter(Boolean);ok=ss.length>0&&ss.every(function(x){return /^[A-Z]/.test(x)})}
+      else if(c.kind==='end')ok=/[.!?。！？]\s*$/.test(t.trim());
+      var li=ul.children[i];li.className=t.trim()?(ok?'ok':'no'):'';
+    });
+  }
+  ta.addEventListener('input',run);run();
+  var inst=el('div','summary','<b>Koreksi oleh Claude.</b> Halaman ini tidak bisa mengoreksi tulisan bebas. Tekan tombol di bawah, lalu tempel hasilnya di Project khusus (mis. “Koreksi Writing”) di aplikasi Claude. Claude akan membalas dengan kesalahan beserta alasan, versi perbaikan, skor per kriteria, dan 3 catatan prioritas.');
+  card.appendChild(inst);
+  var cb=el('button','btn','Salin untuk dikoreksi Claude');cb.type='button';
+  var msg=el('p','sub','');msg.setAttribute('aria-live','polite');
+  cb.addEventListener('click',function(){
+    var txt=b.copy.replace('{{ANSWER}}',ta.value.trim()||'(belum ditulis)');
+    function ok(){msg.textContent='Tersalin. Tempel di Project koreksi Writing.'}
+    function fb(){var t=el('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){msg.textContent='Gagal menyalin. Blok teksnya manual.'}document.body.removeChild(t)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb)}else{fb()}
+  });
+  card.appendChild(cb);card.appendChild(msg);
+  var det=el('details','det','<summary>Contoh jawaban model dan rubrik</summary>'+'<div class="mdl" style="margin-top:8px">'+b.model+'</div><div class="blk" style="margin-top:8px"><p class="pill">Rubrik</p><ul>'+b.rubric.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul></div>');
+  card.appendChild(det);
+}
+var tabs=D.tabs;
+tabs.forEach(function(t){
+  var a=el('a',null,t.label);a.href='#'+t.id;a.setAttribute('data-t',t.id);tabsEl.querySelector('.grp').appendChild(a);
+  var pack=el('section','pack');pack.id=t.id;main.appendChild(pack);
+  t.blocks.forEach(function(b,bi){
+    var card=el('div','card');pack.appendChild(card);
+    var key=t.id+'-'+bi;
+    if(b.t==='html')card.innerHTML=b.html;
+    else if(b.t==='mcq')mcq(card,b,key);
+    else if(b.t==='fill')fill(card,b,key);
+    else if(b.t==='pron')pron(card,b);
+    else if(b.t==='writing')writing(card,b);
+  });
+});
+var packs=document.querySelectorAll('.pack'),ta=document.querySelectorAll('#tabs a');
+function show(sc){var id=(location.hash||'').replace('#','');var ok=false;packs.forEach(function(p){if(p.id===id)ok=true});if(!ok)id=tabs[0].id;
+  packs.forEach(function(p){p.hidden=(p.id!==id)});ta.forEach(function(a){if(a.getAttribute('data-t')===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sc)window.scrollTo(0,0)}
+window.addEventListener('hashchange',function(){show(true)});show(false);
+document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){
+  var c=b.getAttribute('data-tog');var on=document.body.classList.toggle(c);
+  b.setAttribute('aria-pressed',on?'false':'true');b.textContent=b.getAttribute('data-l')+': '+(on?'Off':'On');});});
+updSum();
+})();
+</script>
+</body>
+</html>
