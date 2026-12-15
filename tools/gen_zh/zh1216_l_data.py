@@ -35,7 +35,7 @@ STORIES = [
 # ---------- DIALOG ----------  m = wanita (sid 3), l = pria (sid 60)
 DIALOGS = [
  ('d1', 'Ke bioskop', 'Dua teman merencanakan pergi ke bioskop.', [
-  ('m', '小红', '明天 晚上 我们 去 电影院 ， 好 吗 ？', 'Besok malam kita ke bioskop, ya?'),
+  ('m', '小红', '明天 晚上 我们 去 电影院 ， 你 想 去 吗 ？', 'Besok malam kita ke bioskop, kamu mau ikut?'),
   ('l', '小明', '好 。 你 怎么 去 ？', 'Baik. Kamu pergi dengan apa?'),
   ('m', '小红', '我 坐 出租车 ， 你 呢 ？', 'Aku naik taksi, kalau kamu?'),
   ('l', '小明', '我 开车 去 ， 我们 在 那里 见 。', 'Aku mengemudi, kita bertemu di sana.'),
@@ -52,7 +52,7 @@ DIALOGS = [
   ('l', '李老师', '五 点 半 。', 'Pukul lima lewat setengah.'),
  ]),
  ('d4', 'Kereta terlambat', 'Di telepon, seorang teman mengabarkan keretanya terlambat.', [
-  ('m', '小红', '喂 ， 你 的 火车 几 点 到 ？', 'Halo, keretamu tiba pukul berapa?'),
+  ('m', '小红', '小王 ， 你 的 火车 几 点 到 ？', 'Xiao Wang, keretamu tiba pukul berapa?'),
   ('l', '小王', '八 点 到 ， 现在 晚 了 半 个 小时 。', 'Seharusnya tiba pukul delapan, sekarang terlambat setengah jam.'),
   ('m', '小红', '没关系 ， 你 到 了 给 我 打电话 。', 'Tidak apa-apa, kalau sudah sampai telepon aku.'),
  ]),
