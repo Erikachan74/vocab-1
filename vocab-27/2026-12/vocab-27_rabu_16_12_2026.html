@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocab 27 · Inggris B2 · Money, Saving, and the Cost of Living</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; sticky tabs pick a lesson and language; each pack runs audio, quiz, summary, transcript, grammar, vocabulary. */
+:root{
+  --bg:#E8F0FC; --surface:#ffffff; --ink:#14204a; --muted:#56638a;
+  --head:#1C3275; --fill:#1C3275; --on-fill:#ffffff; --gold:#F5A623; --line:#cfdaf0;
+  --good:#17724a; --good-bg:#e0f3e8; --bad:#a8231b; --bad-bg:#fbe6e4; --soft:#f3f7fe; --zebra:#f1f3f7;
+  --f-body:'Noto Sans','Noto Sans SC','Noto Sans JP','Noto Sans CJK SC','Noto Sans CJK JP','Noto Sans CJK TC',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+    --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+    --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+  --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+  --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:1.7rem;line-height:1.2;color:var(--head);text-wrap:balance}
+h2{margin:0;font-size:1.25rem;line-height:1.3;color:var(--head);text-wrap:balance}
+h3{margin:0;font-size:1.05rem;color:var(--head)}
+h4{margin:0;font-size:1rem;color:var(--head)}
+p{margin:0}
+.sub{color:var(--muted)}
+.how{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gl{font-size:.8rem;font-weight:700;color:var(--muted);width:100%}
+.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--head);text-decoration:none;font-weight:500;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current="page"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill);font-weight:700}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pack{display:flex;flex-direction:column;gap:20px}
+.pack[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;gap:16px}
+.card header{display:flex;flex-direction:column;gap:4px}
+audio{width:100%;color-scheme:light dark}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;counter-reset:q}
+.q{counter-increment:q;display:flex;flex-direction:column;gap:10px}
+.qt{font-weight:700;display:flex;gap:10px}
+.qt::before{content:counter(q);flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-size:.85rem;font-weight:700;margin-top:2px}
+.qx{flex:1;min-width:0}
+.opts{display:flex;flex-direction:column;gap:8px;padding-left:2.5rem}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.ot{flex:1;min-width:0}
+.o:hover{border-color:var(--head)}
+.o .L{flex:none;width:1.5rem;height:1.5rem;border-radius:6px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--head);margin-top:1px}
+.q.answered .o{cursor:default}
+.q.answered .o:hover{border-color:var(--line)}
+.o.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.o.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.ex{margin-left:2.5rem;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0;font-size:.93rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.score{font-weight:700;color:var(--head)}
+.btn{font:inherit;font-weight:500;background:transparent;color:var(--head);border:1px solid var(--head);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.btn[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.seg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quizbox{display:flex;flex-direction:column;gap:16px}
+.summary{background:var(--soft);border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0}
+/* stacked foreign text over reading */
+.g{display:inline-block;white-space:nowrap;margin-block:3px;vertical-align:top}
+.c{display:inline-flex;flex-direction:column;align-items:center;padding:0 1px;vertical-align:top}
+.h{font-size:1.28em;line-height:1.3}
+.p{font-size:.6em;line-height:1.15;color:var(--muted);font-weight:500;letter-spacing:.01em}
+.zhq{font-size:1.05rem}
+.o .zhq,.qt.zhq{font-size:1rem}
+.pack.ja-r .pk{display:none}
+.pack:not(.ja-r) .pr{display:none}
+.turns{display:flex;flex-direction:column;gap:10px}
+.turn{display:grid;grid-template-columns:4.6rem 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--soft);border-left:5px solid var(--line)}
+.turn.m{border-left-color:var(--gold)}
+.turn.l{border-left-color:var(--fill)}
+.turn.n .say{color:var(--muted)}
+.who{font-weight:700;color:var(--head);text-align:center}
+.say{line-height:1.45}
+.gp{background:var(--soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.gp .mean{font-weight:500}
+.gp .note{font-size:.92rem;color:var(--muted)}
+.exs{display:flex;flex-direction:column;gap:8px}
+.exl{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--surface);border-radius:8px;border:1px solid var(--line)}
+.exl .gloss{font-size:.9rem;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--fill);color:var(--on-fill);text-align:left;font-weight:700;padding:8px 12px;white-space:nowrap}
+td{padding:6px 12px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+td.w{font-weight:700;font-size:1.02rem;white-space:nowrap}
+td.mn{min-width:9rem}
+.gph{display:block;line-height:1.5}
+.kw{display:flex;flex-direction:column;gap:6px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.kwr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kw .eq{color:var(--muted)}
+.ir{color:var(--muted);font-size:.88em}
+.pill{font-weight:700;color:var(--head)}
+@media (max-width:420px){.turn{grid-template-columns:1fr;gap:4px}.who{text-align:left}.opts,.ex{padding-left:0;margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.chip{display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--fill);color:var(--on-fill);font-size:.85rem;font-weight:700}
+.qa[hidden],.shared[hidden]{display:none}
+.qa{display:flex;flex-direction:column;gap:12px}
+.qb{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.qb:first-of-type{border-top:0;padding-top:0}
+.qline{font-weight:700;font-size:1.05rem;display:flex;gap:10px}
+.qline .qx{flex:1;min-width:0}
+.qn{flex:none;background:var(--fill);color:var(--on-fill);border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:700;height:fit-content;margin-top:3px}
+.res{font-weight:700}
+.res.good{color:var(--good)}.res.bad{color:var(--bad)}
+.blk{display:flex;flex-direction:column;gap:6px}
+.blk ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.pill{font-weight:700;color:var(--head)}
+.shared{display:flex;flex-direction:column;gap:20px}
+
+.nopy .p{display:none}
+.notr .tr{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card h3{margin-top:4px}
+.instr{color:var(--muted);font-size:.93rem}
+.scoreline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+.fillrow input[type=text]{flex:1;min-width:8rem;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+.fillrow input.good{border-color:var(--good);background:var(--good-bg)}
+.fillrow input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.blank{display:inline-block;min-width:3em;border-bottom:2px dotted var(--muted);margin:0 2px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--soft);border:1px dashed var(--line);border-radius:10px}
+.bank span{padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.det summary{cursor:pointer;color:var(--head);font-weight:700;min-height:32px}
+.det ul{margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.prow .top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.prow .pw{font-size:1.15rem;font-weight:700}
+.dl{font-size:.85rem;color:var(--head)}
+.chk{display:flex;flex-direction:column;gap:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;min-height:36px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+textarea.wr{width:100%;min-height:150px;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ck li::before{content:"○ ";color:var(--muted)}
+.ck li.ok::before{content:"✓ ";color:var(--good);font-weight:700}
+.ck li.no::before{content:"✗ ";color:var(--bad);font-weight:700}
+.mdl{background:var(--soft);border-left:4px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0}
+.tw table{min-width:520px}
+.fp{display:flex;flex-direction:column;gap:2px}
+.cn{font-size:.82rem;color:var(--muted)}
+footer.ft{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.fillrow .btn{white-space:nowrap}
+.hanw{font-size:1.3rem}
+.tabs a{cursor:pointer}
+.vcs{display:flex;flex-direction:column;gap:10px}
+.vc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.vh{min-width:4.2rem;font-size:1.15rem;font-weight:700}
+.vb{flex:1;min-width:11rem;display:flex;flex-direction:column;gap:4px}
+.vc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+@media (max-width:480px){.vc2{grid-template-columns:1fr}}
+.sumbar{position:static}
+.rd{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:.95rem}
+.rd .rdr{font-style:italic;color:var(--head,inherit)}
+.rd .rda{color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h1>Vocab 27: Inggris B2 · Money, Saving, and the Cost of Living</h1>
+    <p class="sub" lang="id">Fase 1, Rabu 16 Desember 2026. 15 kata dan ungkapan tema uang, tabungan, dan biaya hidup (sama dengan Listening 28 dan Grammar+Writing 27), pilihan ganda, isian, dan bagian Pronunciation dengan IPA, tekanan kata, dan audio “listen and repeat”.</p>
+    <ol class="how" lang="id"><li>Mulai dari tab Kartu: kata, IPA, arti, dan contoh. Tombol Terjemahan On/Off menyembunyikan terjemahan Indonesia.</li><li>Kerjakan Pilihan ganda dan Isian. Setiap jawaban salah dibahas: kenapa salah, jawaban benar, contoh, dan tip.</li><li>Buka tab Pronunciation: putar audio (tiap baris tabel punya audio sendiri), tirukan, lalu centang daftar periksa. Daftar itu penilaian mandiri, bukan penilaian suara otomatis.</li></ol>
+    <div class="tools"><span class="score" id="sumscore">Skor total 0 dari 0</span><button type="button" class="btn" data-tog="notr" data-l="Terjemahan" aria-pressed="true">Terjemahan: On</button></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Bagian kelas"><div class="grp"></div></nav>
+  <div id="main" style="display:flex;flex-direction:column;gap:20px"></div>
+  <footer class="ft" lang="id">Sumber/acuan: CEFR B2 sampai C1 (Cambridge English Profile, topik money, work, dan society), Cambridge Dictionary untuk IPA (aksen Amerika). Audio: Kokoro TTS, suara bawaan af_heart (Inggris Amerika); kata tunggal lewat kalimat pembawa lalu dipotong. Kelas dibuat dengan bantuan Claude.</footer>
+</main>
+<script type="application/json" id="data">{"tabs": [{"id": "kartu", "label": "1 · Kartu", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">15 kata tema “Money, Saving, and the Cost of Living”<\/h3><p class=\"instr\" lang=\"id\">Tema sama dengan Listening 28 dan Grammar+Writing 27 hari ini. Level B2 ke atas: kosakata keuangan sehari-hari (inflation, overdraft, mortgage, instalment, deposit, expenditure, disposable income), sifat dan perilaku (frugal, splurge, bargain), dan idiom serta phrasal verb (make ends meet, break even). IPA memakai aksen Amerika.<\/p><div class=\"vcs\"><div class=\"vc\"><div class=\"vh\">inflation<\/div><div class=\"vb\"><p><b>/ɪnˈfleɪ.ʃən/<\/b> · <span lang=\"id\">kenaikan harga secara umum dan terus-menerus sehingga uang membeli lebih sedikit<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Inflation has eroded the value of many people’s savings.<br><span class=\"ir tr\" lang=\"id\">Inflasi telah mengikis nilai tabungan banyak orang.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">overdraft<\/div><div class=\"vb\"><p><b>/ˈoʊ.vɚ.dræft/<\/b> · <span lang=\"id\">saldo minus di rekening yang diizinkan bank, dengan bunga<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">She went into her overdraft two days before payday.<br><span class=\"ir tr\" lang=\"id\">Ia masuk ke saldo minus dua hari sebelum gajian.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">mortgage<\/div><div class=\"vb\"><p><b>/ˈmɔːr.ɡɪdʒ/<\/b> · <span lang=\"id\">pinjaman jangka panjang untuk membeli rumah (KPR)<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">They took out a twenty-five-year mortgage to buy their first flat.<br><span class=\"ir tr\" lang=\"id\">Mereka mengambil KPR dua puluh lima tahun untuk membeli flat pertama.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">frugal<\/div><div class=\"vb\"><p><b>/ˈfruː.ɡəl/<\/b> · <span lang=\"id\">hemat; berhati-hati dalam membelanjakan uang<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">Growing up in a large family made her naturally frugal.<br><span class=\"ir tr\" lang=\"id\">Tumbuh di keluarga besar membuatnya hemat secara alami.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">afford<\/div><div class=\"vb\"><p><b>/əˈfɔːrd/<\/b> · <span lang=\"id\">mampu membayar atau menanggung biaya<\/span> <span class=\"ir\" lang=\"id\">(verb)<\/span><\/p><p class=\"exl2\">Many young people cannot afford to rent a flat in the city centre.<br><span class=\"ir tr\" lang=\"id\">Banyak anak muda tak mampu menyewa flat di pusat kota.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">instalment<\/div><div class=\"vb\"><p><b>/ɪnˈstɔːl.mənt/<\/b> · <span lang=\"id\">satu kali pembayaran dari beberapa cicilan<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">You can pay for the laptop in six monthly instalments.<br><span class=\"ir tr\" lang=\"id\">Kamu bisa membayar laptop itu dalam enam cicilan bulanan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">deposit<\/div><div class=\"vb\"><p><b>/dɪˈpɑː.zɪt/<\/b> · <span lang=\"id\">uang muka atau uang jaminan; menyetor uang<\/span> <span class=\"ir\" lang=\"id\">(noun / verb)<\/span><\/p><p class=\"exl2\">We had to pay a deposit of five hundred pounds to reserve the flat.<br><span class=\"ir tr\" lang=\"id\">Kami harus membayar uang muka lima ratus pound untuk memesan flat itu.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">budget<\/div><div class=\"vb\"><p><b>/ˈbʌdʒ.ɪt/<\/b> · <span lang=\"id\">anggaran; rencana pembagian uang; menyusun anggaran<\/span> <span class=\"ir\" lang=\"id\">(noun / verb)<\/span><\/p><p class=\"exl2\">If you don’t budget carefully, the money runs out before the end of the month.<br><span class=\"ir tr\" lang=\"id\">Jika kamu tak menyusun anggaran dengan cermat, uangnya habis sebelum akhir bulan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">splurge<\/div><div class=\"vb\"><p><b>/splɝːdʒ/<\/b> · <span lang=\"id\">menghamburkan uang untuk sesuatu yang mewah atau menyenangkan<\/span> <span class=\"ir\" lang=\"id\">(verb / noun)<\/span><\/p><p class=\"exl2\">After months of saving, he decided to splurge on a weekend in Rome.<br><span class=\"ir tr\" lang=\"id\">Setelah berbulan-bulan menabung, ia memutuskan berfoya-foya untuk akhir pekan di Roma.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">make ends meet<\/div><div class=\"vb\"><p><b>/meɪk endz miːt/<\/b> · <span lang=\"id\">mencukupi kebutuhan dengan penghasilan yang pas-pasan<\/span> <span class=\"ir\" lang=\"id\">(idiom)<\/span><\/p><p class=\"exl2\">On one salary, many families struggle to make ends meet.<br><span class=\"ir tr\" lang=\"id\">Dengan satu gaji, banyak keluarga kesulitan mencukupi kebutuhan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">expenditure<\/div><div class=\"vb\"><p><b>/ɪkˈspen.dɪ.tʃɚ/<\/b> · <span lang=\"id\">jumlah uang yang dikeluarkan (lebih formal daripada spending)<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Government expenditure on health rose by five per cent last year.<br><span class=\"ir tr\" lang=\"id\">Pengeluaran pemerintah untuk kesehatan naik lima persen tahun lalu.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">disposable income<\/div><div class=\"vb\"><p><b>/dɪˈspoʊ.zə.bəl ˈɪn.kʌm/<\/b> · <span lang=\"id\">sisa penghasilan setelah pajak dan tagihan wajib, yang bebas dibelanjakan<\/span> <span class=\"ir\" lang=\"id\">(noun phrase)<\/span><\/p><p class=\"exl2\">After rent and tax, her disposable income is barely three hundred pounds.<br><span class=\"ir tr\" lang=\"id\">Setelah sewa dan pajak, penghasilan bebas pakainya hanya sekitar tiga ratus pound.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">tuition<\/div><div class=\"vb\"><p><b>/tuːˈɪʃ.ən/<\/b> · <span lang=\"id\">biaya kuliah; pengajaran<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Tuition fees have tripled in some countries over the past twenty years.<br><span class=\"ir tr\" lang=\"id\">Biaya kuliah naik tiga kali lipat di beberapa negara dalam dua puluh tahun terakhir.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">break even<\/div><div class=\"vb\"><p><b>/ˌbreɪk ˈiː.vən/<\/b> · <span lang=\"id\">mencapai titik impas: pendapatan sama dengan biaya<\/span> <span class=\"ir\" lang=\"id\">(phrasal verb)<\/span><\/p><p class=\"exl2\">The café needs to sell two hundred coffees a day just to break even.<br><span class=\"ir tr\" lang=\"id\">Kafe itu harus menjual dua ratus kopi sehari hanya untuk mencapai titik impas.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">bargain<\/div><div class=\"vb\"><p><b>/ˈbɑːr.ɡɪn/<\/b> · <span lang=\"id\">barang yang dijual jauh di bawah harga wajar; kesepakatan<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">At that price, the coat was an absolute bargain.<br><span class=\"ir tr\" lang=\"id\">Dengan harga itu, mantel tersebut benar-benar murah.<\/span><\/p><\/div><\/div><\/div>"}, {"t": "html", "html": "<h3 lang=\"id\">Formal dan sehari-hari<\/h3><div class=\"vcs\"><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>Household expenditure has risen considerably as a result of inflation.<br><span class=\"ir tr\" lang=\"id\">Resmi: Pengeluaran rumah tangga naik cukup besar akibat inflasi.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>Everything costs so much more now that prices keep going up.<br><span class=\"ir tr\" lang=\"id\">Santai: Semuanya jauh lebih mahal sekarang karena harga terus naik.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>Applicants are required to pay a non-refundable deposit upon reservation.<br><span class=\"ir tr\" lang=\"id\">Resmi: Pemohon wajib membayar uang muka yang tidak dapat dikembalikan saat pemesanan.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>You have to put down a deposit, and you won’t get it back.<br><span class=\"ir tr\" lang=\"id\">Santai: Kamu harus bayar uang muka, dan itu tidak bisa diminta kembali.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>A growing number of households are finding it difficult to meet their essential outgoings.<br><span class=\"ir tr\" lang=\"id\">Resmi: Semakin banyak rumah tangga kesulitan memenuhi pengeluaran pokoknya.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>Loads of families are struggling to make ends meet.<br><span class=\"ir tr\" lang=\"id\">Santai: Banyak sekali keluarga yang kesulitan mencukupi kebutuhan.<\/span><\/p><\/div><\/div>"}]}, {"id": "pilihan", "label": "2 · Pilihan ganda", "blocks": [{"t": "mcq", "title": "Pilihan ganda: kosakata B2", "instr": "Pilih satu jawaban. Pembahasan muncul setelah menjawab.", "qs": [{"q": "Which sentence best describes inflation?", "opts": ["A shop lowers the price of one product for a week.", "A person earns a higher salary after a promotion.", "Prices in general keep rising, so the same money buys less over time.", "A bank gives a loan to a company."], "ans": 2, "why": ["Itu diskon sementara untuk satu barang, bukan kenaikan harga umum. Contoh: “a sale” = obral.", "Kenaikan gaji disebut a pay rise. Contoh: “She got a pay rise.” = Ia mendapat kenaikan gaji.", "Benar. inflation = kenaikan harga secara umum dan terus-menerus. Contoh: “Inflation reached ten per cent.” = Inflasi mencapai sepuluh persen.", "Pemberian pinjaman adalah lending. Contoh: “a bank loan” = pinjaman bank."], "tip": "inflation (naik harga) ≠ deflation (turun harga)."}, {"q": "“My grandmother is very frugal.” What does this tell us about her?", "opts": ["She is careful not to waste money.", "She spends money carelessly.", "She earns a very high salary.", "She dislikes shopping for food."], "ans": 0, "why": ["Benar. frugal = hemat, berhati-hati dengan uang. Contoh: “a frugal meal” = hidangan sederhana dan murah.", "Itu kebalikan dari frugal; boros disebut extravagant atau wasteful. Contoh: “an extravagant lifestyle” = gaya hidup boros.", "Frugal berkaitan dengan kebiasaan, bukan jumlah gaji. Contoh: “a well-paid job” = pekerjaan bergaji baik.", "Tidak ada hubungannya dengan makanan. Contoh: “She loves cooking.” = Ia suka memasak."], "tip": "Sinonim: thrifty, economical. Hati-hati: frugal positif; stingy/mean negatif (pelit)."}, {"q": "At the end of the month, her account was overdrawn. What does this mean?", "opts": ["She had put a lot of money in it.", "She had earned interest.", "She had closed the account.", "She had spent more than the money in the account."], "ans": 3, "why": ["Itu kebalikannya: saldo positif. Contoh: “in credit” = saldo plus.", "Bunga justru biasanya dikenakan pada overdraft. Contoh: “earn interest” = memperoleh bunga.", "Menutup rekening tidak disebut overdrawn. Contoh: “close an account” = menutup rekening.", "Benar. overdrawn = saldo minus karena menarik lebih dari yang ada; nomina: an overdraft. Contoh: “an overdraft charge” = biaya saldo minus."], "tip": "overdraft (noun), overdrawn (adjective), overdraw (verb)."}, {"q": "On my salary, I simply cannot ____ to buy a house in this city.", "opts": ["offer", "afford", "effort", "allow"], "ans": 1, "why": ["offer = menawarkan; pola can’t offer to buy berarti tak menawarkan. Contoh: “She offered to pay.” = Ia menawarkan membayar.", "Benar. can’t afford to + V1 = tidak mampu membayar. Contoh: “We can’t afford to go abroad.” = Kami tak mampu pergi ke luar negeri.", "effort adalah nomina (usaha), bukan kata kerja. Contoh: “make an effort” = berusaha.", "allow = mengizinkan; tidak dipakai dengan to buy dalam makna mampu. Contoh: “allow someone to go” = mengizinkan seseorang pergi."], "tip": "afford + to V1 / afford + noun; sering dengan can/could/can’t."}, {"q": "Which sentence uses “mortgage” correctly?", "opts": ["He mortgaged the holiday to the airline.", "She paid her mortgage for the train ticket.", "They took out a thirty-year mortgage to buy their first house.", "The mortgage in my pocket is a ten-pound note."], "ans": 2, "why": ["Mortgage sebagai kata kerja berarti menjaminkan properti; liburan tidak dijaminkan. Contoh: “mortgage the house” = menjaminkan rumah.", "Tiket kereta dibayar dengan fare atau ticket price, bukan mortgage. Contoh: “a train fare” = ongkos kereta.", "Benar. a mortgage = pinjaman jangka panjang untuk membeli properti; take out a mortgage = mengambil KPR. Contoh: “pay off a mortgage” = melunasi KPR.", "Uang kertas disebut note atau banknote. Contoh: “a ten-pound note” = uang kertas sepuluh pound."], "tip": "take out / pay off / be behind with a mortgage: kolokasi umum."}, {"q": "“We had to put down a deposit of five hundred pounds.” What is a deposit here?", "opts": ["a fine for paying late", "a tax on property", "the total price of the flat", "money paid in advance to reserve something"], "ans": 3, "why": ["Denda terlambat disebut a late fee. Contoh: “a late-payment fee” = biaya keterlambatan.", "Pajak properti disebut property tax atau council tax (BrE). Contoh: “council tax” = pajak daerah.", "Total harga bukan deposit; deposit hanya sebagian. Contoh: “the full price” = harga penuh.", "Benar. deposit = uang muka atau jaminan yang dibayar di muka. Contoh: “a refundable deposit” = uang jaminan yang dapat dikembalikan."], "tip": "put down / pay / lose a deposit; deposit juga verb: deposit cash."}, {"q": "After months of saving, she decided to ____ on a luxury holiday.", "opts": ["splurge", "scrimp", "borrow", "invest"], "ans": 0, "why": ["Benar. splurge on + noun = menghamburkan uang untuk hal mewah. Contoh: “splurge on a designer bag” = berfoya-foya membeli tas desainer.", "scrimp = berhemat habis-habisan, kebalikan dari konteks. Contoh: “scrimp and save” = berhemat dan menabung.", "borrow = meminjam; tidak sesuai dengan “setelah menabung”. Contoh: “borrow a book” = meminjam buku.", "invest = menanamkan modal; liburan bukan investasi. Contoh: “invest in shares” = berinvestasi di saham."], "tip": "splurge on something; sinonim: treat yourself to."}, {"q": "“Many families are struggling to make ends meet.” What does this idiom mean?", "opts": ["They are trying to end their contracts early.", "They are earning just enough to cover basic costs, with difficulty.", "They are planning to meet new friends.", "They are looking for a cheaper holiday."], "ans": 1, "why": ["Tidak berkaitan dengan kontrak. Contoh: “end a contract” = mengakhiri kontrak.", "Benar. make ends meet = mencukupi kebutuhan dengan penghasilan pas-pasan. Contoh: “It’s hard to make ends meet on the minimum wage.” = Sulit mencukupi kebutuhan dengan upah minimum.", "Idiom ini bukan soal bertemu orang. Contoh: “meet a friend” = bertemu teman.", "Tidak ada hubungannya dengan liburan. Contoh: “a budget holiday” = liburan hemat."], "tip": "Idiom tetap: make ends meet (variasi make both ends meet juga dipakai)."}, {"q": "Could you ____ me twenty pounds until Friday? I’ll pay you back after payday.", "opts": ["rent", "borrow", "loan", "lend"], "ans": 3, "why": ["rent = menyewa dengan bayaran. Contoh: “rent a flat” = menyewa flat.", "borrow = meminjam dari orang lain; subjeknya penerima: “Could I borrow …?”. Contoh: “Can I borrow your pen?” = Boleh pinjam penamu?", "loan sebagai verb jarang dalam BrE sehari-hari; lebih lazim lend. Contoh: “a bank loan” (noun).", "Benar. lend someone something = meminjamkan. Contoh: “She lent me her umbrella.” = Ia meminjamkan payungnya kepadaku."], "tip": "lend = beri pinjam; borrow = terima pinjam."}, {"q": "Government ____ on education has risen by five per cent, according to the annual report.", "opts": ["expense account", "expensive", "expenditure", "expert"], "ans": 2, "why": ["expense account = akun biaya perjalanan karyawan, tidak cocok. Contoh: “put it on my expense account” = bebankan ke akun biaya saya.", "expensive adalah adjektiva (mahal); setelah government dibutuhkan noun. Contoh: “an expensive car” = mobil mahal.", "Benar. expenditure (noun, formal) = jumlah uang yang dikeluarkan. Contoh: “public expenditure” = belanja publik.", "expert = ahli. Contoh: “a financial expert” = ahli keuangan."], "tip": "expend (verb) → expenditure (noun); lawannya: income / revenue."}, {"q": "The café will not make a profit this year, but it hopes to ____ even.", "opts": ["break", "make", "keep", "get"], "ans": 0, "why": ["Benar. break even = mencapai titik impas, tidak untung tidak rugi. Contoh: “The firm broke even in 2025.” = Perusahaan itu impas pada 2025.", "make even tidak dipakai untuk makna impas. Contoh: “make a profit” = memperoleh laba.", "keep even tidak lazim. Contoh: “keep the change” = ambil kembaliannya.", "get even = membalas dendam, bukan impas. Contoh: “I’ll get even with him.” = Saya akan membalasnya."], "tip": "break even point = titik impas; make a profit / make a loss."}]}]}, {"id": "isian", "label": "3 · Isian", "blocks": [{"t": "fill", "title": "Isian", "instr": "Ketik jawaban lalu tekan Periksa. Huruf besar/kecil tidak berpengaruh. Soal bertanda kata dalam huruf kapital adalah word formation: ubah bentuk kata itu.", "qs": [{"q": "Rising ____ means that the same salary buys less every year.", "ans": ["inflation"], "show": "<b>inflation<\/b>", "e": "inflation = kenaikan harga umum. Contoh: “the rate of inflation” = tingkat inflasi.", "hint": "satu kata", "tip": "in-FLA-tion."}, {"q": "She never wastes a penny. She is extremely ____ with money.", "ans": ["frugal"], "show": "<b>frugal<\/b>", "e": "frugal with money = hemat. Contoh: “a frugal lifestyle” = gaya hidup hemat.", "hint": "satu kata", "tip": "FRU-gal."}, {"q": "We paid a ____ of five hundred pounds to reserve the flat.", "ans": ["deposit"], "show": "<b>deposit<\/b>", "e": "deposit = uang muka. Contoh: “a damage deposit” = uang jaminan kerusakan.", "hint": "satu kata", "tip": "de-POS-it."}, {"q": "The ____ of housing is the biggest worry for young people. (AFFORD)", "ans": ["affordability"], "show": "<b>affordability<\/b>", "e": "afford → affordable → affordability (noun). Contoh: “housing affordability” = keterjangkauan perumahan.", "hint": "word formation", "tip": "afford + -able → affordable; + -ity."}, {"q": "On one salary, many families struggle to make ends ____ .", "ans": ["meet"], "show": "<b>meet<\/b>", "e": "make ends meet = mencukupi kebutuhan. Contoh: “just about making ends meet” = nyaris mencukupi.", "hint": "satu kata", "tip": "make ENDS MEET."}, {"q": "We bought the sofa in twelve monthly ____ . (a small payment each month)", "ans": ["instalments", "installments"], "show": "<b>instalments<\/b> (AS: installments)", "e": "an instalment = satu kali cicilan. Contoh: “pay by instalments” = membayar dengan cicilan.", "hint": "satu kata", "tip": "in-STAL-ment."}, {"q": "After rent, tax, and bills, my ____ income is only three hundred pounds a month.", "ans": ["disposable"], "show": "<b>disposable<\/b>", "e": "disposable income = penghasilan bebas pakai. Contoh: “a rise in disposable income” = kenaikan penghasilan bebas pakai.", "hint": "satu kata", "tip": "dis-PO-sa-ble."}, {"q": "It’s my birthday, so I’m going to ____ on a really nice dinner.", "ans": ["splurge"], "show": "<b>splurge<\/b>", "e": "splurge on = berfoya-foya untuk. Contoh: “splurge on shoes” = berfoya-foya membeli sepatu.", "hint": "satu kata", "tip": "satu suku kata: splurge."}, {"q": "If you don’t ____ carefully, your money will run out before the end of the month.", "ans": ["budget"], "show": "<b>budget<\/b>", "e": "budget (verb) = menyusun anggaran. Contoh: “budget for rent” = menganggarkan sewa.", "hint": "satu kata", "tip": "BUD-get."}, {"q": "She has very little put aside for retirement. (SAVE) → She has very few ____ .", "ans": ["savings"], "show": "<b>savings<\/b>", "e": "Nomina jamak: savings (selalu -s untuk uang tabungan). Contoh: “life savings” = tabungan seumur hidup.", "hint": "word formation", "tip": "savings: selalu bentuk jamak."}]}]}, {"id": "lafal", "label": "4 · Pronunciation", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">Bunyi dan tekanan yang perlu dijaga<\/h3><p class=\"instr\" lang=\"id\">Tiap baris punya audio contoh cara ngomongnya: dengarkan, lalu tirukan saat jeda.<\/p><div class=\"tw\"><table><thead><tr><th>Fitur<\/th><th>Contoh hari ini<\/th><th>Catatan<\/th><\/tr><\/thead><tbody><tr><td>Tekanan sebelum akhiran -tion<\/td><td>in-FLA-tion, tu-I-tion: tekanan tepat sebelum -tion<\/td><td lang=\"id\">Kata berakhiran -tion ditekan pada suku kata sebelum akhiran: in-FLA-tion, tu-I-tion. Suku di sekitarnya lemah; -tion dibaca /ʃən/.<br><audio controls preload=\"metadata\" src=\"audio/vocab-27-fitur1.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Huruf yang tidak dibunyikan<\/td><td>mortgage (t), debt (b)<\/td><td lang=\"id\">Mortgage dibaca /ˈmɔːrɡɪdʒ/ tanpa /t/. Debt dibaca /det/ tanpa /b/. Hafalkan sebagai bentuk lisan, jangan membaca per huruf.<br><audio controls preload=\"metadata\" src=\"audio/vocab-27-fitur2.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Vokal /ɔːr/ dan /ɑːr/<\/td><td>afford, mortgage, bargain — port vs part<\/td><td lang=\"id\">/ɔːr/ (afford, mortgage): bibir membulat. /ɑːr/ (bargain): mulut terbuka lebar, bibir tidak bulat. Keduanya diikuti /r/ Amerika.<br><audio controls preload=\"metadata\" src=\"audio/vocab-27-fitur3.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Bunyi /dʒ/ (bergetar)<\/td><td>budget, splurge, mortgage — badge vs batch<\/td><td lang=\"id\">/dʒ/ bergetar, ujung lidah menempel di gusi lalu dilepas pelan: budget, splurge, mortgage. /tʃ/ tanpa getar: batch, cheap. Jangan menambah vokal di akhir.<br><audio controls preload=\"metadata\" src=\"audio/vocab-27-fitur4.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Gugus konsonan /spl/, /str/, /ks/<\/td><td>splurge, instalment, expenditure — split vs spit<\/td><td lang=\"id\">Ucapkan gugus tanpa menyisipkan vokal: splurge (bukan se-pe-lurge), instalment, expenditure. Pasangan kontras: split /splɪt/ vs spit /spɪt/.<br><audio controls preload=\"metadata\" src=\"audio/vocab-27-fitur5.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Suku kata lemah dan schwa /ə/<\/td><td>afford, deposit, bargain, frugal<\/td><td lang=\"id\">Suku kata tidak bertekanan melemah menjadi /ə/ atau /ɪ/: a-FORD /əˈfɔːrd/, FRU-gal /ˈfruːɡəl/, BAR-gain /ˈbɑːrɡɪn/. Kuncinya: satu suku kuat, sisanya cepat dan lemah.<br><audio controls preload=\"metadata\" src=\"audio/vocab-27-fitur6.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Tekanan pada frasa dan idiom<\/td><td>DISposable INcome, make ENDS MEET, break EVen<\/td><td lang=\"id\">Kata isi ditekan: make ENDS MEET, break EVen. Pada frasa nomina, tekanan utama sering di kata kedua atau pertama sesuai pola: disPOsable INcome (dua tekanan).<br><audio controls preload=\"metadata\" src=\"audio/vocab-27-fitur7.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Angka: -teen dan -ty<\/td><td>thirteen vs thirty, fifteen vs fifty<\/td><td lang=\"id\">-teen ditekan di akhir dan vokal panjang: thirTEEN /ˌθɝːˈtiːn/. -ty ditekan di awal, vokal pendek: THIRty /ˈθɝːt̬i/. Penting untuk harga dan bunga.<br><audio controls preload=\"metadata\" src=\"audio/vocab-27-fitur8.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><\/tbody><\/table><\/div><p class=\"instr\" lang=\"id\">Pasangan yang sering tertukar hari ini: afford/offered, cheap/chip, rise/rice, debt/dent. Latihan ada di bawah.<\/p>"}, {"t": "pron", "title": "Listen and repeat: 15 kata", "instr": "Setiap audio: kata, jeda 2 detik, kata lagi, jeda 2 detik. Tirukan keras-keras.", "items": [{"w": "Semua kata berurutan", "m": "listen and repeat penuh", "n": "Satu file: tiap kata diikuti jeda untuk menirukan.", "a": "audio/vocab-27-semua.mp3"}, {"w": "<b>inflation<\/b> /ɪnˈfleɪ.ʃən/", "m": "kenaikan harga secara umum dan terus-menerus sehingga uang membeli lebih sedikit", "rd": [["inflation", "/ɪnˈfleɪ.ʃən/", "kenaikan harga secara umum dan terus-menerus sehingga uang membeli lebih sedikit"]], "n": "in-FLA-tion: tekanan di FLA (sebelum -tion). /eɪ/ adalah diftong; -tion = /ʃən/. Suku pertama lemah /ɪn/.", "a": "audio/vocab-27-w01.mp3"}, {"w": "<b>overdraft<\/b> /ˈoʊ.vɚ.dræft/", "m": "saldo minus di rekening yang diizinkan bank, dengan bunga", "rd": [["overdraft", "/ˈoʊ.vɚ.dræft/", "saldo minus di rekening yang diizinkan bank, dengan bunga"]], "n": "O-ver-draft: tekanan di O (/oʊ/ diftong). /dræft/ bukan /draːft/; vokal /æ/ terbuka.", "a": "audio/vocab-27-w02.mp3"}, {"w": "<b>mortgage<\/b> /ˈmɔːr.ɡɪdʒ/", "m": "pinjaman jangka panjang untuk membeli rumah (KPR)", "rd": [["mortgage", "/ˈmɔːr.ɡɪdʒ/", "pinjaman jangka panjang untuk membeli rumah (KPR)"]], "n": "MOR-gage: huruf t TIDAK dibunyikan. Akhir -age = /ɪdʒ/ (bukan /eɪdʒ/). /ɔːr/ dengan bibir membulat.", "a": "audio/vocab-27-w03.mp3"}, {"w": "<b>frugal<\/b> /ˈfruː.ɡəl/", "m": "hemat; berhati-hati dalam membelanjakan uang", "rd": [["frugal", "/ˈfruː.ɡəl/", "hemat; berhati-hati dalam membelanjakan uang"]], "n": "FRU-gal: tekanan di FRU (/uː/ panjang, bibir bulat). Akhir -gal = /ɡəl/ lemah, bukan /ɡæl/.", "a": "audio/vocab-27-w04.mp3"}, {"w": "<b>afford<\/b> /əˈfɔːrd/", "m": "mampu membayar atau menanggung biaya", "rd": [["afford", "/əˈfɔːrd/", "mampu membayar atau menanggung biaya"]], "n": "a-FORD: tekanan di FORD (/ɔːr/ bibir bulat). Suku pertama schwa /ə/. Jangan samakan dengan offered /ˈɔː.fɚd/.", "a": "audio/vocab-27-w05.mp3"}, {"w": "<b>instalment<\/b> /ɪnˈstɔːl.mənt/", "m": "satu kali pembayaran dari beberapa cicilan", "rd": [["instalment", "/ɪnˈstɔːl.mənt/", "satu kali pembayaran dari beberapa cicilan"]], "n": "in-STAL-ment: tekanan di STAL. /ɔː/ dengan bibir membulat; ejaan AS: installment, bunyi sama. Akhir -ment = /mənt/.", "a": "audio/vocab-27-w06.mp3"}, {"w": "<b>deposit<\/b> /dɪˈpɑː.zɪt/", "m": "uang muka atau uang jaminan; menyetor uang", "rd": [["deposit", "/dɪˈpɑː.zɪt/", "uang muka atau uang jaminan; menyetor uang"]], "n": "de-POS-it: tekanan di POS. /z/ pada -s- bergetar (bukan /s/). Akhir -it = /ɪt/ lemah.", "a": "audio/vocab-27-w07.mp3"}, {"w": "<b>budget<\/b> /ˈbʌdʒ.ɪt/", "m": "anggaran; rencana pembagian uang; menyusun anggaran", "rd": [["budget", "/ˈbʌdʒ.ɪt/", "anggaran; rencana pembagian uang; menyusun anggaran"]], "n": "BUD-get: tekanan di BUD. /ʌ/ pendek; /dʒ/ bergetar seperti judge. Akhir -et = /ɪt/, bukan /et/.", "a": "audio/vocab-27-w08.mp3"}, {"w": "<b>splurge<\/b> /splɝːdʒ/", "m": "menghamburkan uang untuk sesuatu yang mewah atau menyenangkan", "rd": [["splurge", "/splɝːdʒ/", "menghamburkan uang untuk sesuatu yang mewah atau menyenangkan"]], "n": "SPLURGE: satu suku kata, gugus awal /spl/ tanpa vokal tambahan (bukan se-pe-lurge). /ɝː/ = bibir rileks.", "a": "audio/vocab-27-w09.mp3"}, {"w": "<b>make ends meet<\/b> /meɪk endz miːt/", "m": "mencukupi kebutuhan dengan penghasilan yang pas-pasan", "rd": [["make ends meet", "/meɪk endz miːt/", "mencukupi kebutuhan dengan penghasilan yang pas-pasan"]], "n": "Tekanan di MAKE, ENDS, MEET (kata isi). Akhir ends = /endz/. Idiom tetap: jangan ubah menjadi “make both ends meet”.", "a": "audio/vocab-27-w10.mp3"}, {"w": "<b>expenditure<\/b> /ɪkˈspen.dɪ.tʃɚ/", "m": "jumlah uang yang dikeluarkan (lebih formal daripada spending)", "rd": [["expenditure", "/ɪkˈspen.dɪ.tʃɚ/", "jumlah uang yang dikeluarkan (lebih formal daripada spending)"]], "n": "ex-SPEN-di-ture: tekanan di SPEN. Akhir -ture = /tʃɚ/ (seperti teacher). Kata ini lebih resmi, dipakai di laporan.", "a": "audio/vocab-27-w11.mp3"}, {"w": "<b>disposable income<\/b> /dɪˈspoʊ.zə.bəl ˈɪn.kʌm/", "m": "sisa penghasilan setelah pajak dan tagihan wajib, yang bebas dibelanjakan", "rd": [["disposable income", "/dɪˈspoʊ.zə.bəl ˈɪn.kʌm/", "sisa penghasilan setelah pajak dan tagihan wajib, yang bebas dibelanjakan"]], "n": "dis-PO-sa-ble IN-come: tekanan di PO dan IN. /oʊ/ pada PO diftong; income ditekan di awal: IN-come.", "a": "audio/vocab-27-w12.mp3"}, {"w": "<b>tuition<\/b> /tuːˈɪʃ.ən/", "m": "biaya kuliah; pengajaran", "rd": [["tuition", "/tuːˈɪʃ.ən/", "biaya kuliah; pengajaran"]], "n": "tu-I-tion: tekanan di I (sebelum -tion), /tuːˈɪʃ.ən/. Bukan TOO-shun. Suku pertama /tuː/ panjang.", "a": "audio/vocab-27-w13.mp3"}, {"w": "<b>break even<\/b> /ˌbreɪk ˈiː.vən/", "m": "mencapai titik impas: pendapatan sama dengan biaya", "rd": [["break even", "/ˌbreɪk ˈiː.vən/", "mencapai titik impas: pendapatan sama dengan biaya"]], "n": "break EV-en: tekanan di EV (/iː/ panjang). Dua kata, dua tekanan: BREAK sekunder, EV utama. Akhir -en = /ən/.", "a": "audio/vocab-27-w14.mp3"}, {"w": "<b>bargain<\/b> /ˈbɑːr.ɡɪn/", "m": "barang yang dijual jauh di bawah harga wajar; kesepakatan", "rd": [["bargain", "/ˈbɑːr.ɡɪn/", "barang yang dijual jauh di bawah harga wajar; kesepakatan"]], "n": "BAR-gain: tekanan di BAR (/ɑːr/ mulut terbuka lebar). Akhir -gain = /ɡɪn/ lemah, bukan /ɡeɪn/.", "a": "audio/vocab-27-w15.mp3"}]}, {"t": "pron", "title": "Pasangan bunyi dan tekanan", "instr": "Dengarkan perbedaannya, lalu tirukan.", "items": [{"w": "<b>afford /əˈfɔːrd/ vs offered /ˈɔː.fɚd/<\/b>", "m": "mampu membeli vs menawarkan (lampau)", "rd": [["afford", "/əˈfɔːrd/", "mampu membayar"], ["offered", "/ˈɔː.fɚd/", "menawarkan (lampau)"]], "n": "Tekanan berbeda: afFORD (suku kedua) vs OFfered (suku pertama). Offered berakhir -ed = /d/ setelah /ɚ/, dengan /ɔː/ di awal.", "a": "audio/vocab-27-pair1.mp3"}, {"w": "<b>cheap /tʃiːp/ vs chip /tʃɪp/<\/b>", "m": "murah vs kepingan kecil", "rd": [["cheap", "/tʃiːp/", "murah"], ["chip", "/tʃɪp/", "keping kecil; keripik"]], "n": "/iː/ pada cheap panjang dan bibir melebar; /ɪ/ pada chip pendek dan santai. Pasangan ini sering tertukar oleh penutur Indonesia.", "a": "audio/vocab-27-pair2.mp3"}, {"w": "<b>rise /raɪz/ vs rice /raɪs/<\/b>", "m": "naik vs nasi", "rd": [["rise", "/raɪz/", "naik; kenaikan"], ["rice", "/raɪs/", "nasi; beras"]], "n": "Beda hanya di konsonan akhir: /z/ bergetar (rise), /s/ tanpa getar (rice). Vokal /aɪ/ pada rise sedikit lebih panjang.", "a": "audio/vocab-27-pair3.mp3"}, {"w": "<b>debt /det/ vs dent /dent/<\/b>", "m": "utang vs penyok", "rd": [["debt", "/det/", "utang"], ["dent", "/dent/", "penyok"]], "n": "Huruf b pada debt tidak dibunyikan: /det/. Dent punya bunyi /n/ sebelum /t/. Dengarkan hidung pada dent.", "a": "audio/vocab-27-pair4.mp3"}], "check": ["Saya mengucap tekanan inflation di -FLA- dan tuition di -I-.", "Saya membedakan tekanan afFORD dan OFfered, serta tidak membunyikan t pada mortgage.", "Saya membedakan cheap /iː/ dan chip /ɪ/, serta rise /z/ dan rice /s/.", "Saya membedakan /ɔːr/ (afford, port) dan /ɑːr/ (bargain, part).", "Saya mengucap splurge dan instalment tanpa menyisipkan vokal, serta thirteen (-TEEN) dan thirty (THIR-).", "Saya bisa mengucap seluruh daftar 15 kata tanpa melihat teks."]}, {"t": "mcq", "title": "Pilihan ganda: pronunciation", "instr": "Pilih satu jawaban.", "qs": [{"q": "Where is the main stress in “inflation” /ɪnˈfleɪ.ʃən/?", "opts": ["on the first syllable: IN-fla-tion", "on the last syllable: in-fla-TION", "on the second syllable: in-FLA-tion", "all syllables equally"], "ans": 2, "why": ["Suku pertama lemah /ɪn/. Contoh: “information” = in-for-MA-tion, bukan IN-for-ma-tion.", "Akhiran -tion tidak pernah ditekan. Contoh: “station” = STA-tion.", "Benar. Akhiran -tion menarik tekanan ke suku sebelumnya: in-FLA-tion. Contoh: “education” = ed-u-CA-tion.", "Tekanan sama rata terdengar seperti mengeja. Contoh: “banana” = ba-NA-na."], "tip": "Kata berakhiran -tion: tekanan tepat sebelum -tion (inflation, tuition, deposition)."}, {"q": "Which letter is NOT pronounced in “mortgage”?", "opts": ["the letter g", "the letter t", "the letter r", "the letter o"], "ans": 1, "why": ["Huruf g tetap dibunyikan sebagai /dʒ/ di akhir: /ˈmɔːrɡɪdʒ/. Contoh: “age” /eɪdʒ/.", "Benar. Huruf t di mortgage tidak dibunyikan. Contoh: “castle” /ˈkæs.əl/ dan “listen” /ˈlɪs.ən/ juga punya t yang bisu.", "Huruf r dibunyikan pada aksen Amerika: /ˈmɔːr/. Contoh: “morning” /ˈmɔːr.nɪŋ/.", "Huruf o dibunyikan sebagai /ɔː/. Contoh: “more” /mɔːr/."], "tip": "mortgage /ˈmɔːr.ɡɪdʒ/: tidak ada /t/."}, {"q": "Which word has the stress at the END: “thirteen” or “thirty”?", "opts": ["thirteen: thir-TEEN", "thirty: thir-TY", "both are stressed at the end", "neither word is stressed"], "ans": 0, "why": ["Benar. Angka -teen ditekan di akhir dengan vokal panjang: thir-TEEN. Contoh: “fourteen” = four-TEEN.", "Thirty ditekan di awal: THIR-ty. Contoh: “forty” = FOR-ty.", "Hanya -teen yang ditekan di akhir; -ty tidak. Contoh: “fifty” = FIF-ty.", "Setiap kata punya satu suku yang ditekan. Contoh: “money” = MO-ney."], "tip": "-TEEN: tekanan akhir (13-19). -ty: tekanan awal (30-90)."}, {"q": "Which pair differs mainly in /ɔːr/ versus /ɑːr/?", "opts": ["rise – rice", "cheap – chip", "port – part", "debt – dent"], "ans": 2, "why": ["rise – rice berbeda di konsonan akhir /z/ vs /s/. Contoh: “price – prize”.", "cheap – chip berbeda di /iː/ vs /ɪ/. Contoh: “sheep – ship”.", "Benar. port /pɔːrt/ (bibir bulat) vs part /pɑːrt/ (mulut terbuka lebar). Contoh: “born – barn”.", "debt – dent berbeda karena ada /n/ pada dent. Contoh: “bet – bent”."], "tip": "Bibir bulat untuk /ɔːr/ (afford, mortgage); mulut terbuka lebar untuk /ɑːr/ (bargain, part)."}, {"q": "How is “disposable” /dɪˈspoʊ.zə.bəl/ stressed?", "opts": ["on the first syllable: DIS-po-sa-ble", "on the second syllable: dis-PO-sa-ble", "on the third syllable: dis-po-SA-ble", "on the last syllable: dis-po-sa-BLE"], "ans": 1, "why": ["Suku pertama lemah /dɪ/. Contoh: “disappear” = dis-ap-PEAR, tekanan di akhir.", "Benar. Tekanan utama pada PO (/oʊ/ diftong): dis-PO-sa-ble. Contoh: “dispose” = dis-POSE.", "Suku ketiga adalah schwa /zə/ yang lemah. Contoh: “reasonable” = REA-son-a-ble.", "-ble pendek dan lemah /bəl/. Contoh: “table” = TA-ble."], "tip": "Kata dengan akhiran -able biasanya tidak menarik tekanan ke akhiran: dis-PO-sa-ble."}, {"q": "Which word ends with the sound /dʒ/ (like judge)?", "opts": ["batch", "cheap", "rice", "splurge"], "ans": 3, "why": ["batch berakhir /tʃ/ tanpa getar. Contoh: “catch” /kætʃ/.", "cheap berakhir /p/. Contoh: “keep” /kiːp/.", "rice berakhir /s/. Contoh: “nice” /naɪs/.", "Benar. splurge /splɝːdʒ/ berakhir /dʒ/ bergetar. Contoh: “badge” /bædʒ/ dan “mortgage” /ˈmɔːr.ɡɪdʒ/ juga berakhir /dʒ/."], "tip": "/dʒ/ bergetar (budget, splurge, mortgage); /tʃ/ tanpa getar (batch, cheap)."}]}]}]}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var LET='ABCD';
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var main=document.getElementById('main'),tabsEl=document.getElementById('tabs');
+var totals={}, scores={}, sumEl=document.getElementById('sumscore');
+function updSum(){var a=0,b=0;Object.keys(totals).forEach(function(k){a+=scores[k]||0;b+=totals[k]});sumEl.textContent='Skor total '+a+' dari '+b}
+function norm(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[\s。，、！？,.!?~'’"“”]+/g,'')}
+function mcq(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q+'</span></p>';
+    var os=el('div','opts');os.style.paddingLeft='0';
+    q.opts.forEach(function(o,i){var bt=el('button','o','<span class="L">'+LET[i]+'</span><span class="ot">'+o+'</span>');bt.type='button';os.appendChild(bt)});
+    qb.appendChild(os);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    os.querySelectorAll('.o').forEach(function(bt,i){bt.addEventListener('click',function(){
+      if(done)return;done=true;dn++;
+      var ok=(i===q.ans);if(ok){sc++;scores[key]=sc}
+      os.children[q.ans].classList.add('good');
+      var h='';
+      if(ok){res.textContent='Benar. Jawaban: '+LET[q.ans]+'.';res.className='res good';
+        h+='<div class="blk"><p class="pill">Kenapa benar</p><p>'+q.why[q.ans]+'</p></div>';
+      }else{os.children[i].classList.add('bad');res.textContent='Kurang tepat. Jawaban yang benar: '+LET[q.ans]+'.';res.className='res bad';
+        h+='<div class="blk"><p class="pill">Kenapa pilihanmu salah ('+LET[i]+')</p><p>'+q.why[i]+'</p></div>';
+        h+='<div class="blk"><p class="pill">Jawaban benar ('+LET[q.ans]+')</p><p>'+q.why[q.ans]+'</p></div>';
+      }
+      if(q.tip)h+='<div class="blk"><p class="pill">Tip</p><p>'+q.tip+'</p></div>';
+      h+='<details class="det"><summary>Alasan semua opsi</summary><ul>'+q.why.map(function(w,k){return '<li><b>'+LET[k]+'.</b> '+w+'</li>'}).join('')+'</ul></details>';
+      qa.innerHTML=h;qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    })});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){mcq(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function fill(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  if(b.bank)card.appendChild(el('div','bank',b.bank.map(function(w){return '<span>'+w+'</span>'}).join('')));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q.replace(/___/g,'<span class="blank"></span>')+(q.hint?' <span class="ir">('+q.hint+')</span>':'')+'</span></p>';
+    var row=el('div','fillrow');
+    var inp=el('input');inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','none');inp.setAttribute('aria-label','Jawaban soal '+(qi+1));
+    var bt=el('button','btn','Periksa');bt.type='button';
+    row.appendChild(inp);row.appendChild(bt);qb.appendChild(row);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    function check(){
+      if(done)return;if(!inp.value.trim()){res.textContent='Isi jawabannya dulu.';return}
+      done=true;dn++;
+      var ok=q.ans.some(function(a){return norm(a)===norm(inp.value)});
+      if(ok){sc++;scores[key]=sc;res.textContent='Benar.';res.className='res good';inp.className='good'}
+      else{res.textContent='Belum tepat. Jawaban: '+q.ans[0];res.className='res bad';inp.className='bad'}
+      inp.disabled=true;bt.disabled=true;
+      qa.innerHTML='<div class="blk"><p class="pill">Jawaban benar</p><p>'+q.show+'</p></div><div class="blk"><p class="pill">Alasan dan contoh</p><p>'+q.e+'</p></div>'+(ok?'':'<div class="blk"><p class="pill">Tip</p><p>'+(q.tip||'Baca lagi catatan pola di tab sebelumnya, lalu coba ulang.')+'</p></div>');
+      qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    }
+    bt.addEventListener('click',check);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){fill(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function pron(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  var chk=null;
+  (b.items||[]).forEach(function(it){
+    var r=el('div','prow');
+    var rd=(it.rd||[]).map(function(x){return '<li class="rw"><b>'+x[0]+'</b> <span class="rdr">'+x[1]+'</span>'+(x[2]?' = <span class="rda">'+x[2]+'</span>':'')+'</li>'}).join('');
+    r.innerHTML='<div class="top"><span class="pw">'+it.w+'</span><span class="ir">'+it.m+'</span></div>'+(rd?'<ul class="rd">'+rd+'</ul>':'')+(it.n?'<p class="cn">'+it.n+'</p>':'')+
+      '<audio controls preload="metadata" src="'+it.a+'"></audio><a class="dl" href="'+it.a+'" download>Unduh mp3</a>';
+    card.appendChild(r);
+  });
+  if(b.check){
+    card.appendChild(el('h3',null,'Daftar periksa pelafalan (dicentang sendiri)'));
+    card.appendChild(el('p','instr','Ini penilaian mandiri, bukan penilaian suara otomatis. Dengarkan, tirukan dengan suara keras, lalu centang yang sudah terasa pas.'));
+    chk=el('div','chk');
+    b.check.forEach(function(t,i){var l=el('label',null,'<input type="checkbox"><span>'+t+'</span>');chk.appendChild(l)});
+    card.appendChild(chk);
+    var cnt=el('p','score','0 dari '+b.check.length+' tercentang');
+    chk.addEventListener('change',function(){cnt.textContent=chk.querySelectorAll('input:checked').length+' dari '+b.check.length+' tercentang'});
+    card.appendChild(cnt);
+  }
+}
+function writing(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  card.appendChild(el('div','blk','<p class="pill">Tingkat</p><p>'+b.level+'</p>'));
+  card.appendChild(el('div','blk','<p class="pill">Soal</p><p>'+b.prompt+'</p>'));
+  var ta=el('textarea','wr');ta.setAttribute('aria-label','Tulisanmu');ta.placeholder=b.placeholder||'Tulis di sini...';card.appendChild(ta);
+  var cnt=el('p','sub','');card.appendChild(cnt);
+  card.appendChild(el('p','pill','Cek mandiri otomatis (hanya memeriksa hal yang bisa dihitung)'));
+  var ul=el('ul','ck');b.checks.forEach(function(c){ul.appendChild(el('li',null,c.label))});card.appendChild(ul);
+  function sentences(t){return (t.match(/[^.!?。！？]+[.!?。！？]+|[^.!?。！？]+$/g)||[]).filter(function(x){return x.trim()}).length}
+  function words(t){return (t.trim().match(/\S+/g)||[]).length}
+  function run(){
+    var t=ta.value;cnt.textContent=sentences(t)+' kalimat · '+words(t)+' kata · '+t.length+' karakter';
+    b.checks.forEach(function(c,i){
+      var ok=false;
+      if(c.kind==='sent')ok=sentences(t)>=c.min&&sentences(t)<=c.max;
+      else if(c.kind==='re')ok=new RegExp(c.re,'i').test(t);
+      else if(c.kind==='cap'){var ss=(t.match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim()}).filter(Boolean);ok=ss.length>0&&ss.every(function(x){return /^[A-Z]/.test(x)})}
+      else if(c.kind==='end')ok=/[.!?。！？]\s*$/.test(t.trim());
+      var li=ul.children[i];li.className=t.trim()?(ok?'ok':'no'):'';
+    });
+  }
+  ta.addEventListener('input',run);run();
+  var inst=el('div','summary','<b>Koreksi oleh Claude.</b> Halaman ini tidak bisa mengoreksi tulisan bebas. Tekan tombol di bawah, lalu tempel hasilnya di Project khusus (mis. “Koreksi Writing”) di aplikasi Claude. Claude akan membalas dengan kesalahan beserta alasan, versi perbaikan, skor per kriteria, dan 3 catatan prioritas.');
+  card.appendChild(inst);
+  var cb=el('button','btn','Salin untuk dikoreksi Claude');cb.type='button';
+  var msg=el('p','sub','');msg.setAttribute('aria-live','polite');
+  cb.addEventListener('click',function(){
+    var txt=b.copy.replace('{{ANSWER}}',ta.value.trim()||'(belum ditulis)');
+    function ok(){msg.textContent='Tersalin. Tempel di Project koreksi Writing.'}
+    function fb(){var t=el('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){msg.textContent='Gagal menyalin. Blok teksnya manual.'}document.body.removeChild(t)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb)}else{fb()}
+  });
+  card.appendChild(cb);card.appendChild(msg);
+  var det=el('details','det','<summary>Contoh jawaban model dan rubrik</summary>'+'<div class="mdl" style="margin-top:8px">'+b.model+'</div><div class="blk" style="margin-top:8px"><p class="pill">Rubrik</p><ul>'+b.rubric.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul></div>');
+  card.appendChild(det);
+}
+var tabs=D.tabs;
+tabs.forEach(function(t){
+  var a=el('a',null,t.label);a.href='#'+t.id;a.setAttribute('data-t',t.id);tabsEl.querySelector('.grp').appendChild(a);
+  var pack=el('section','pack');pack.id=t.id;main.appendChild(pack);
+  t.blocks.forEach(function(b,bi){
+    var card=el('div','card');pack.appendChild(card);
+    var key=t.id+'-'+bi;
+    if(b.t==='html')card.innerHTML=b.html;
+    else if(b.t==='mcq')mcq(card,b,key);
+    else if(b.t==='fill')fill(card,b,key);
+    else if(b.t==='pron')pron(card,b);
+    else if(b.t==='writing')writing(card,b);
+  });
+});
+var packs=document.querySelectorAll('.pack'),ta=document.querySelectorAll('#tabs a');
+function show(sc){var id=(location.hash||'').replace('#','');var ok=false;packs.forEach(function(p){if(p.id===id)ok=true});if(!ok)id=tabs[0].id;
+  packs.forEach(function(p){p.hidden=(p.id!==id)});ta.forEach(function(a){if(a.getAttribute('data-t')===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sc)window.scrollTo(0,0)}
+window.addEventListener('hashchange',function(){show(true)});show(false);
+document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){
+  var c=b.getAttribute('data-tog');var on=document.body.classList.toggle(c);
+  b.setAttribute('aria-pressed',on?'false':'true');b.textContent=b.getAttribute('data-l')+': '+(on?'Off':'On');});});
+updSum();
+})();
+</script>
+</body>
+</html>
