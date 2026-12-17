@@ -28,6 +28,9 @@ for jenis, bulans in data.items():
         for f in sorted(files, key=lambda x: int(re.search(r'_(\d+)_\d{2}_\d{4}\.html$', x).group(1)) if re.search(r'_(\d+)_\d{2}_\d{4}\.html$', x) else 0, reverse=True):
             pdf = f[:-5] + ".pdf"
             pl = f' · <a href="{jenis}/{bln}/{pdf}">PDF</a>' if os.path.exists(os.path.join(jp_ := os.path.join(root, jenis, bln), pdf)) else ""
+            tul = f[:-5] + "_tulis.pdf"
+            if os.path.exists(os.path.join(root, jenis, bln, tul)):
+                pl += f' · <a href="{jenis}/{bln}/{tul}">Lembar tulis</a>'
             out.append(f'<li><a href="{jenis}/{bln}/{f}">{html.escape(label(f))}</a>{pl}</li>')
         out.append("</ul>")
 

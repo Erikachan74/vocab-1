@@ -293,19 +293,33 @@ JA_META = {
 }
 ZH_ARTI = {"爱": ("cinta; suka", "爱好 àihào = hobi"), "喂": ("halo (telepon); memberi makan", "喂，你好！ Wèi, nǐ hǎo! = Halo!")}
 
-def meta_zh(ch, h, arti_cli):
+def meta_zh(ch, h, arti_cli, ov=None):
+    ov = ov or {}
     d = zh_dict(ch)
-    py = ", ".join(d.get("pinyin", []))
+    py = ov.get("pinyin") or ", ".join(d.get("pinyin", []))
     arti, contoh = ZH_ARTI.get(ch, (d.get("definition", ""), ""))
-    arti = arti_cli.get(ch, arti)
+    arti = ov.get("arti") or arti_cli.get(ch, arti)
+    contoh = ov.get("contoh", contoh)
     extra = ["Arti: %s" % arti]
     if contoh:
         extra.append("Contoh: %s" % contoh)
     return {"judul": ch, "footer": ZH_FOOTER, "extra": extra,
             "info": [("部首:", d.get("radical", "")), ("笔画:", str(len(h.strokes))), ("拼音:", py), ("结构:", struktur(d.get("decomposition", "")))]}
 
-def meta_ja(ch, h):
-    m = JA_META.get(ch, {"kategori": "kanji", "bushu": "", "baca": "", "arti": "", "contoh": ""})
+def ja_bushu(ch):
+    code = "%05x" % ord(ch)
+    try:
+        svg = open(os.path.join(CACHE, code + ".svg"), encoding="utf-8").read()
+        m = re.search(r'kvg:element="([^"]+)"[^>]*kvg:radical="general"', svg) or re.search(r'kvg:radical="general"[^>]*kvg:element="([^"]+)"', svg)
+        return m.group(1) if m else "—"
+    except Exception:
+        return "—"
+
+def meta_ja(ch, h, ov=None):
+    m = dict(JA_META.get(ch, {"kategori": "kanji", "bushu": "", "baca": "", "arti": "", "contoh": ""}))
+    m.update(ov or {})
+    if not m.get("bushu"):
+        m["bushu"] = ja_bushu(ch)
     return {"judul": ch, "footer": JA_FOOTER,
             "extra": [x for x in ["Arti: %s" % m["arti"] if m["arti"] else "", "Contoh: %s" % m["contoh"] if m["contoh"] else ""] if x],
             "info": [("種類:", m["kategori"]), ("部首:", m["bushu"]), ("画数:", str(len(h.strokes))), ("読み:", m["baca"])]}
@@ -316,18 +330,20 @@ def main():
     ap.add_argument("huruf", nargs="+")
     ap.add_argument("-o", "--out", required=True)
     ap.add_argument("--arti", action="append", default=[], help='huruf="arti"')
+    ap.add_argument("--meta", help="JSON {huruf: {arti, contoh, pinyin (zh), baca/kategori/bushu (ja)}} dari kelas Vocab hari itu")
     a = ap.parse_args()
     arti_cli = dict(x.split("=", 1) for x in a.arti)
+    metaov = json.load(open(a.meta, encoding="utf-8")) if a.meta else {}
     pages = []
     for ch in a.huruf:
         if a.bahasa == "zh":
             h = muat_zh(ch)
-            pages.append(halaman(h, meta_zh(ch, h, arti_cli)))
+            pages.append(halaman(h, meta_zh(ch, h, arti_cli, metaov.get(ch))))
         else:
             h = muat_ja(ch)
-            pages.append(halaman(h, meta_ja(ch, h)))
+            pages.append(halaman(h, meta_ja(ch, h, metaov.get(ch))))
     html = '<!doctype html><html><head><meta charset="utf-8"><style>%s</style></head><body>%s%s</body></html>' % (CSS, DEFS, "".join(pages))
-    hp = os.path.splitext(a.out)[0] + ".html"
+    hp = os.path.join(tempfile.mkdtemp(), "lembar.html")
     open(hp, "w", encoding="utf-8").write(html)
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
