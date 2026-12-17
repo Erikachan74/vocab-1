@@ -11,7 +11,7 @@ Data (diunduh dari paket/GitHub yang dapat dijangkau sesi cloud, simpan di cache
   Jepang:   KanjiVG (raw.githubusercontent.com/KanjiVG/kanjivg/master/kanji/<kode5hex>.svg), CC BY-SA 3.0.
 Satu halaman A4 per huruf: header (radikal, jumlah goresan, bacaan, struktur, arti), baris urutan goresan
 (goresan baru merah), baris panah arah, baris goresan tunggal, baris susunan bertahap, baris huruf pudar, baris kosong.
-Nama goresan Mandarin dibuat otomatis dari bentuk garis tengah goresan (perkiraan; goresan langka bisa keliru).
+Nama goresan Mandarin dari cnchar (npm, MIT), dicocokkan dengan 248 hanzi HSK 1: jumlah goresan sama semua; bila cnchar memberi dua pilihan (横撇|横钩) dipilih lewat bentuk garis. Cadangan: tebakan dari bentuk garis (cocok ~84%).
 Render: Chrome headless (playwright).
 """
 import argparse, json, math, os, re, subprocess, sys, tempfile, urllib.request
@@ -137,10 +137,36 @@ class Huruf:
     def __init__(self, kind, strokes, vb):
         self.kind, self.strokes, self.vb = kind, strokes, vb
 
+_cn = {}
+def cn_nama(ch):
+    """Nama goresan dari paket npm cnchar + cnchar-order (MIT); None bila tidak tersedia."""
+    if ch not in _cn:
+        d = os.path.join(CACHE, "cn")
+        try:
+            if not os.path.isdir(os.path.join(d, "node_modules", "cnchar-order")):
+                os.makedirs(d, exist_ok=True)
+                subprocess.run(["npm", "install", "cnchar@3.2.6", "cnchar-order@3.2.6"], cwd=d, check=True, capture_output=True)
+            js = ("const c=require('cnchar');c.use(require('cnchar-order'));"
+                  "process.stdout.write(JSON.stringify(process.argv[1].split('').map(x=>x.stroke('order','name')[0])))")
+            r = subprocess.run(["node", "-e", js, ch], cwd=d, check=True, capture_output=True, text=True)
+            _cn[ch] = json.loads(r.stdout)[0]
+        except Exception:
+            _cn[ch] = None
+    return _cn[ch]
+
 def muat_zh(ch):
     d = zh_data(ch)
     st = [{"d": p, "med": m} for p, m in zip(d["strokes"], d["medians"])]
-    return Huruf("zh", st, 1024)
+    h = Huruf("zh", st, 1024)
+    h.names = None
+    cn = cn_nama(ch)
+    if cn and len(cn) == len(st):
+        h.names = []
+        for i, n in enumerate(cn):
+            opts = re.sub(r"\d+$", "", n).split("|")
+            mine = nama_goresan(st[i]["med"])
+            h.names.append(mine if (len(opts) > 1 and mine in opts) else opts[0])
+    return h
 
 def muat_ja(ch):
     code = "%05x" % ord(ch)
@@ -189,7 +215,7 @@ def baris_cells(cells, n=10, label=None):
 
 def nama_label(h, i):
     if h.kind == "zh":
-        return nama_goresan(h.strokes[i]["med"])
+        return h.names[i] if getattr(h, "names", None) else nama_goresan(h.strokes[i]["med"])
     return str(i + 1)
 
 def halaman(h, meta):
@@ -256,7 +282,7 @@ DEFS = ('<svg width="0" height="0" style="position:absolute"><defs>'
         '<marker id="mk-s" orient="auto" markerUnits="strokeWidth" markerWidth="4" markerHeight="4" refX="2" refY="2"><circle cx="2" cy="2" r="1.4" fill="#111"/></marker>'
         '</defs></svg>')
 
-ZH_FOOTER = "Data goresan: Make Me a Hanzi (Arphic Public License). Nama goresan dibuat otomatis dari bentuk garis, perkiraan. Tata letak: lembar latihan buatan sendiri."
+ZH_FOOTER = "Data goresan: Make Me a Hanzi (Arphic Public License). Nama goresan: cnchar (MIT); bila tidak tersedia, perkiraan dari bentuk garis. Tata letak: lembar latihan buatan sendiri."
 JA_FOOTER = "Data goresan: KanjiVG, © Ulrich Apel dkk., CC BY-SA 3.0 (kanjivg.tagaini.net). Tata letak: lembar latihan buatan sendiri."
 
 # metadata Jepang kecil untuk contoh; pipeline harian mengisi dari kelas Vocab (arti) dan Kanjidic (bacaan, CC BY-SA 4.0)
