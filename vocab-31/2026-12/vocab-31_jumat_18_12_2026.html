@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocab 31 · Inggris B2 · Housing and Urban Living</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; sticky tabs pick a lesson and language; each pack runs audio, quiz, summary, transcript, grammar, vocabulary. */
+:root{
+  --bg:#E8F0FC; --surface:#ffffff; --ink:#14204a; --muted:#56638a;
+  --head:#1C3275; --fill:#1C3275; --on-fill:#ffffff; --gold:#F5A623; --line:#cfdaf0;
+  --good:#17724a; --good-bg:#e0f3e8; --bad:#a8231b; --bad-bg:#fbe6e4; --soft:#f3f7fe; --zebra:#f1f3f7;
+  --f-body:'Noto Sans','Noto Sans SC','Noto Sans JP','Noto Sans CJK SC','Noto Sans CJK JP','Noto Sans CJK TC',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+    --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+    --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+  --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+  --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:1.7rem;line-height:1.2;color:var(--head);text-wrap:balance}
+h2{margin:0;font-size:1.25rem;line-height:1.3;color:var(--head);text-wrap:balance}
+h3{margin:0;font-size:1.05rem;color:var(--head)}
+h4{margin:0;font-size:1rem;color:var(--head)}
+p{margin:0}
+.sub{color:var(--muted)}
+.how{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gl{font-size:.8rem;font-weight:700;color:var(--muted);width:100%}
+.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--head);text-decoration:none;font-weight:500;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current="page"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill);font-weight:700}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pack{display:flex;flex-direction:column;gap:20px}
+.pack[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;gap:16px}
+.card header{display:flex;flex-direction:column;gap:4px}
+audio{width:100%;color-scheme:light dark}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;counter-reset:q}
+.q{counter-increment:q;display:flex;flex-direction:column;gap:10px}
+.qt{font-weight:700;display:flex;gap:10px}
+.qt::before{content:counter(q);flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-size:.85rem;font-weight:700;margin-top:2px}
+.qx{flex:1;min-width:0}
+.opts{display:flex;flex-direction:column;gap:8px;padding-left:2.5rem}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.ot{flex:1;min-width:0}
+.o:hover{border-color:var(--head)}
+.o .L{flex:none;width:1.5rem;height:1.5rem;border-radius:6px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--head);margin-top:1px}
+.q.answered .o{cursor:default}
+.q.answered .o:hover{border-color:var(--line)}
+.o.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.o.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.ex{margin-left:2.5rem;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0;font-size:.93rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.score{font-weight:700;color:var(--head)}
+.btn{font:inherit;font-weight:500;background:transparent;color:var(--head);border:1px solid var(--head);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.btn[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.seg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quizbox{display:flex;flex-direction:column;gap:16px}
+.summary{background:var(--soft);border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0}
+/* stacked foreign text over reading */
+.g{display:inline-block;white-space:nowrap;margin-block:3px;vertical-align:top}
+.c{display:inline-flex;flex-direction:column;align-items:center;padding:0 1px;vertical-align:top}
+.h{font-size:1.28em;line-height:1.3}
+.p{font-size:.6em;line-height:1.15;color:var(--muted);font-weight:500;letter-spacing:.01em}
+.zhq{font-size:1.05rem}
+.o .zhq,.qt.zhq{font-size:1rem}
+.pack.ja-r .pk{display:none}
+.pack:not(.ja-r) .pr{display:none}
+.turns{display:flex;flex-direction:column;gap:10px}
+.turn{display:grid;grid-template-columns:4.6rem 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--soft);border-left:5px solid var(--line)}
+.turn.m{border-left-color:var(--gold)}
+.turn.l{border-left-color:var(--fill)}
+.turn.n .say{color:var(--muted)}
+.who{font-weight:700;color:var(--head);text-align:center}
+.say{line-height:1.45}
+.gp{background:var(--soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.gp .mean{font-weight:500}
+.gp .note{font-size:.92rem;color:var(--muted)}
+.exs{display:flex;flex-direction:column;gap:8px}
+.exl{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--surface);border-radius:8px;border:1px solid var(--line)}
+.exl .gloss{font-size:.9rem;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--fill);color:var(--on-fill);text-align:left;font-weight:700;padding:8px 12px;white-space:nowrap}
+td{padding:6px 12px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+td.w{font-weight:700;font-size:1.02rem;white-space:nowrap}
+td.mn{min-width:9rem}
+.gph{display:block;line-height:1.5}
+.kw{display:flex;flex-direction:column;gap:6px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.kwr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kw .eq{color:var(--muted)}
+.ir{color:var(--muted);font-size:.88em}
+.pill{font-weight:700;color:var(--head)}
+@media (max-width:420px){.turn{grid-template-columns:1fr;gap:4px}.who{text-align:left}.opts,.ex{padding-left:0;margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.chip{display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--fill);color:var(--on-fill);font-size:.85rem;font-weight:700}
+.qa[hidden],.shared[hidden]{display:none}
+.qa{display:flex;flex-direction:column;gap:12px}
+.qb{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.qb:first-of-type{border-top:0;padding-top:0}
+.qline{font-weight:700;font-size:1.05rem;display:flex;gap:10px}
+.qline .qx{flex:1;min-width:0}
+.qn{flex:none;background:var(--fill);color:var(--on-fill);border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:700;height:fit-content;margin-top:3px}
+.res{font-weight:700}
+.res.good{color:var(--good)}.res.bad{color:var(--bad)}
+.blk{display:flex;flex-direction:column;gap:6px}
+.blk ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.pill{font-weight:700;color:var(--head)}
+.shared{display:flex;flex-direction:column;gap:20px}
+
+.nopy .p{display:none}
+.notr .tr{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card h3{margin-top:4px}
+.instr{color:var(--muted);font-size:.93rem}
+.scoreline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+.fillrow input[type=text]{flex:1;min-width:8rem;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+.fillrow input.good{border-color:var(--good);background:var(--good-bg)}
+.fillrow input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.blank{display:inline-block;min-width:3em;border-bottom:2px dotted var(--muted);margin:0 2px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--soft);border:1px dashed var(--line);border-radius:10px}
+.bank span{padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.det summary{cursor:pointer;color:var(--head);font-weight:700;min-height:32px}
+.det ul{margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.prow .top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.prow .pw{font-size:1.15rem;font-weight:700}
+.dl{font-size:.85rem;color:var(--head)}
+.chk{display:flex;flex-direction:column;gap:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;min-height:36px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+textarea.wr{width:100%;min-height:150px;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ck li::before{content:"○ ";color:var(--muted)}
+.ck li.ok::before{content:"✓ ";color:var(--good);font-weight:700}
+.ck li.no::before{content:"✗ ";color:var(--bad);font-weight:700}
+.mdl{background:var(--soft);border-left:4px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0}
+.tw table{min-width:520px}
+.fp{display:flex;flex-direction:column;gap:2px}
+.cn{font-size:.82rem;color:var(--muted)}
+footer.ft{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.fillrow .btn{white-space:nowrap}
+.hanw{font-size:1.3rem}
+.tabs a{cursor:pointer}
+.vcs{display:flex;flex-direction:column;gap:10px}
+.vc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.vh{min-width:4.2rem;font-size:1.15rem;font-weight:700}
+.vb{flex:1;min-width:11rem;display:flex;flex-direction:column;gap:4px}
+.vc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+@media (max-width:480px){.vc2{grid-template-columns:1fr}}
+.sumbar{position:static}
+.rd{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:.95rem}
+.rd .rdr{font-style:italic;color:var(--head,inherit)}
+.rd .rda{color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h1>Vocab 31: Inggris B2 · Housing and Urban Living</h1>
+    <p class="sub" lang="id">Fase 1, Jumat 18 Desember 2026. 15 kata dan ungkapan tema perumahan dan kehidupan kota (sama dengan Listening 32 dan Grammar+Writing 31), pilihan ganda, isian, dan bagian Pronunciation dengan IPA, tekanan kata, dan audio “listen and repeat”.</p>
+    <ol class="how" lang="id"><li>Mulai dari tab Kartu: kata, IPA, arti, dan contoh. Tombol Terjemahan On/Off menyembunyikan terjemahan Indonesia.</li><li>Kerjakan Pilihan ganda dan Isian. Setiap jawaban salah dibahas: kenapa salah, jawaban benar, contoh, dan tip.</li><li>Buka tab Pronunciation: putar audio (tiap baris tabel punya audio sendiri), tirukan, lalu centang daftar periksa. Daftar itu penilaian mandiri, bukan penilaian suara otomatis.</li></ol>
+    <div class="tools"><span class="score" id="sumscore">Skor total 0 dari 0</span><button type="button" class="btn" data-tog="notr" data-l="Terjemahan" aria-pressed="true">Terjemahan: On</button></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Bagian kelas"><div class="grp"></div></nav>
+  <div id="main" style="display:flex;flex-direction:column;gap:20px"></div>
+  <footer class="ft" lang="id">Sumber/acuan: CEFR B2 sampai C1 (Cambridge English Profile, topik housing, cities, dan society), Cambridge Dictionary untuk IPA (aksen Amerika). Audio: Kokoro TTS, suara bawaan af_heart (Inggris Amerika); kata tunggal lewat kalimat pembawa lalu dipotong. Kelas dibuat dengan bantuan Claude.</footer>
+</main>
+<script type="application/json" id="data">{"tabs": [{"id": "kartu", "label": "1 · Kartu", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">15 kata tema “Housing and Urban Living”<\/h3><p class=\"instr\" lang=\"id\">Tema sama dengan Listening 32 dan Grammar+Writing 31 hari ini. Level B2 ke atas: sewa dan hunian (tenancy, eviction, lease, vacant), kota dan lingkungan (suburb, sprawl, overcrowded, infrastructure, amenities, derelict, regeneration), perubahan harga (skyrocket), serta phrasal verb dan idiom (price out, on the property ladder, a roof over your head). IPA memakai aksen Amerika.<\/p><div class=\"vcs\"><div class=\"vc\"><div class=\"vh\">tenancy<\/div><div class=\"vb\"><p><b>/ˈten.ən.si/<\/b> · <span lang=\"id\">masa atau perjanjian menyewa rumah/properti<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Her tenancy lasts for twelve months, after which the landlord may raise the rent.<br><span class=\"ir tr\" lang=\"id\">Masa sewanya berlaku dua belas bulan, setelah itu pemilik boleh menaikkan sewa.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">eviction<\/div><div class=\"vb\"><p><b>/ɪˈvɪk.ʃən/<\/b> · <span lang=\"id\">pengusiran penyewa dari tempat tinggalnya<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Families facing eviction are entitled to free legal advice.<br><span class=\"ir tr\" lang=\"id\">Keluarga yang menghadapi pengusiran berhak mendapat nasihat hukum gratis.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">skyrocket<\/div><div class=\"vb\"><p><b>/ˈskaɪ.rɑː.kɪt/<\/b> · <span lang=\"id\">melonjak tajam (harga, jumlah)<\/span> <span class=\"ir\" lang=\"id\">(verb)<\/span><\/p><p class=\"exl2\">Rents have skyrocketed in the city centre over the past decade.<br><span class=\"ir tr\" lang=\"id\">Sewa melonjak tajam di pusat kota selama satu dekade terakhir.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">vacant<\/div><div class=\"vb\"><p><b>/ˈveɪ.kənt/<\/b> · <span lang=\"id\">kosong; tidak dihuni atau tidak dipakai<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">Hundreds of flats in the area have been left vacant for years.<br><span class=\"ir tr\" lang=\"id\">Ratusan flat di kawasan itu dibiarkan kosong selama bertahun-tahun.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">suburb<\/div><div class=\"vb\"><p><b>/ˈsʌb.ɝːb/<\/b> · <span lang=\"id\">kawasan permukiman di pinggir kota<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Many families have moved to the suburbs in search of larger homes.<br><span class=\"ir tr\" lang=\"id\">Banyak keluarga pindah ke pinggiran kota untuk mencari rumah yang lebih luas.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">sprawl<\/div><div class=\"vb\"><p><b>/sprɔːl/<\/b> · <span lang=\"id\">perluasan kota yang tak terkendali; menyebar tak beraturan<\/span> <span class=\"ir\" lang=\"id\">(noun / verb)<\/span><\/p><p class=\"exl2\">Urban sprawl has swallowed up farmland on the edge of the city.<br><span class=\"ir tr\" lang=\"id\">Perluasan kota yang tak terkendali telah menelan lahan pertanian di tepi kota.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">overcrowded<\/div><div class=\"vb\"><p><b>/ˌoʊ.vɚˈkraʊ.dɪd/<\/b> · <span lang=\"id\">terlalu padat; sesak penghuni<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">The overcrowded trains leave commuters standing for the whole journey.<br><span class=\"ir tr\" lang=\"id\">Kereta yang terlalu padat membuat para komuter berdiri sepanjang perjalanan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">infrastructure<\/div><div class=\"vb\"><p><b>/ˈɪn.frəˌstrʌk.tʃɚ/<\/b> · <span lang=\"id\">prasarana dasar: jalan, listrik, air, dan transportasi<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Without better infrastructure, new housing estates will only clog the roads.<br><span class=\"ir tr\" lang=\"id\">Tanpa prasarana yang lebih baik, kompleks perumahan baru hanya akan menyumbat jalan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">amenities<\/div><div class=\"vb\"><p><b>/əˈmen.ə.tiz/<\/b> · <span lang=\"id\">fasilitas pendukung di suatu tempat (taman, toko, sekolah)<\/span> <span class=\"ir\" lang=\"id\">(noun (plural))<\/span><\/p><p class=\"exl2\">The flat is close to shops, parks, and other local amenities.<br><span class=\"ir tr\" lang=\"id\">Flat itu dekat dengan toko, taman, dan fasilitas setempat lainnya.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">derelict<\/div><div class=\"vb\"><p><b>/ˈder.ə.lɪkt/<\/b> · <span lang=\"id\">terbengkalai dan rusak (bangunan atau lahan)<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">The council plans to convert a derelict warehouse into flats.<br><span class=\"ir tr\" lang=\"id\">Pemerintah daerah berencana mengubah gudang terbengkalai menjadi flat.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">regeneration<\/div><div class=\"vb\"><p><b>/rɪˌdʒen.əˈreɪ.ʃən/<\/b> · <span lang=\"id\">peremajaan atau pembaruan suatu kawasan kota<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Urban regeneration has turned the old docks into a lively district.<br><span class=\"ir tr\" lang=\"id\">Peremajaan kota telah mengubah dermaga lama menjadi kawasan yang hidup.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">lease<\/div><div class=\"vb\"><p><b>/liːs/<\/b> · <span lang=\"id\">sewa berjangka dengan kontrak; menyewa atau menyewakan dengan kontrak<\/span> <span class=\"ir\" lang=\"id\">(noun / verb)<\/span><\/p><p class=\"exl2\">They signed a five-year lease on a small shop near the station.<br><span class=\"ir tr\" lang=\"id\">Mereka menandatangani sewa lima tahun untuk sebuah toko kecil dekat stasiun.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">price out<\/div><div class=\"vb\"><p><b>/praɪs aʊt/<\/b> · <span lang=\"id\">membuat seseorang tak mampu membeli atau menyewa karena harga naik<\/span> <span class=\"ir\" lang=\"id\">(phrasal verb)<\/span><\/p><p class=\"exl2\">Rising rents are pricing young workers out of the city.<br><span class=\"ir tr\" lang=\"id\">Sewa yang naik membuat para pekerja muda tak lagi mampu tinggal di kota.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">on the property ladder<\/div><div class=\"vb\"><p><b>/ɑːn ðə ˈprɑː.pɚ.ti ˈlæd.ɚ/<\/b> · <span lang=\"id\">(idiom) mulai memiliki properti, yaitu membeli rumah pertama<\/span> <span class=\"ir\" lang=\"id\">(idiom)<\/span><\/p><p class=\"exl2\">Saving for a deposit is the hardest part of getting on the property ladder.<br><span class=\"ir tr\" lang=\"id\">Menabung uang muka adalah bagian tersulit untuk mulai memiliki rumah.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">a roof over your head<\/div><div class=\"vb\"><p><b>/ə ˈruːf ˌoʊ.vɚ jɚ ˈhed/<\/b> · <span lang=\"id\">(idiom) tempat tinggal sederhana yang menjadi kebutuhan pokok<\/span> <span class=\"ir\" lang=\"id\">(idiom)<\/span><\/p><p class=\"exl2\">After the fire, all the family wanted was a roof over their heads.<br><span class=\"ir tr\" lang=\"id\">Setelah kebakaran, yang diinginkan keluarga itu hanyalah tempat berteduh.<\/span><\/p><\/div><\/div><\/div>"}, {"t": "html", "html": "<h3 lang=\"id\">Formal dan sehari-hari<\/h3><div class=\"vcs\"><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>Rents in the capital have risen sharply, which has placed considerable strain on low-income tenants.<br><span class=\"ir tr\" lang=\"id\">Resmi: Sewa di ibu kota naik tajam, yang memberi tekanan besar pada penyewa berpenghasilan rendah.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>Rents in London have gone through the roof, and people on low pay are really struggling.<br><span class=\"ir tr\" lang=\"id\">Santai: Sewa di London sudah gila-gilaan naiknya, dan orang bergaji rendah benar-benar kesulitan.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>The local authority intends to promote the regeneration of the derelict areas near the harbour.<br><span class=\"ir tr\" lang=\"id\">Resmi: Pemerintah daerah bermaksud mendorong peremajaan kawasan terbengkalai dekat pelabuhan.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>The council wants to do up all those run-down bits by the harbour.<br><span class=\"ir tr\" lang=\"id\">Santai: Pemerintah daerah mau membenahi bagian-bagian kumuh di dekat pelabuhan itu.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>A growing number of young adults are unable to gain access to the housing market.<br><span class=\"ir tr\" lang=\"id\">Resmi: Semakin banyak orang dewasa muda tidak dapat masuk ke pasar perumahan.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>Loads of young people just can’t get on the property ladder.<br><span class=\"ir tr\" lang=\"id\">Santai: Banyak sekali anak muda yang tak bisa mulai punya rumah.<\/span><\/p><\/div><\/div>"}]}, {"id": "pilihan", "label": "2 · Pilihan ganda", "blocks": [{"t": "mcq", "title": "Pilihan ganda: kosakata B2", "instr": "Pilih satu jawaban. Pembahasan muncul setelah menjawab.", "qs": [{"q": "“Under her tenancy agreement, she cannot sublet the flat.” What is a tenancy agreement?", "opts": ["a contract to buy a house with a bank loan", "a contract that allows someone to rent a property for a period", "a certificate that a building is safe", "a tax paid by home owners"], "ans": 1, "why": ["Itu mortgage (KPR), bukan tenancy. Contoh: “take out a mortgage” = mengambil KPR.", "Benar. tenancy = hak dan masa menyewa properti; a tenancy agreement = perjanjian sewa. Contoh: “a six-month tenancy” = sewa enam bulan.", "Sertifikat keselamatan disebut safety certificate. Contoh: “a gas safety certificate” = sertifikat keselamatan gas.", "Pajak pemilik rumah disebut property tax atau council tax (BrE). Contoh: “pay council tax” = membayar pajak daerah."], "tip": "tenant (penyewa) → tenancy (masa/hak sewa); lawan: landlord / landlady."}, {"q": "After falling behind with the rent, the family faced ____ from their home of ten years.", "opts": ["evidence", "election", "eviction", "invention"], "ans": 2, "why": ["evidence = bukti. Contoh: “There is no evidence.” = Tidak ada bukti.", "election = pemilihan umum; bunyinya mirip tetapi maknanya lain. Contoh: “a general election” = pemilu nasional.", "Benar. eviction = pengusiran dari tempat tinggal; kata kerjanya evict. Contoh: “The landlord evicted them.” = Pemilik rumah mengusir mereka.", "invention = penemuan. Contoh: “the invention of the telephone” = penemuan telepon."], "tip": "face / avoid / be threatened with eviction; evict someone from + tempat."}, {"q": "House prices in the area have ____ since the new railway station opened.", "opts": ["skyrocketed", "skyscraped", "collapsed slowly", "stayed put"], "ans": 0, "why": ["Benar. skyrocket = melonjak tajam. Contoh: “Prices skyrocketed.” = Harga melonjak.", "skyscraped bukan kata kerja. Contoh: “a skyscraper” = gedung pencakar langit.", "collapsed slowly berarti runtuh perlahan, bertentangan dengan arah. Contoh: “Prices collapsed.” = Harga anjlok.", "stayed put = tetap di tempat; tidak sesuai dengan since the station opened yang menyiratkan perubahan. Contoh: “Prices stayed the same.”"], "tip": "skyrocket (verb, tanpa objek); sinonim: soar, shoot up; lawan: plummet, plunge."}, {"q": "Which sentence uses “vacant” correctly?", "opts": ["He gave a vacant of apology to the neighbours.", "She felt very vacant after the long walk.", "The vacant is on the second floor.", "The company has several vacant posts to fill this spring."], "ans": 3, "why": ["vacant tidak dipakai sebagai nomina untuk permintaan maaf. Contoh: “an apology”.", "Untuk lelah dipakai exhausted atau tired, bukan vacant. Contoh: “She felt exhausted.” (Vacant look = tatapan kosong, bukan perasaan lelah.)", "vacant adalah adjektiva, bukan nomina; nomina terkait vacancy. Contoh: “There is a vacancy.” = Ada lowongan.", "Benar. vacant post/position = lowongan kosong; vacant flat = flat kosong. Contoh: “a vacant seat” = kursi kosong."], "tip": "vacant (adj) → vacancy (noun): a vacant flat / there are no vacancies."}, {"q": "“Many young professionals now live in the suburbs and commute to the city.” Where is a suburb?", "opts": ["in the historic city centre", "on the outer edge of a city, mainly with homes", "in the middle of the countryside", "in the business district"], "ans": 1, "why": ["Pusat kota disebut city centre atau downtown. Contoh: “a flat downtown” = flat di pusat kota.", "Benar. suburb = kawasan permukiman di pinggir kota. Contoh: “a leafy suburb” = pinggiran kota yang rindang.", "Pedesaan disebut the countryside; suburb masih bagian dari wilayah kota. Contoh: “a village in the countryside”.", "Kawasan bisnis disebut business district. Contoh: “the financial district” = kawasan keuangan."], "tip": "suburb (n) → suburban (adj); in the suburbs, on the outskirts."}, {"q": "Urban ____ has covered large areas of farmland with houses, roads, and shopping centres.", "opts": ["sprawl", "spread-out", "spoil", "spring"], "ans": 0, "why": ["Benar. urban sprawl = perluasan kota yang tak terkendali. Contoh: “Planners want to limit sprawl.” = Perencana ingin membatasi perluasan tak terkendali.", "spread-out adalah adjektiva (tersebar), bukan nomina setelah urban. Contoh: “a spread-out town” = kota yang tersebar.", "spoil = merusak atau memanjakan. Contoh: “spoil a view” = merusak pemandangan.", "spring = musim semi atau mata air. Contoh: “in spring” = pada musim semi."], "tip": "urban sprawl (noun); sprawl juga verb: a town sprawling across the valley."}, {"q": "The trains are so ____ in the rush hour that many passengers cannot even get on.", "opts": ["overlooked", "overdue", "overcrowded", "overcome"], "ans": 2, "why": ["overlooked = terabaikan atau menghadap ke. Contoh: “a room overlooking the sea” = kamar yang menghadap laut.", "overdue = terlambat (tagihan, kereta). Contoh: “an overdue library book” = buku perpustakaan yang lewat tenggat.", "Benar. overcrowded = terlalu padat. Contoh: “an overcrowded classroom” = kelas yang terlalu padat.", "overcome = mengatasi. Contoh: “overcome a problem” = mengatasi masalah."], "tip": "overcrowded (adj) → overcrowding (noun): severe overcrowding."}, {"q": "“The city cannot grow without investing in infrastructure.” Which is an example of infrastructure?", "opts": ["a famous painting", "roads, water pipes, and power cables", "a person’s monthly salary", "a restaurant menu"], "ans": 1, "why": ["Lukisan termasuk karya seni, bukan prasarana. Contoh: “a work of art”.", "Benar. infrastructure = prasarana dasar seperti jalan, air, listrik, dan transportasi. Contoh: “public transport infrastructure” = prasarana angkutan umum.", "Gaji adalah penghasilan. Contoh: “a monthly income”.", "Menu bukan prasarana. Contoh: “a set menu” = menu paket."], "tip": "infrastructure selalu tak terhitung (tanpa -s): invest in / improve / upgrade infrastructure."}, {"q": "The estate has good schools, parks, and shops. The agent described these as local ____ .", "opts": ["amusements", "amendments", "ambitions", "amenities"], "ans": 3, "why": ["amusements = hiburan, biasanya permainan. Contoh: “an amusement park” = taman hiburan.", "amendments = perubahan pada dokumen atau undang-undang. Contoh: “an amendment to the law” = perubahan pada undang-undang.", "ambitions = cita-cita. Contoh: “career ambitions” = cita-cita karier.", "Benar. amenities = fasilitas yang membuat suatu tempat nyaman. Contoh: “leisure amenities” = fasilitas rekreasi."], "tip": "amenities hampir selalu jamak: local amenities, basic amenities."}, {"q": "The council plans to turn a ____ factory by the river into affordable flats.", "opts": ["derelict", "decent", "defendant", "delicate"], "ans": 0, "why": ["Benar. derelict = terbengkalai dan rusak. Contoh: “a derelict house” = rumah terbengkalai.", "decent = layak atau cukup baik; pabrik yang akan dirombak tidak digambarkan baik. Contoh: “a decent salary” = gaji layak.", "defendant = terdakwa, nomina dan bukan sifat bangunan. Contoh: “the defendant denied it”.", "delicate = rapuh atau halus. Contoh: “delicate glass” = kaca yang rapuh."], "tip": "derelict buildings / land; sinonim: abandoned, run-down."}, {"q": "Rising rents are ____ young workers ____ of the city centre.", "opts": ["costing / in", "paying / off", "pricing / out", "spending / up"], "ans": 2, "why": ["cost in tidak lazim. Contoh: “It costs a lot.” = Itu mahal.", "pay off = melunasi; tidak punya makna ini. Contoh: “pay off a debt” = melunasi utang.", "Benar. price someone out (of) = membuat seseorang tak mampu karena harga. Contoh: “Locals are being priced out of the market.” = Warga setempat tak lagi mampu masuk pasar.", "spend up tidak ada. Contoh: “spend money” = membelanjakan uang."], "tip": "be / get priced out of + market, area, city."}]}]}, {"id": "isian", "label": "3 · Isian", "blocks": [{"t": "fill", "title": "Isian", "instr": "Ketik jawaban lalu tekan Periksa. Huruf besar/kecil tidak berpengaruh. Soal bertanda kata dalam huruf kapital adalah word formation: ubah bentuk kata itu.", "qs": [{"q": "They signed a five-year ____ on a small shop near the station. (a contract for renting)", "ans": ["lease"], "show": "<b>lease<\/b>", "e": "a lease = sewa berkontrak jangka panjang. Contoh: “a ten-year lease on the office” = sewa kantor sepuluh tahun.", "hint": "satu kata", "tip": "LEASE /liːs/."}, {"q": "Hundreds of flats stand ____ while thousands of people wait for a home. (empty and not used)", "ans": ["vacant", "empty"], "show": "<b>vacant<\/b> (juga: empty)", "e": "vacant = kosong, tidak dihuni. Contoh: “vacant property” = properti kosong.", "hint": "satu kata", "tip": "VA-cant."}, {"q": "Most of the new homes are being built in the ____ , not in the city centre.", "ans": ["suburbs", "suburb"], "show": "<b>suburbs<\/b>", "e": "in the suburbs = di pinggiran kota (biasanya jamak). Contoh: “a house in the suburbs” = rumah di pinggiran kota.", "hint": "satu kata", "tip": "SUB-urbs."}, {"q": "______ has turned the old docks into a lively district of cafés and offices. (REGENERATE)", "ans": ["regeneration"], "show": "<b>regeneration<\/b>", "e": "regenerate → regeneration (nomina). Contoh: “urban regeneration” = peremajaan kota.", "hint": "word formation", "tip": "re-gen-e-RA-tion."}, {"q": "The council has done nothing about the ____ warehouse, which is now a danger to children.", "ans": ["derelict"], "show": "<b>derelict<\/b>", "e": "derelict = terbengkalai dan rusak. Contoh: “a derelict site” = lahan terbengkalai.", "hint": "satu kata", "tip": "DER-e-lict."}, {"q": "Many people can no longer afford to rent here because they have been ____ out of the market.", "ans": ["priced"], "show": "<b>priced<\/b>", "e": "be priced out of the market = tersingkir karena harga. Contoh: “priced out of the housing market”.", "hint": "satu kata", "tip": "priced /praɪst/."}, {"q": "All the family wanted after the flood was a roof over their ____ .", "ans": ["heads"], "show": "<b>heads<\/b>", "e": "a roof over your/their head(s): your berubah menurut subjek. Contoh: “a roof over my head” = tempat berteduh bagiku.", "hint": "satu kata", "tip": "idiom tetap."}, {"q": "Good public transport and a well-maintained road network are part of a city’s ____ . (basic systems such as roads, water, and power)", "ans": ["infrastructure"], "show": "<b>infrastructure<\/b>", "e": "infrastructure = prasarana dasar kota. Contoh: “digital infrastructure” = prasarana digital.", "hint": "satu kata", "tip": "IN-fra-struc-ture."}, {"q": "Saving for a deposit is the hardest part of getting on the property ____ .", "ans": ["ladder"], "show": "<b>ladder<\/b>", "e": "get on the property ladder = mulai memiliki properti. Contoh: “climb the property ladder” = naik tangga kepemilikan properti.", "hint": "satu kata", "tip": "LAD-er."}, {"q": "Rents have ____ over the past decade, rising by almost eighty per cent. (shot up very fast)", "ans": ["skyrocketed"], "show": "<b>skyrocketed<\/b>", "e": "skyrocket (verb) = melonjak tajam; present perfect karena periode hingga sekarang. Contoh: “Prices have skyrocketed.” = Harga melonjak.", "hint": "satu kata", "tip": "SKY-rock-et."}]}]}, {"id": "lafal", "label": "4 · Pronunciation", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">Bunyi dan tekanan yang perlu dijaga<\/h3><p class=\"instr\" lang=\"id\">Tiap baris punya audio contoh cara ngomongnya: dengarkan, lalu tirukan saat jeda.<\/p><div class=\"tw\"><table><thead><tr><th>Fitur<\/th><th>Contoh hari ini<\/th><th>Catatan<\/th><\/tr><\/thead><tbody><tr><td>Tekanan bergeser pada kata turunan<\/td><td>SUBurb → subURban, REgenerate → regeneRAtion<\/td><td lang=\"id\">Saat akhiran ditambahkan, tekanan sering pindah: SUB-urb menjadi sub-UR-ban, dan regeneRAtion ditekan di RA. Suku yang kehilangan tekanan melemah menjadi /ə/ atau /ɪ/.<br><audio controls preload=\"metadata\" src=\"audio/vocab-31-fitur1.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Gugus konsonan /spr/ dan /str/<\/td><td>sprawl, infrastructure — sprawl vs scrawl<\/td><td lang=\"id\">Ucapkan tiga konsonan berturut-turut tanpa menyisipkan vokal: sprawl (bukan se-pe-rawl), infrastructure. Pasangan kontras: sprawl /sprɔːl/ vs scrawl /skrɔːl/.<br><audio controls preload=\"metadata\" src=\"audio/vocab-31-fitur2.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Vokal panjang /iː/ dan pendek /ɪ/, /e/<\/td><td>lease, eviction, tenancy — lease vs less<\/td><td lang=\"id\">/iː/ (lease) panjang dengan bibir melebar. /ɪ/ (eviction) pendek dan santai. /e/ (tenancy, less) pendek dan lebih terbuka. Penutur Indonesia cenderung menyamakan ketiganya.<br><audio controls preload=\"metadata\" src=\"audio/vocab-31-fitur3.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Diftong /aɪ/, /aʊ/, dan /oʊ/<\/td><td>skyrocket, overcrowded, price out<\/td><td lang=\"id\">Diftong bergerak dari satu posisi ke posisi lain dalam satu suku kata: SKY /aɪ/, CROW /aʊ/, O /oʊ/. Jangan memendekkannya menjadi vokal tunggal.<br><audio controls preload=\"metadata\" src=\"audio/vocab-31-fitur4.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Tekanan utama dan sekunder pada kata panjang<\/td><td>INfraSTRUCture, overCROWded, regeneRAtion<\/td><td lang=\"id\">Kata panjang punya satu tekanan utama dan satu tekanan sekunder: IN-fra-STRUC-ture (utama IN), o-ver-CROW-ded (utama CROW). Suku di antaranya lemah.<br><audio controls preload=\"metadata\" src=\"audio/vocab-31-fitur5.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Suku kata lemah dan schwa /ə/<\/td><td>amenities, derelict, vacant, tenancy<\/td><td lang=\"id\">Suku tak bertekanan melemah: a-MEN-i-ties /əˈmenətiz/, DER-e-lict /ˈderəlɪkt/, VA-cant /ˈveɪkənt/. Kuncinya: satu suku kuat, sisanya cepat dan ringan.<br><audio controls preload=\"metadata\" src=\"audio/vocab-31-fitur6.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Tekanan dan penyambungan bunyi pada idiom<\/td><td>price out, on the property ladder, a roof over your head<\/td><td lang=\"id\">Kata isi ditekan, kata fungsi (the, a, over, your) lemah dan disambung: pri-SAUT, on-the-PROP-er-ty-LAD-er. Dengarkan alirannya, jangan mengeja kata per kata.<br><audio controls preload=\"metadata\" src=\"audio/vocab-31-fitur7.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Akhiran -ed: /t/, /d/, /ɪd/<\/td><td>priced out, evicted, leased — priced vs prized<\/td><td lang=\"id\">-ed dibaca /t/ setelah bunyi tak bergetar (priced /praɪst/, leased /liːst/), /d/ setelah bunyi bergetar, dan /ɪd/ setelah /t/ atau /d/ (evicted /ɪˈvɪk.tɪd/). Kontras: priced /praɪst/ vs prized /praɪzd/.<br><audio controls preload=\"metadata\" src=\"audio/vocab-31-fitur8.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><\/tbody><\/table><\/div><p class=\"instr\" lang=\"id\">Pasangan yang sering tertukar hari ini: lease/less, vacant/vacation, suburb/suburban, eviction/election. Latihan ada di bawah.<\/p>"}, {"t": "pron", "title": "Listen and repeat: 15 kata", "instr": "Setiap audio: kata, jeda 2 detik, kata lagi, jeda 2 detik. Tirukan keras-keras.", "items": [{"w": "Semua kata berurutan", "m": "listen and repeat penuh", "n": "Satu file: tiap kata diikuti jeda untuk menirukan.", "a": "audio/vocab-31-semua.mp3"}, {"w": "<b>tenancy<\/b> /ˈten.ən.si/", "m": "masa atau perjanjian menyewa rumah/properti", "rd": [["tenancy", "/ˈten.ən.si/", "masa atau perjanjian menyewa rumah/properti"]], "n": "TEN-an-cy: tekanan di TEN. Akhiran -ancy lemah /ənsi/ dan cepat; jangan menekan suku tengah (te-NAN-sy).", "a": "audio/vocab-31-w01.mp3"}, {"w": "<b>eviction<\/b> /ɪˈvɪk.ʃən/", "m": "pengusiran penyewa dari tempat tinggalnya", "rd": [["eviction", "/ɪˈvɪk.ʃən/", "pengusiran penyewa dari tempat tinggalnya"]], "n": "e-VIC-tion: tekanan di VIC (sebelum -tion). Suku awal /ɪ/ pendek dan lemah. -tion = /ʃən/. Kata kerjanya evict /ɪˈvɪkt/.", "a": "audio/vocab-31-w02.mp3"}, {"w": "<b>skyrocket<\/b> /ˈskaɪ.rɑː.kɪt/", "m": "melonjak tajam (harga, jumlah)", "rd": [["skyrocket", "/ˈskaɪ.rɑː.kɪt/", "melonjak tajam (harga, jumlah)"]], "n": "SKY-rock-et: tekanan di SKY (/aɪ/ diftong). Gugus awal /sk/ tanpa vokal sisipan. Akhiran -et = /ɪt/, bukan /et/.", "a": "audio/vocab-31-w03.mp3"}, {"w": "<b>vacant<\/b> /ˈveɪ.kənt/", "m": "kosong; tidak dihuni atau tidak dipakai", "rd": [["vacant", "/ˈveɪ.kənt/", "kosong; tidak dihuni atau tidak dipakai"]], "n": "VA-cant: tekanan di VA (/eɪ/ diftong). -cant = /kənt/ lemah. Jangan samakan dengan vacation /veɪˈkeɪ.ʃən/ yang ditekan di -CA-.", "a": "audio/vocab-31-w04.mp3"}, {"w": "<b>suburb<\/b> /ˈsʌb.ɝːb/", "m": "kawasan permukiman di pinggir kota", "rd": [["suburb", "/ˈsʌb.ɝːb/", "kawasan permukiman di pinggir kota"]], "n": "SUB-urb: tekanan di SUB (/ʌ/ pendek). -urb = /ɝːb/ dengan bibir rileks dan /r/ Amerika. Turunannya suburban /səˈbɝː.bən/ menggeser tekanan.", "a": "audio/vocab-31-w05.mp3"}, {"w": "<b>sprawl<\/b> /sprɔːl/", "m": "perluasan kota yang tak terkendali; menyebar tak beraturan", "rd": [["sprawl", "/sprɔːl/", "perluasan kota yang tak terkendali; menyebar tak beraturan"]], "n": "SPRAWL: satu suku kata. Gugus awal /spr/ tanpa vokal sisipan (bukan se-pe-rawl). /ɔː/ dengan bibir membulat; akhiran /l/ gelap.", "a": "audio/vocab-31-w06.mp3"}, {"w": "<b>overcrowded<\/b> /ˌoʊ.vɚˈkraʊ.dɪd/", "m": "terlalu padat; sesak penghuni", "rd": [["overcrowded", "/ˌoʊ.vɚˈkraʊ.dɪd/", "terlalu padat; sesak penghuni"]], "n": "o-ver-CROW-ded: tekanan utama di CROW (/aʊ/), tekanan sekunder di O. Akhiran -ed setelah /d/ dibaca /ɪd/.", "a": "audio/vocab-31-w07.mp3"}, {"w": "<b>infrastructure<\/b> /ˈɪn.frəˌstrʌk.tʃɚ/", "m": "prasarana dasar: jalan, listrik, air, dan transportasi", "rd": [["infrastructure", "/ˈɪn.frəˌstrʌk.tʃɚ/", "prasarana dasar: jalan, listrik, air, dan transportasi"]], "n": "IN-fra-struc-ture: tekanan utama di IN, sekunder di STRUC. Gugus /str/ tanpa vokal sisipan; -ture = /tʃɚ/ seperti teacher.", "a": "audio/vocab-31-w08.mp3"}, {"w": "<b>amenities<\/b> /əˈmen.ə.tiz/", "m": "fasilitas pendukung di suatu tempat (taman, toko, sekolah)", "rd": [["amenities", "/əˈmen.ə.tiz/", "fasilitas pendukung di suatu tempat (taman, toko, sekolah)"]], "n": "a-MEN-i-ties: tekanan di MEN (/e/ pendek). Suku awal /ə/ lemah; -ties = /tiz/ (di AS sering /t̬iz/ seperti d ringan). Biasanya bentuk jamak.", "a": "audio/vocab-31-w09.mp3"}, {"w": "<b>derelict<\/b> /ˈder.ə.lɪkt/", "m": "terbengkalai dan rusak (bangunan atau lahan)", "rd": [["derelict", "/ˈder.ə.lɪkt/", "terbengkalai dan rusak (bangunan atau lahan)"]], "n": "DER-e-lict: tekanan di DER (/e/ pendek). Suku tengah schwa /ə/. Akhir -lict = /lɪkt/ dengan gugus /kt/ yang jelas.", "a": "audio/vocab-31-w10.mp3"}, {"w": "<b>regeneration<\/b> /rɪˌdʒen.əˈreɪ.ʃən/", "m": "peremajaan atau pembaruan suatu kawasan kota", "rd": [["regeneration", "/rɪˌdʒen.əˈreɪ.ʃən/", "peremajaan atau pembaruan suatu kawasan kota"]], "n": "re-gen-e-RA-tion: tekanan utama di RA, sekunder di GEN. /dʒ/ bergetar; -tion = /ʃən/. Kata kerjanya regenerate.", "a": "audio/vocab-31-w11.mp3"}, {"w": "<b>lease<\/b> /liːs/", "m": "sewa berjangka dengan kontrak; menyewa atau menyewakan dengan kontrak", "rd": [["lease", "/liːs/", "sewa berjangka dengan kontrak; menyewa atau menyewakan dengan kontrak"]], "n": "LEASE: satu suku kata, /iː/ panjang dan akhir /s/ (bukan /z/). Jangan samakan dengan less /les/ yang vokalnya pendek.", "a": "audio/vocab-31-w12.mp3"}, {"w": "<b>price out<\/b> /praɪs aʊt/", "m": "membuat seseorang tak mampu membeli atau menyewa karena harga naik", "rd": [["price out", "/praɪs aʊt/", "membuat seseorang tak mampu membeli atau menyewa karena harga naik"]], "n": "PRICE OUT: dua tekanan. Sambungkan /s/ ke /aʊ/ sehingga terdengar pri-SAUT. Bentuk pasif: be priced out (of), akhir -ed = /t/.", "a": "audio/vocab-31-w13.mp3"}, {"w": "<b>on the property ladder<\/b> /ɑːn ðə ˈprɑː.pɚ.ti ˈlæd.ɚ/", "m": "(idiom) mulai memiliki properti, yaitu membeli rumah pertama", "rd": [["on the property ladder", "/ɑːn ðə ˈprɑː.pɚ.ti ˈlæd.ɚ/", "(idiom) mulai memiliki properti, yaitu membeli rumah pertama"]], "n": "Tekanan di PROP dan LAD (kata isi). The lemah /ðə/. Pada ladder, /æ/ terbuka dan akhir -der = /ɚ/. Sering: get on / climb the property ladder.", "a": "audio/vocab-31-w14.mp3"}, {"w": "<b>a roof over your head<\/b> /ə ˈruːf ˌoʊ.vɚ jɚ ˈhed/", "m": "(idiom) tempat tinggal sederhana yang menjadi kebutuhan pokok", "rd": [["a roof over your head", "/ə ˈruːf ˌoʊ.vɚ jɚ ˈhed/", "(idiom) tempat tinggal sederhana yang menjadi kebutuhan pokok"]], "n": "Tekanan di ROOF, O-, dan HEAD. /uː/ pada roof panjang (bukan /ʊ/ pendek). Your lemah /jɚ/. Idiom tetap; your berubah menurut subjek (their, her, his).", "a": "audio/vocab-31-w15.mp3"}]}, {"t": "pron", "title": "Pasangan bunyi dan tekanan", "instr": "Dengarkan perbedaannya, lalu tirukan.", "items": [{"w": "<b>lease /liːs/ vs less /les/<\/b>", "m": "sewa berkontrak vs lebih sedikit", "rd": [["lease", "/liːs/", "sewa berkontrak"], ["less", "/les/", "lebih sedikit"]], "n": "/iː/ pada lease panjang dengan bibir melebar; /e/ pada less pendek dan lebih terbuka. Konsonan akhir sama /s/; selisihnya hanya di vokal.", "a": "audio/vocab-31-pair1.mp3"}, {"w": "<b>vacant /ˈveɪ.kənt/ vs vacation /veɪˈkeɪ.ʃən/<\/b>", "m": "kosong vs liburan", "rd": [["vacant", "/ˈveɪ.kənt/", "kosong"], ["vacation", "/veɪˈkeɪ.ʃən/", "liburan"]], "n": "Awal kata sama, tekanan berbeda: VAcant (suku pertama) vs vaCAtion (suku kedua). Akhiran -cant lemah, -tion = /ʃən/.", "a": "audio/vocab-31-pair2.mp3"}, {"w": "<b>suburb /ˈsʌb.ɝːb/ vs suburban /səˈbɝː.bən/<\/b>", "m": "pinggiran kota vs bersifat pinggiran kota", "rd": [["suburb", "/ˈsʌb.ɝːb/", "pinggiran kota"], ["suburban", "/səˈbɝː.bən/", "bersifat pinggiran kota"]], "n": "Tekanan bergeser dari SUB ke BUR saat ditambah -an. Suku pertama pada suburban melemah menjadi /sə/.", "a": "audio/vocab-31-pair3.mp3"}, {"w": "<b>eviction /ɪˈvɪk.ʃən/ vs election /ɪˈlek.ʃən/<\/b>", "m": "pengusiran vs pemilihan umum", "rd": [["eviction", "/ɪˈvɪk.ʃən/", "pengusiran"], ["election", "/ɪˈlek.ʃən/", "pemilihan umum"]], "n": "Perbedaan ada pada /v/ (gigi atas menyentuh bibir bawah, bergetar) vs /l/ (ujung lidah di gusi atas), dan vokal /ɪ/ vs /e/ sesudahnya.", "a": "audio/vocab-31-pair4.mp3"}], "check": ["Saya mengucap tekanan eviction di -VIC- dan regeneration di -RA-.", "Saya membedakan tekanan VAcant dan vaCAtion, serta SUBurb dan subURban.", "Saya membedakan lease /iː/ dan less /e/, serta eviction dan election.", "Saya mengucap -ed pada priced out /t/ dan evicted /ɪd/ dengan benar.", "Saya mengucap sprawl dan infrastructure tanpa menyisipkan vokal, serta menyambung price out menjadi pri-SAUT.", "Saya bisa mengucap seluruh daftar 15 kata tanpa melihat teks."]}, {"t": "mcq", "title": "Pilihan ganda: pronunciation", "instr": "Pilih satu jawaban.", "qs": [{"q": "Where is the main stress in “eviction” /ɪˈvɪk.ʃən/?", "opts": ["on the first syllable: E-vic-tion", "on the second syllable: e-VIC-tion", "on the last syllable: e-vic-TION", "all syllables equally"], "ans": 1, "why": ["Suku pertama /ɪ/ lemah. Contoh: “election” = e-LEC-tion, bukan E-lec-tion.", "Benar. Akhiran -tion menarik tekanan ke suku sebelumnya: e-VIC-tion. Contoh: “regeneration” juga ditekan sebelum -tion (RA).", "Akhiran -tion tidak pernah ditekan. Contoh: “station” = STA-tion.", "Tekanan sama rata terdengar seperti mengeja. Contoh: “banana” = ba-NA-na."], "tip": "Kata berakhiran -tion: tekanan tepat sebelum -tion (eviction, election, regeneration)."}, {"q": "Which word is stressed on the FIRST syllable?", "opts": ["suburban /səˈbɝː.bən/", "vacation /veɪˈkeɪ.ʃən/", "vacant /ˈveɪ.kənt/", "regeneration /rɪˌdʒen.əˈreɪ.ʃən/"], "ans": 2, "why": ["Suburban ditekan di suku kedua: su-BUR-ban. Contoh: “urban” = UR-ban (suku pertama), tetapi suburban bergeser.", "Vacation ditekan di suku kedua: va-CA-tion. Contoh: “vacancy” = VA-can-cy.", "Benar. VA-cant ditekan di suku pertama, dan -cant lemah. Contoh: “tenant” = TEN-ant.", "Regeneration ditekan di suku keempat: re-gen-e-RA-tion. Contoh: “education” = ed-u-CA-tion."], "tip": "vacant / tenant / suburb: suku pertama kuat. vacation / suburban / eviction: tekanan bergeser."}, {"q": "How is the ending of “priced” in “priced out” pronounced?", "opts": ["/ɪd/, seperti “wanted”", "/d/, seperti “played”", "/t/, seperti “watched”", "/z/, seperti “prizes”"], "ans": 2, "why": ["/ɪd/ hanya setelah /t/ atau /d/ (evicted, wanted). Priced berakhir bunyi /s/ sehingga tidak memakai /ɪd/.", "/d/ dipakai setelah bunyi bergetar (played, prized /praɪzd/). Priced berakhir /s/ yang tidak bergetar.", "Benar. Setelah bunyi tak bergetar /s/, -ed dibaca /t/: priced /praɪst/. Contoh: “leased” /liːst/, “watched” /wɑːtʃt/.", "Tidak ada bunyi /z/ pada priced. Bunyi /z/ muncul pada prices atau prized /praɪzd/ (bergetar)."], "tip": "-ed: /t/ setelah bunyi tak bergetar, /d/ setelah bergetar, /ɪd/ setelah t atau d."}, {"q": "Which pair differs mainly in vowel length, long /iː/ versus short /e/?", "opts": ["lease – less", "vacant – vacation", "eviction – election", "suburb – suburban"], "ans": 0, "why": ["Benar. lease /liːs/ (panjang) vs less /les/ (pendek). Contoh: “seat – set”, “feel – fell”.", "vacant – vacation berbeda di tekanan dan akhiran, bukan panjang vokal. Contoh: “photograph – photographer”.", "eviction – election berbeda di konsonan /v/ vs /l/. Contoh: “vote – note”.", "suburb – suburban berbeda di letak tekanan. Contoh: “photo – photographic”."], "tip": "/iː/ panjang dan melebar (lease, feel); /e/ pendek (less, fell)."}, {"q": "Which word starts with a three-consonant cluster and has NO extra vowel inserted?", "opts": ["sprawl /sprɔːl/", "tenancy /ˈten.ən.si/", "lease /liːs/", "amenities /əˈmen.ə.tiz/"], "ans": 0, "why": ["Benar. sprawl diawali /spr/ dalam satu suku kata, tanpa se-pe-rawl. Contoh: “spring” /sprɪŋ/ dan “street” /striːt/.", "tenancy diawali satu konsonan /t/. Contoh: “tenant” /ˈten.ənt/.", "lease diawali satu konsonan /l/. Contoh: “lend” /lend/.", "amenities diawali vokal /ə/. Contoh: “apartment” /əˈpɑːrt.mənt/."], "tip": "/spr/, /str/, /skr/: ucapkan serentak, tanpa vokal di antaranya."}, {"q": "Which phrase is pronounced with the final /s/ linked to the next vowel, like “pri-SAUT”?", "opts": ["a roof over your head", "price out", "on the property ladder", "regeneration"], "ans": 1, "why": ["Pada a roof over your head, yang disambung adalah /f/ pada roof ke over (roo-FO-ver), bukan /s/. Contoh: “roof over”.", "Benar. price out: /s/ pada price pindah ke awal out: pri-SAUT. Contoh: “pick it up” = pi-ki-TUP.", "on the property ladder tidak berakhir /s/ pada penggal itu; penyambungan terjadi di “on the”. Contoh: “on it” = o-NIT.", "regeneration satu kata; tidak ada penyambungan antar kata. Contoh: “price out” adalah dua kata."], "tip": "Konsonan akhir + vokal awal kata berikut biasanya disambung: price out, pick it up."}]}]}]}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var LET='ABCD';
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var main=document.getElementById('main'),tabsEl=document.getElementById('tabs');
+var totals={}, scores={}, sumEl=document.getElementById('sumscore');
+function updSum(){var a=0,b=0;Object.keys(totals).forEach(function(k){a+=scores[k]||0;b+=totals[k]});sumEl.textContent='Skor total '+a+' dari '+b}
+function norm(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[\s。，、！？,.!?~'’"“”]+/g,'')}
+function mcq(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q+'</span></p>';
+    var os=el('div','opts');os.style.paddingLeft='0';
+    q.opts.forEach(function(o,i){var bt=el('button','o','<span class="L">'+LET[i]+'</span><span class="ot">'+o+'</span>');bt.type='button';os.appendChild(bt)});
+    qb.appendChild(os);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    os.querySelectorAll('.o').forEach(function(bt,i){bt.addEventListener('click',function(){
+      if(done)return;done=true;dn++;
+      var ok=(i===q.ans);if(ok){sc++;scores[key]=sc}
+      os.children[q.ans].classList.add('good');
+      var h='';
+      if(ok){res.textContent='Benar. Jawaban: '+LET[q.ans]+'.';res.className='res good';
+        h+='<div class="blk"><p class="pill">Kenapa benar</p><p>'+q.why[q.ans]+'</p></div>';
+      }else{os.children[i].classList.add('bad');res.textContent='Kurang tepat. Jawaban yang benar: '+LET[q.ans]+'.';res.className='res bad';
+        h+='<div class="blk"><p class="pill">Kenapa pilihanmu salah ('+LET[i]+')</p><p>'+q.why[i]+'</p></div>';
+        h+='<div class="blk"><p class="pill">Jawaban benar ('+LET[q.ans]+')</p><p>'+q.why[q.ans]+'</p></div>';
+      }
+      if(q.tip)h+='<div class="blk"><p class="pill">Tip</p><p>'+q.tip+'</p></div>';
+      h+='<details class="det"><summary>Alasan semua opsi</summary><ul>'+q.why.map(function(w,k){return '<li><b>'+LET[k]+'.</b> '+w+'</li>'}).join('')+'</ul></details>';
+      qa.innerHTML=h;qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    })});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){mcq(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function fill(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  if(b.bank)card.appendChild(el('div','bank',b.bank.map(function(w){return '<span>'+w+'</span>'}).join('')));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q.replace(/___/g,'<span class="blank"></span>')+(q.hint?' <span class="ir">('+q.hint+')</span>':'')+'</span></p>';
+    var row=el('div','fillrow');
+    var inp=el('input');inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','none');inp.setAttribute('aria-label','Jawaban soal '+(qi+1));
+    var bt=el('button','btn','Periksa');bt.type='button';
+    row.appendChild(inp);row.appendChild(bt);qb.appendChild(row);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    function check(){
+      if(done)return;if(!inp.value.trim()){res.textContent='Isi jawabannya dulu.';return}
+      done=true;dn++;
+      var ok=q.ans.some(function(a){return norm(a)===norm(inp.value)});
+      if(ok){sc++;scores[key]=sc;res.textContent='Benar.';res.className='res good';inp.className='good'}
+      else{res.textContent='Belum tepat. Jawaban: '+q.ans[0];res.className='res bad';inp.className='bad'}
+      inp.disabled=true;bt.disabled=true;
+      qa.innerHTML='<div class="blk"><p class="pill">Jawaban benar</p><p>'+q.show+'</p></div><div class="blk"><p class="pill">Alasan dan contoh</p><p>'+q.e+'</p></div>'+(ok?'':'<div class="blk"><p class="pill">Tip</p><p>'+(q.tip||'Baca lagi catatan pola di tab sebelumnya, lalu coba ulang.')+'</p></div>');
+      qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    }
+    bt.addEventListener('click',check);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){fill(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function pron(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  var chk=null;
+  (b.items||[]).forEach(function(it){
+    var r=el('div','prow');
+    var rd=(it.rd||[]).map(function(x){return '<li class="rw"><b>'+x[0]+'</b> <span class="rdr">'+x[1]+'</span>'+(x[2]?' = <span class="rda">'+x[2]+'</span>':'')+'</li>'}).join('');
+    r.innerHTML='<div class="top"><span class="pw">'+it.w+'</span><span class="ir">'+it.m+'</span></div>'+(rd?'<ul class="rd">'+rd+'</ul>':'')+(it.n?'<p class="cn">'+it.n+'</p>':'')+
+      '<audio controls preload="metadata" src="'+it.a+'"></audio><a class="dl" href="'+it.a+'" download>Unduh mp3</a>';
+    card.appendChild(r);
+  });
+  if(b.check){
+    card.appendChild(el('h3',null,'Daftar periksa pelafalan (dicentang sendiri)'));
+    card.appendChild(el('p','instr','Ini penilaian mandiri, bukan penilaian suara otomatis. Dengarkan, tirukan dengan suara keras, lalu centang yang sudah terasa pas.'));
+    chk=el('div','chk');
+    b.check.forEach(function(t,i){var l=el('label',null,'<input type="checkbox"><span>'+t+'</span>');chk.appendChild(l)});
+    card.appendChild(chk);
+    var cnt=el('p','score','0 dari '+b.check.length+' tercentang');
+    chk.addEventListener('change',function(){cnt.textContent=chk.querySelectorAll('input:checked').length+' dari '+b.check.length+' tercentang'});
+    card.appendChild(cnt);
+  }
+}
+function writing(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  card.appendChild(el('div','blk','<p class="pill">Tingkat</p><p>'+b.level+'</p>'));
+  card.appendChild(el('div','blk','<p class="pill">Soal</p><p>'+b.prompt+'</p>'));
+  var ta=el('textarea','wr');ta.setAttribute('aria-label','Tulisanmu');ta.placeholder=b.placeholder||'Tulis di sini...';card.appendChild(ta);
+  var cnt=el('p','sub','');card.appendChild(cnt);
+  card.appendChild(el('p','pill','Cek mandiri otomatis (hanya memeriksa hal yang bisa dihitung)'));
+  var ul=el('ul','ck');b.checks.forEach(function(c){ul.appendChild(el('li',null,c.label))});card.appendChild(ul);
+  function sentences(t){return (t.match(/[^.!?。！？]+[.!?。！？]+|[^.!?。！？]+$/g)||[]).filter(function(x){return x.trim()}).length}
+  function words(t){return (t.trim().match(/\S+/g)||[]).length}
+  function run(){
+    var t=ta.value;cnt.textContent=sentences(t)+' kalimat · '+words(t)+' kata · '+t.length+' karakter';
+    b.checks.forEach(function(c,i){
+      var ok=false;
+      if(c.kind==='sent')ok=sentences(t)>=c.min&&sentences(t)<=c.max;
+      else if(c.kind==='re')ok=new RegExp(c.re,'i').test(t);
+      else if(c.kind==='cap'){var ss=(t.match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim()}).filter(Boolean);ok=ss.length>0&&ss.every(function(x){return /^[A-Z]/.test(x)})}
+      else if(c.kind==='end')ok=/[.!?。！？]\s*$/.test(t.trim());
+      var li=ul.children[i];li.className=t.trim()?(ok?'ok':'no'):'';
+    });
+  }
+  ta.addEventListener('input',run);run();
+  var inst=el('div','summary','<b>Koreksi oleh Claude.</b> Halaman ini tidak bisa mengoreksi tulisan bebas. Tekan tombol di bawah, lalu tempel hasilnya di Project khusus (mis. “Koreksi Writing”) di aplikasi Claude. Claude akan membalas dengan kesalahan beserta alasan, versi perbaikan, skor per kriteria, dan 3 catatan prioritas.');
+  card.appendChild(inst);
+  var cb=el('button','btn','Salin untuk dikoreksi Claude');cb.type='button';
+  var msg=el('p','sub','');msg.setAttribute('aria-live','polite');
+  cb.addEventListener('click',function(){
+    var txt=b.copy.replace('{{ANSWER}}',ta.value.trim()||'(belum ditulis)');
+    function ok(){msg.textContent='Tersalin. Tempel di Project koreksi Writing.'}
+    function fb(){var t=el('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){msg.textContent='Gagal menyalin. Blok teksnya manual.'}document.body.removeChild(t)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb)}else{fb()}
+  });
+  card.appendChild(cb);card.appendChild(msg);
+  var det=el('details','det','<summary>Contoh jawaban model dan rubrik</summary>'+'<div class="mdl" style="margin-top:8px">'+b.model+'</div><div class="blk" style="margin-top:8px"><p class="pill">Rubrik</p><ul>'+b.rubric.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul></div>');
+  card.appendChild(det);
+}
+var tabs=D.tabs;
+tabs.forEach(function(t){
+  var a=el('a',null,t.label);a.href='#'+t.id;a.setAttribute('data-t',t.id);tabsEl.querySelector('.grp').appendChild(a);
+  var pack=el('section','pack');pack.id=t.id;main.appendChild(pack);
+  t.blocks.forEach(function(b,bi){
+    var card=el('div','card');pack.appendChild(card);
+    var key=t.id+'-'+bi;
+    if(b.t==='html')card.innerHTML=b.html;
+    else if(b.t==='mcq')mcq(card,b,key);
+    else if(b.t==='fill')fill(card,b,key);
+    else if(b.t==='pron')pron(card,b);
+    else if(b.t==='writing')writing(card,b);
+  });
+});
+var packs=document.querySelectorAll('.pack'),ta=document.querySelectorAll('#tabs a');
+function show(sc){var id=(location.hash||'').replace('#','');var ok=false;packs.forEach(function(p){if(p.id===id)ok=true});if(!ok)id=tabs[0].id;
+  packs.forEach(function(p){p.hidden=(p.id!==id)});ta.forEach(function(a){if(a.getAttribute('data-t')===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sc)window.scrollTo(0,0)}
+window.addEventListener('hashchange',function(){show(true)});show(false);
+document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){
+  var c=b.getAttribute('data-tog');var on=document.body.classList.toggle(c);
+  b.setAttribute('aria-pressed',on?'false':'true');b.textContent=b.getAttribute('data-l')+': '+(on?'Off':'On');});});
+updSum();
+})();
+</script>
+</body>
+</html>
