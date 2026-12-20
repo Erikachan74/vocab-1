@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocab 33 · Inggris B2 · Climate Change and the Energy Transition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; sticky tabs pick a lesson and language; each pack runs audio, quiz, summary, transcript, grammar, vocabulary. */
+:root{
+  --bg:#E8F0FC; --surface:#ffffff; --ink:#14204a; --muted:#56638a;
+  --head:#1C3275; --fill:#1C3275; --on-fill:#ffffff; --gold:#F5A623; --line:#cfdaf0;
+  --good:#17724a; --good-bg:#e0f3e8; --bad:#a8231b; --bad-bg:#fbe6e4; --soft:#f3f7fe; --zebra:#f1f3f7;
+  --f-body:'Noto Sans','Noto Sans SC','Noto Sans JP','Noto Sans CJK SC','Noto Sans CJK JP','Noto Sans CJK TC',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+    --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+    --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+  --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+  --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:1.7rem;line-height:1.2;color:var(--head);text-wrap:balance}
+h2{margin:0;font-size:1.25rem;line-height:1.3;color:var(--head);text-wrap:balance}
+h3{margin:0;font-size:1.05rem;color:var(--head)}
+h4{margin:0;font-size:1rem;color:var(--head)}
+p{margin:0}
+.sub{color:var(--muted)}
+.how{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gl{font-size:.8rem;font-weight:700;color:var(--muted);width:100%}
+.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--head);text-decoration:none;font-weight:500;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current="page"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill);font-weight:700}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pack{display:flex;flex-direction:column;gap:20px}
+.pack[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;gap:16px}
+.card header{display:flex;flex-direction:column;gap:4px}
+audio{width:100%;color-scheme:light dark}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;counter-reset:q}
+.q{counter-increment:q;display:flex;flex-direction:column;gap:10px}
+.qt{font-weight:700;display:flex;gap:10px}
+.qt::before{content:counter(q);flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-size:.85rem;font-weight:700;margin-top:2px}
+.qx{flex:1;min-width:0}
+.opts{display:flex;flex-direction:column;gap:8px;padding-left:2.5rem}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.ot{flex:1;min-width:0}
+.o:hover{border-color:var(--head)}
+.o .L{flex:none;width:1.5rem;height:1.5rem;border-radius:6px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--head);margin-top:1px}
+.q.answered .o{cursor:default}
+.q.answered .o:hover{border-color:var(--line)}
+.o.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.o.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.ex{margin-left:2.5rem;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0;font-size:.93rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.score{font-weight:700;color:var(--head)}
+.btn{font:inherit;font-weight:500;background:transparent;color:var(--head);border:1px solid var(--head);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.btn[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.seg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quizbox{display:flex;flex-direction:column;gap:16px}
+.summary{background:var(--soft);border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0}
+/* stacked foreign text over reading */
+.g{display:inline-block;white-space:nowrap;margin-block:3px;vertical-align:top}
+.c{display:inline-flex;flex-direction:column;align-items:center;padding:0 1px;vertical-align:top}
+.h{font-size:1.28em;line-height:1.3}
+.p{font-size:.6em;line-height:1.15;color:var(--muted);font-weight:500;letter-spacing:.01em}
+.zhq{font-size:1.05rem}
+.o .zhq,.qt.zhq{font-size:1rem}
+.pack.ja-r .pk{display:none}
+.pack:not(.ja-r) .pr{display:none}
+.turns{display:flex;flex-direction:column;gap:10px}
+.turn{display:grid;grid-template-columns:4.6rem 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--soft);border-left:5px solid var(--line)}
+.turn.m{border-left-color:var(--gold)}
+.turn.l{border-left-color:var(--fill)}
+.turn.n .say{color:var(--muted)}
+.who{font-weight:700;color:var(--head);text-align:center}
+.say{line-height:1.45}
+.gp{background:var(--soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.gp .mean{font-weight:500}
+.gp .note{font-size:.92rem;color:var(--muted)}
+.exs{display:flex;flex-direction:column;gap:8px}
+.exl{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--surface);border-radius:8px;border:1px solid var(--line)}
+.exl .gloss{font-size:.9rem;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--fill);color:var(--on-fill);text-align:left;font-weight:700;padding:8px 12px;white-space:nowrap}
+td{padding:6px 12px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+td.w{font-weight:700;font-size:1.02rem;white-space:nowrap}
+td.mn{min-width:9rem}
+.gph{display:block;line-height:1.5}
+.kw{display:flex;flex-direction:column;gap:6px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.kwr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kw .eq{color:var(--muted)}
+.ir{color:var(--muted);font-size:.88em}
+.pill{font-weight:700;color:var(--head)}
+@media (max-width:420px){.turn{grid-template-columns:1fr;gap:4px}.who{text-align:left}.opts,.ex{padding-left:0;margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.chip{display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--fill);color:var(--on-fill);font-size:.85rem;font-weight:700}
+.qa[hidden],.shared[hidden]{display:none}
+.qa{display:flex;flex-direction:column;gap:12px}
+.qb{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.qb:first-of-type{border-top:0;padding-top:0}
+.qline{font-weight:700;font-size:1.05rem;display:flex;gap:10px}
+.qline .qx{flex:1;min-width:0}
+.qn{flex:none;background:var(--fill);color:var(--on-fill);border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:700;height:fit-content;margin-top:3px}
+.res{font-weight:700}
+.res.good{color:var(--good)}.res.bad{color:var(--bad)}
+.blk{display:flex;flex-direction:column;gap:6px}
+.blk ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.pill{font-weight:700;color:var(--head)}
+.shared{display:flex;flex-direction:column;gap:20px}
+
+.nopy .p{display:none}
+.notr .tr{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card h3{margin-top:4px}
+.instr{color:var(--muted);font-size:.93rem}
+.scoreline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+.fillrow input[type=text]{flex:1;min-width:8rem;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+.fillrow input.good{border-color:var(--good);background:var(--good-bg)}
+.fillrow input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.blank{display:inline-block;min-width:3em;border-bottom:2px dotted var(--muted);margin:0 2px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--soft);border:1px dashed var(--line);border-radius:10px}
+.bank span{padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.det summary{cursor:pointer;color:var(--head);font-weight:700;min-height:32px}
+.det ul{margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.prow .top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.prow .pw{font-size:1.15rem;font-weight:700}
+.dl{font-size:.85rem;color:var(--head)}
+.chk{display:flex;flex-direction:column;gap:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;min-height:36px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+textarea.wr{width:100%;min-height:150px;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ck li::before{content:"○ ";color:var(--muted)}
+.ck li.ok::before{content:"✓ ";color:var(--good);font-weight:700}
+.ck li.no::before{content:"✗ ";color:var(--bad);font-weight:700}
+.mdl{background:var(--soft);border-left:4px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0}
+.tw table{min-width:520px}
+.fp{display:flex;flex-direction:column;gap:2px}
+.cn{font-size:.82rem;color:var(--muted)}
+footer.ft{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.fillrow .btn{white-space:nowrap}
+.hanw{font-size:1.3rem}
+.tabs a{cursor:pointer}
+.vcs{display:flex;flex-direction:column;gap:10px}
+.vc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.vh{min-width:4.2rem;font-size:1.15rem;font-weight:700}
+.vb{flex:1;min-width:11rem;display:flex;flex-direction:column;gap:4px}
+.vc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+@media (max-width:480px){.vc2{grid-template-columns:1fr}}
+.sumbar{position:static}
+.rd{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:.95rem}
+.rd .rdr{font-style:italic;color:var(--head,inherit)}
+.rd .rda{color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h1>Vocab 33: Inggris B2 · Climate Change and the Energy Transition</h1>
+    <p class="sub" lang="id">Fase 1, Senin 21 Desember 2026. 15 kata dan ungkapan tema perubahan iklim dan transisi energi (sama dengan Listening 34 dan Grammar+Writing 33), pilihan ganda, isian, dan bagian Pronunciation dengan IPA, tekanan kata, dan audio “listen and repeat”.</p>
+    <ol class="how" lang="id"><li>Mulai dari tab Kartu: kata, IPA, arti, dan contoh. Tombol Terjemahan On/Off menyembunyikan terjemahan Indonesia.</li><li>Kerjakan Pilihan ganda dan Isian. Setiap jawaban salah dibahas: kenapa salah, jawaban benar, contoh, dan tip.</li><li>Buka tab Pronunciation: putar audio (tiap baris tabel punya audio sendiri), tirukan, lalu centang daftar periksa. Daftar itu penilaian mandiri, bukan penilaian suara otomatis.</li></ol>
+    <div class="tools"><span class="score" id="sumscore">Skor total 0 dari 0</span><button type="button" class="btn" data-tog="notr" data-l="Terjemahan" aria-pressed="true">Terjemahan: On</button></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Bagian kelas"><div class="grp"></div></nav>
+  <div id="main" style="display:flex;flex-direction:column;gap:20px"></div>
+  <footer class="ft" lang="id">Sumber/acuan: CEFR B2 sampai C1 (Cambridge English Profile, topik environment, climate, dan energy), Cambridge Dictionary untuk IPA (aksen Amerika). Audio: Kokoro TTS, suara bawaan af_heart (Inggris Amerika); kata tunggal lewat kalimat pembawa lalu dipotong. Kelas dibuat dengan bantuan Claude.</footer>
+</main>
+<script type="application/json" id="data">{"tabs": [{"id": "kartu", "label": "1 · Kartu", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">15 kata tema “Climate Change and the Energy Transition”<\/h3><p class=\"instr\" lang=\"id\">Tema sama dengan Listening 34 dan Grammar+Writing 33 hari ini. Level B2 ke atas: iklim dan lingkungan (emissions, drought, deforestation, tipping point), energi (renewable, fossil fuel, subsidy, retrofit), kata kerja kebijakan (curb, offset), serta phrasal verb dan idiom (phase out, a drop in the ocean, the writing is on the wall). IPA memakai aksen Amerika.<\/p><div class=\"vcs\"><div class=\"vc\"><div class=\"vh\">emissions<\/div><div class=\"vb\"><p><b>/ɪˈmɪʃ.ənz/<\/b> · <span lang=\"id\">emisi; gas atau zat yang dilepas ke udara<\/span> <span class=\"ir\" lang=\"id\">(noun (plural))<\/span><\/p><p class=\"exl2\">Transport remains the largest single source of carbon emissions in many cities.<br><span class=\"ir tr\" lang=\"id\">Transportasi tetap menjadi sumber tunggal emisi karbon terbesar di banyak kota.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">renewable<\/div><div class=\"vb\"><p><b>/rɪˈnuː.ə.bəl/<\/b> · <span lang=\"id\">terbarukan; tidak habis dipakai<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">More than half of the country’s electricity now comes from renewable sources.<br><span class=\"ir tr\" lang=\"id\">Lebih dari separuh listrik negara itu kini berasal dari sumber terbarukan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">mitigation<\/div><div class=\"vb\"><p><b>/ˌmɪt.əˈɡeɪ.ʃən/<\/b> · <span lang=\"id\">upaya mengurangi dampak atau tingkat keparahan<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Climate mitigation means cutting emissions, whereas adaptation means coping with changes already under way.<br><span class=\"ir tr\" lang=\"id\">Mitigasi iklim berarti memangkas emisi, sedangkan adaptasi berarti menyesuaikan diri dengan perubahan yang sudah berjalan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">drought<\/div><div class=\"vb\"><p><b>/draʊt/<\/b> · <span lang=\"id\">kekeringan panjang akibat kurangnya hujan<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">A prolonged drought has pushed food prices up across the region.<br><span class=\"ir tr\" lang=\"id\">Kekeringan berkepanjangan telah mendorong harga pangan naik di seluruh wilayah.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">resilient<\/div><div class=\"vb\"><p><b>/rɪˈzɪl.i.ənt/<\/b> · <span lang=\"id\">tangguh; cepat pulih dari tekanan atau guncangan<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">Cities need resilient infrastructure that can survive floods and heatwaves.<br><span class=\"ir tr\" lang=\"id\">Kota membutuhkan prasarana tangguh yang mampu bertahan dari banjir dan gelombang panas.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">deforestation<\/div><div class=\"vb\"><p><b>/diːˌfɔːr.ɪˈsteɪ.ʃən/<\/b> · <span lang=\"id\">penggundulan hutan<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Deforestation in the tropics releases huge amounts of stored carbon.<br><span class=\"ir tr\" lang=\"id\">Penggundulan hutan di daerah tropis melepaskan karbon tersimpan dalam jumlah besar.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">offset<\/div><div class=\"vb\"><p><b>/ˌɑːfˈset/<\/b> · <span lang=\"id\">(verb) menyeimbangkan atau menebus dampak dengan hal lain<\/span> <span class=\"ir\" lang=\"id\">(verb)<\/span><\/p><p class=\"exl2\">Some airlines let passengers offset the emissions of their flights by funding tree planting.<br><span class=\"ir tr\" lang=\"id\">Beberapa maskapai membiarkan penumpang menebus emisi penerbangan mereka dengan mendanai penanaman pohon.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">fossil fuel<\/div><div class=\"vb\"><p><b>/ˈfɑː.səl ˈfjuː.əl/<\/b> · <span lang=\"id\">bahan bakar fosil (batu bara, minyak, gas)<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Governments have promised to cut their reliance on fossil fuels.<br><span class=\"ir tr\" lang=\"id\">Pemerintah telah berjanji mengurangi ketergantungan mereka pada bahan bakar fosil.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">retrofit<\/div><div class=\"vb\"><p><b>/ˈret.roʊ.fɪt/<\/b> · <span lang=\"id\">memasang perlengkapan baru pada bangunan atau mesin lama<\/span> <span class=\"ir\" lang=\"id\">(verb)<\/span><\/p><p class=\"exl2\">It is cheaper to retrofit old buildings with insulation than to demolish them.<br><span class=\"ir tr\" lang=\"id\">Lebih murah memasang isolasi pada bangunan lama daripada membongkarnya.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">subsidy<\/div><div class=\"vb\"><p><b>/ˈsʌb.sə.di/<\/b> · <span lang=\"id\">subsidi; bantuan dana dari pemerintah<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Without a government subsidy, few households could afford solar panels.<br><span class=\"ir tr\" lang=\"id\">Tanpa subsidi pemerintah, hanya sedikit rumah tangga yang mampu membeli panel surya.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">curb<\/div><div class=\"vb\"><p><b>/kɝːb/<\/b> · <span lang=\"id\">membatasi atau mengendalikan (hal yang tak diinginkan)<\/span> <span class=\"ir\" lang=\"id\">(verb)<\/span><\/p><p class=\"exl2\">New taxes are intended to curb the use of private cars in the city centre.<br><span class=\"ir tr\" lang=\"id\">Pajak baru dimaksudkan untuk membatasi penggunaan mobil pribadi di pusat kota.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">tipping point<\/div><div class=\"vb\"><p><b>/ˈtɪp.ɪŋ ˌpɔɪnt/<\/b> · <span lang=\"id\">titik kritis; saat perubahan kecil memicu perubahan besar<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Scientists warn that the melting ice sheets could reach a tipping point.<br><span class=\"ir tr\" lang=\"id\">Para ilmuwan memperingatkan bahwa lapisan es yang mencair dapat mencapai titik kritis.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">phase out<\/div><div class=\"vb\"><p><b>/feɪz aʊt/<\/b> · <span lang=\"id\">(phrasal verb) menghentikan secara bertahap<\/span> <span class=\"ir\" lang=\"id\">(phrasal verb)<\/span><\/p><p class=\"exl2\">The country plans to phase out coal-fired power stations by 2030.<br><span class=\"ir tr\" lang=\"id\">Negara itu berencana menghentikan secara bertahap pembangkit batu bara pada 2030.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">a drop in the ocean<\/div><div class=\"vb\"><p><b>/ə ˌdrɑːp ɪn ði ˈoʊ.ʃən/<\/b> · <span lang=\"id\">(idiom) jumlah yang terlalu kecil untuk berpengaruh<\/span> <span class=\"ir\" lang=\"id\">(idiom)<\/span><\/p><p class=\"exl2\">Recycling one bottle is a drop in the ocean compared with what industry produces.<br><span class=\"ir tr\" lang=\"id\">Mendaur ulang satu botol hanyalah setetes air di lautan dibandingkan dengan yang diproduksi industri.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">the writing is on the wall<\/div><div class=\"vb\"><p><b>/ðə ˌraɪ.tɪŋ ɪz ɑːn ðə ˈwɔːl/<\/b> · <span lang=\"id\">(idiom) tanda-tanda jelas bahwa sesuatu akan gagal atau berakhir<\/span> <span class=\"ir\" lang=\"id\">(idiom)<\/span><\/p><p class=\"exl2\">With oil prices falling, the writing is on the wall for the old refinery.<br><span class=\"ir tr\" lang=\"id\">Dengan harga minyak yang turun, tanda-tandanya sudah jelas bagi kilang tua itu.<\/span><\/p><\/div><\/div><\/div>"}, {"t": "html", "html": "<h3 lang=\"id\">Formal dan sehari-hari<\/h3><div class=\"vcs\"><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>The government intends to introduce a series of measures aimed at curbing greenhouse gas emissions.<br><span class=\"ir tr\" lang=\"id\">Resmi: Pemerintah bermaksud memperkenalkan serangkaian langkah yang bertujuan membatasi emisi gas rumah kaca.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>They’re bringing in some new rules to cut down on all that pollution.<br><span class=\"ir tr\" lang=\"id\">Santai: Mereka mau bikin aturan baru buat ngurangin polusi itu.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>A substantial proportion of households remains dependent on fossil fuels for domestic heating.<br><span class=\"ir tr\" lang=\"id\">Resmi: Sebagian besar rumah tangga masih bergantung pada bahan bakar fosil untuk pemanas rumah.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>Loads of people still heat their homes with gas.<br><span class=\"ir tr\" lang=\"id\">Santai: Banyak banget orang masih memanaskan rumah pakai gas.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>The report concludes that mitigation efforts to date have proved insufficient.<br><span class=\"ir tr\" lang=\"id\">Resmi: Laporan itu menyimpulkan bahwa upaya mitigasi sampai saat ini terbukti belum memadai.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>Basically, what we’ve done so far just isn’t enough.<br><span class=\"ir tr\" lang=\"id\">Santai: Intinya, yang sudah kita lakukan sejauh ini belum cukup.<\/span><\/p><\/div><\/div>"}]}, {"id": "pilihan", "label": "2 · Pilihan ganda", "blocks": [{"t": "mcq", "title": "Pilihan ganda: kosakata B2", "instr": "Pilih satu jawaban. Pembahasan muncul setelah menjawab.", "qs": [{"q": "“Transport remains the largest source of carbon emissions.” What are emissions?", "opts": ["taxes paid on petrol and diesel", "gases or substances released into the air", "machines that produce electricity", "reports about the weather"], "ans": 1, "why": ["Pajak bahan bakar disebut fuel duty atau fuel tax. Contoh: “fuel duty rose last year” = pajak bahan bakar naik tahun lalu.", "Benar. emissions = gas atau zat yang dilepas ke udara; kata kerjanya emit. Contoh: “Factories emit smoke.” = Pabrik mengeluarkan asap.", "Mesin penghasil listrik disebut generators atau power stations. Contoh: “a diesel generator” = generator diesel.", "Laporan cuaca disebut weather forecasts. Contoh: “a weather forecast” = prakiraan cuaca."], "tip": "emissions (n, jamak) ← emit (v): greenhouse gas emissions, cut / reduce emissions."}, {"q": "After a long ____, farmers in the region lost most of their crops.", "opts": ["draught", "doubt", "drought", "drowning"], "ans": 2, "why": ["draught = aliran angin dingin (BrE). Contoh: “There’s a draught under the door.” = Ada angin di bawah pintu.", "doubt = keraguan. Contoh: “I have no doubt.” = Saya tidak ragu.", "Benar. drought = kekeringan panjang. Contoh: “The drought lasted three years.” = Kekeringan itu berlangsung tiga tahun.", "drowning = tenggelam, tidak cocok dengan kehilangan hasil panen. Contoh: “a drowning swimmer”."], "tip": "drought /draʊt/ (huruf gh senyap); lawan: flood. Ejaan khas: d-r-o-u-g-h-t."}, {"q": "Climate ____ means taking action to reduce the severity of global warming, for example by cutting emissions.", "opts": ["mitigation", "migration", "magnification", "mediation"], "ans": 0, "why": ["Benar. mitigation = upaya mengurangi dampak/keparahan; kata kerja mitigate. Contoh: “mitigate the risk” = mengurangi risiko.", "migration = perpindahan penduduk atau hewan. Contoh: “the migration of birds” = migrasi burung.", "magnification = pembesaran (lensa). Contoh: “a lens with high magnification”.", "mediation = penengahan sengketa. Contoh: “settle by mediation” = diselesaikan lewat mediasi."], "tip": "mitigation (mengurangi sebab/dampak) vs adaptation (menyesuaikan diri)."}, {"q": "Which sentence uses “resilient” correctly?", "opts": ["He gave a resilient to the hotel manager.", "She felt very resilient after a bad cold.", "The resilient of the bridge is thirty metres.", "Coastal towns must become more resilient to flooding."], "ans": 3, "why": ["resilient tidak dipakai sebagai nomina yang diberikan. Contoh: “gave a complaint”.", "Untuk lemas atau lelah dipakai weak atau tired; resilient justru berarti cepat pulih. Contoh: “She recovered quickly; she’s resilient.”", "resilient adalah adjektiva, bukan nomina; nomina terkait resilience. Contoh: “the resilience of the bridge”.", "Benar. resilient (to/against) = tangguh terhadap guncangan. Contoh: “a resilient economy” = ekonomi yang tangguh."], "tip": "resilient (adj) → resilience (n): resilient to + ancaman."}, {"q": "Many scientists believe that large-scale ____ in the Amazon is speeding up climate change.", "opts": ["reforestation", "deforestation", "afforestation", "conservation"], "ans": 1, "why": ["reforestation = penanaman kembali hutan; arahnya berlawanan. Contoh: “a reforestation programme” = program penghutanan kembali.", "Benar. deforestation = penggundulan hutan. Contoh: “illegal logging causes deforestation”.", "afforestation = penghutanan di lahan yang sebelumnya bukan hutan. Contoh: “afforestation of bare hills”.", "conservation = pelestarian; tidak mempercepat perubahan iklim. Contoh: “wildlife conservation” = pelestarian satwa liar."], "tip": "de- = menghilangkan: deforest; re- = kembali: reforest."}, {"q": "The airline lets passengers ____ the emissions from their flights by paying for tree planting.", "opts": ["offset", "outgrow", "overturn", "overtake"], "ans": 0, "why": ["Benar. offset = menebus atau menyeimbangkan dampak dengan hal lain. Contoh: “Gains offset the losses.” = Keuntungan menutupi kerugian.", "outgrow = tumbuh lebih besar dari. Contoh: “The child outgrew his shoes.” = Anak itu tumbuh melampaui sepatunya.", "overturn = membalikkan atau membatalkan. Contoh: “overturn the decision” = membatalkan putusan.", "overtake = menyalip. Contoh: “overtake a lorry” = menyalip truk."], "tip": "offset (verb, offSET) vs an offset (noun, OFFset): carbon offsetting."}, {"q": "“It is cheaper to ____ old buildings with better insulation than to knock them down.” Which verb fits?", "opts": ["retrieve", "refund", "retrofit", "reduce"], "ans": 2, "why": ["retrieve = mengambil kembali. Contoh: “retrieve a file” = mengambil kembali berkas.", "refund = mengembalikan uang. Contoh: “refund the ticket” = mengembalikan uang tiket.", "Benar. retrofit = memasang perlengkapan baru pada bangunan yang sudah ada. Contoh: “retrofit a factory with filters” = memasang filter pada pabrik lama.", "reduce = mengurangi; tidak diikuti with insulation dalam arti ini. Contoh: “reduce costs”."], "tip": "retrofit + bangunan/mesin + with + perlengkapan baru."}, {"q": "Without a government ____ , very few households could afford to install solar panels.", "opts": ["subscription", "subsidy", "substance", "subtitle"], "ans": 1, "why": ["subscription = langganan. Contoh: “a monthly subscription” = langganan bulanan.", "Benar. subsidy = bantuan dana pemerintah; jamak subsidies. Contoh: “farm subsidies” = subsidi pertanian.", "substance = zat atau inti. Contoh: “a harmful substance” = zat berbahaya.", "subtitle = teks terjemahan film. Contoh: “English subtitles”."], "tip": "subsidy (n) → subsidise (v): receive / cut / abolish subsidies."}, {"q": "The city introduced a congestion charge to ____ the number of cars in the centre.", "opts": ["cure", "curve", "curl", "curb"], "ans": 3, "why": ["cure = menyembuhkan. Contoh: “cure a disease” = menyembuhkan penyakit.", "curve = melengkung atau lengkung. Contoh: “The road curves left.” = Jalan berbelok ke kiri.", "curl = menggulung atau mengeriting. Contoh: “curl your hair” = mengeriting rambut.", "Benar. curb = membatasi atau mengendalikan. Contoh: “curb inflation” = mengendalikan inflasi."], "tip": "curb (v) + noun: curb emissions / spending / enthusiasm."}, {"q": "“Scientists fear that the melting of the ice sheets could reach a tipping point.” What is a tipping point?", "opts": ["a moment when a small change causes a large, often irreversible, effect", "the highest temperature ever recorded", "a tip given to a waiter for good service", "the point at which a project ends"], "ans": 0, "why": ["Benar. tipping point = titik kritis di mana perubahan kecil memicu perubahan besar yang sulit dibalik. Contoh: “The market reached a tipping point.” = Pasar mencapai titik kritis.", "Suhu tertinggi disebut record high. Contoh: “a record high of 45°C”.", "Uang tip adalah tip, bukan tipping point. Contoh: “leave a tip” = meninggalkan uang tip.", "Akhir proyek disebut completion atau deadline. Contoh: “the completion date”."], "tip": "reach / pass a tipping point; di iklim: ice sheets, coral reefs, rainforests."}, {"q": "The government plans to ____ coal-fired power stations over the next decade.", "opts": ["pass out", "phase in on", "phase out", "put out"], "ans": 2, "why": ["pass out = pingsan atau membagikan. Contoh: “She passed out in the heat.” = Ia pingsan karena panas.", "phase in on tidak lazim; phase in = memperkenalkan bertahap. Contoh: “phase in a new rule” = memberlakukan aturan baru bertahap.", "Benar. phase out = menghentikan secara bertahap. Contoh: “phase out plastic bags” = menghentikan kantong plastik bertahap.", "put out = memadamkan atau menerbitkan. Contoh: “put out a fire” = memadamkan api."], "tip": "phase out ↔ phase in; object boleh di tengah: phase coal out."}]}]}, {"id": "isian", "label": "3 · Isian", "blocks": [{"t": "fill", "title": "Isian", "instr": "Ketik jawaban lalu tekan Periksa. Huruf besar/kecil tidak berpengaruh. Soal bertanda kata dalam huruf kapital adalah word formation: ubah bentuk kata itu.", "qs": [{"q": "Cutting ____ from transport is the biggest challenge for the next decade. (gases released into the air)", "ans": ["emissions", "emission"], "show": "<b>emissions<\/b>", "e": "emissions = gas atau zat yang dilepas ke udara. Contoh: “greenhouse gas emissions” = emisi gas rumah kaca.", "hint": "satu kata", "tip": "e-MI-ssions."}, {"q": "More than half of the island’s power now comes from ____ sources such as wind and sun. (able to be replaced naturally)", "ans": ["renewable"], "show": "<b>renewable<\/b>", "e": "renewable = terbarukan. Contoh: “renewable energy” = energi terbarukan.", "hint": "satu kata", "tip": "re-NEW-a-ble."}, {"q": "______ is the large-scale cutting down of forests. (DEFOREST)", "ans": ["deforestation"], "show": "<b>deforestation<\/b>", "e": "deforest → deforestation (nomina). Contoh: “reduce deforestation” = mengurangi penggundulan hutan.", "hint": "word formation", "tip": "de-for-es-TA-tion."}, {"q": "Years of ____ turned the farmland into dust. (a long period without rain)", "ans": ["drought"], "show": "<b>drought<\/b>", "e": "drought = kekeringan panjang. Contoh: “a severe drought” = kekeringan parah.", "hint": "satu kata", "tip": "/draʊt/."}, {"q": "A ____ economy is one that can recover quickly from shocks. (RESILIENCE)", "ans": ["resilient"], "show": "<b>resilient<\/b>", "e": "resilience (n) → resilient (adj). Contoh: “resilient communities” = komunitas yang tangguh.", "hint": "word formation", "tip": "re-ZIL-i-ent."}, {"q": "Many people try to ____ the emissions from their flights by funding tree planting. (balance out)", "ans": ["offset"], "show": "<b>offset<\/b>", "e": "offset = menebus atau menyeimbangkan. Contoh: “offset the cost” = menutup biaya.", "hint": "satu kata", "tip": "off-SET."}, {"q": "Without a government ____ , few households could afford solar panels. (financial help from the state)", "ans": ["subsidy"], "show": "<b>subsidy<\/b>", "e": "subsidy = subsidi. Contoh: “a housing subsidy” = subsidi perumahan.", "hint": "satu kata", "tip": "SUB-si-dy."}, {"q": "The council wants to ____ old houses with better windows and insulation. (add new equipment to something old)", "ans": ["retrofit"], "show": "<b>retrofit<\/b>", "e": "retrofit + bangunan + with … Contoh: “retrofit a school with solar panels”.", "hint": "satu kata", "tip": "RET-ro-fit."}, {"q": "Several countries have agreed to ____ out coal-fired power stations by 2035.", "ans": ["phase"], "show": "<b>phase<\/b>", "e": "phase out = menghentikan bertahap. Contoh: “phase out diesel cars”.", "hint": "satu kata", "tip": "PHASE OUT /feɪz aʊt/."}, {"q": "Recycling a few bottles is a drop in the ____ compared with what industry produces.", "ans": ["ocean"], "show": "<b>ocean<\/b>", "e": "a drop in the ocean = jumlah yang terlalu kecil untuk berpengaruh. Contoh: “a drop in the ocean of debt”.", "hint": "satu kata", "tip": "idiom tetap."}]}]}, {"id": "lafal", "label": "4 · Pronunciation", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">Bunyi dan tekanan yang perlu dijaga<\/h3><p class=\"instr\" lang=\"id\">Tiap baris punya audio contoh cara ngomongnya: dengarkan, lalu tirukan saat jeda.<\/p><div class=\"tw\"><table><thead><tr><th>Fitur<\/th><th>Contoh hari ini<\/th><th>Catatan<\/th><\/tr><\/thead><tbody><tr><td>Tekanan sebelum -tion dan -sion<\/td><td>emissions, mitigation, deforestation<\/td><td lang=\"id\">Pada kata berakhiran -tion/-sion, tekanan utama jatuh tepat sebelum akhiran: e-MI-ssions, mi-ti-GA-tion, de-for-es-TA-tion. Suku lain melemah, sebagian jadi /ə/ atau /ɪ/.<br><audio controls preload=\"metadata\" src=\"audio/vocab-33-fitur1.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Tekanan nomina dan kata kerja<\/td><td>OFFset (n) vs offSET (v), RETrofit<\/td><td lang=\"id\">Banyak kata dua suku kata: nomina ditekan di suku pertama (an OFFset), kata kerja di suku kedua (to offSET). Pada retrofit, tekanan tetap di RET untuk keduanya.<br><audio controls preload=\"metadata\" src=\"audio/vocab-33-fitur2.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Bunyi /ʃ/ pada -tion dan -sion<\/td><td>emissions, mitigation, transition, ocean<\/td><td lang=\"id\">Huruf -ti-, -si-, dan -ci- sebelum vokal sering dibaca /ʃ/ seperti sh. Bibir sedikit membulat, lidah di dekat langit-langit. Pada transition, ada /z/ sebelum /ɪʃ/: tran-ZI-shən.<br><audio controls preload=\"metadata\" src=\"audio/vocab-33-fitur3.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Gugus /dr/ dan akhiran /t/<\/td><td>drought — drought vs doubt<\/td><td lang=\"id\">Gugus /dr/ diucapkan serentak tanpa vokal sisipan (bukan de-raut). Akhir /t/ pada drought harus jelas. Kontras: doubt /daʊt/ hanya memakai /d/ di awal.<br><audio controls preload=\"metadata\" src=\"audio/vocab-33-fitur4.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Vokal /ɝː/ dan /r/ Amerika<\/td><td>curb — curb vs curve<\/td><td lang=\"id\">/ɝː/ adalah satu vokal panjang berwarna /r/: lidah ditarik ke belakang tanpa menyentuh langit-langit, bibir sedikit membulat. Bukan /kərb/ dua suku. Kontras konsonan akhir: curb /b/ vs curve /v/.<br><audio controls preload=\"metadata\" src=\"audio/vocab-33-fitur5.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Diftong /aʊ/, /oʊ/, dan /ɔɪ/<\/td><td>drought, retrofit, tipping point, ocean<\/td><td lang=\"id\">Diftong bergerak dari satu posisi ke posisi lain dalam satu suku kata: drought /aʊ/, retrofit /oʊ/, point /ɔɪ/. Jangan memendekkan menjadi vokal tunggal.<br><audio controls preload=\"metadata\" src=\"audio/vocab-33-fitur6.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Suku lemah dan schwa /ə/<\/td><td>renewable, resilient, subsidy<\/td><td lang=\"id\">Suku tak bertekanan melemah: re-NEW-a-ble /rɪˈnuːəbəl/, re-ZIL-i-ent /rɪˈzɪliənt/, SUB-si-dy /ˈsʌbsədi/. Kuncinya: satu suku kuat, sisanya cepat dan ringan.<br><audio controls preload=\"metadata\" src=\"audio/vocab-33-fitur7.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Penyambungan bunyi pada phrasal verb dan idiom<\/td><td>phase out, a drop in the ocean<\/td><td lang=\"id\">Konsonan akhir disambung ke vokal awal kata berikut: phase out menjadi fay-ZAUT. Kata fungsi (a, in, the) lemah dan menempel: a-DROP-in-the-O-shən. Dengarkan alirannya.<br><audio controls preload=\"metadata\" src=\"audio/vocab-33-fitur8.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><\/tbody><\/table><\/div><p class=\"instr\" lang=\"id\">Pasangan yang sering tertukar hari ini: drought/doubt, emissions/omissions, curb/curve, mitigation/migration. Latihan ada di bawah.<\/p>"}, {"t": "pron", "title": "Listen and repeat: 15 kata", "instr": "Setiap audio: kata, jeda 2 detik, kata lagi, jeda 2 detik. Tirukan keras-keras.", "items": [{"w": "Semua kata berurutan", "m": "listen and repeat penuh", "n": "Satu file: tiap kata diikuti jeda untuk menirukan.", "a": "audio/vocab-33-semua.mp3"}, {"w": "<b>emissions<\/b> /ɪˈmɪʃ.ənz/", "m": "emisi; gas atau zat yang dilepas ke udara", "rd": [["emissions", "/ɪˈmɪʃ.ənz/", "emisi; gas atau zat yang dilepas ke udara"]], "n": "e-MI-ssions: tekanan di MI (sebelum -sion). Suku awal /ɪ/ lemah. -sion setelah konsonan = /ʃən/. Biasanya jamak; kata kerjanya emit.", "a": "audio/vocab-33-w01.mp3"}, {"w": "<b>renewable<\/b> /rɪˈnuː.ə.bəl/", "m": "terbarukan; tidak habis dipakai", "rd": [["renewable", "/rɪˈnuː.ə.bəl/", "terbarukan; tidak habis dipakai"]], "n": "re-NEW-a-ble: tekanan di NEW (/uː/ panjang). Suku tengah /ə/ lemah dan akhiran -able = /bəl/; jangan menekan -a-.", "a": "audio/vocab-33-w02.mp3"}, {"w": "<b>mitigation<\/b> /ˌmɪt.əˈɡeɪ.ʃən/", "m": "upaya mengurangi dampak atau tingkat keparahan", "rd": [["mitigation", "/ˌmɪt.əˈɡeɪ.ʃən/", "upaya mengurangi dampak atau tingkat keparahan"]], "n": "mi-ti-GA-tion: tekanan utama di GA (/eɪ/ diftong), tekanan sekunder di MI. -tion = /ʃən/. Kata kerjanya mitigate /ˈmɪt.ə.ɡeɪt/ (tekanan di MI).", "a": "audio/vocab-33-w03.mp3"}, {"w": "<b>drought<\/b> /draʊt/", "m": "kekeringan panjang akibat kurangnya hujan", "rd": [["drought", "/draʊt/", "kekeringan panjang akibat kurangnya hujan"]], "n": "DROUGHT: satu suku kata, /draʊt/ dengan diftong /aʊ/. Huruf gh tidak dibaca. Gugus awal /dr/ tanpa vokal sisipan, dan akhir /t/ jelas.", "a": "audio/vocab-33-w04.mp3"}, {"w": "<b>resilient<\/b> /rɪˈzɪl.i.ənt/", "m": "tangguh; cepat pulih dari tekanan atau guncangan", "rd": [["resilient", "/rɪˈzɪl.i.ənt/", "tangguh; cepat pulih dari tekanan atau guncangan"]], "n": "re-ZIL-i-ent: tekanan di ZIL. Awalan re- /rɪ/ lemah dan -z- bergetar. Akhir -ent = /ənt/ lemah. Nomina: resilience /rɪˈzɪl.i.əns/.", "a": "audio/vocab-33-w05.mp3"}, {"w": "<b>deforestation<\/b> /diːˌfɔːr.ɪˈsteɪ.ʃən/", "m": "penggundulan hutan", "rd": [["deforestation", "/diːˌfɔːr.ɪˈsteɪ.ʃən/", "penggundulan hutan"]], "n": "de-for-es-TA-tion: tekanan utama di TA, sekunder di de-. Gugus /st/ jelas pada -sta-. -tion = /ʃən/. Kata ini panjang: ucapkan lima suku kata tanpa tergesa.", "a": "audio/vocab-33-w06.mp3"}, {"w": "<b>offset<\/b> /ˌɑːfˈset/", "m": "(verb) menyeimbangkan atau menebus dampak dengan hal lain", "rd": [["offset", "/ˌɑːfˈset/", "(verb) menyeimbangkan atau menebus dampak dengan hal lain"]], "n": "off-SET (verb): tekanan di SET. Sebagai nomina, tekanan di OFF: /ˈɑːf.set/. /ɑː/ terbuka dan /f/ jelas sebelum /s/.", "a": "audio/vocab-33-w07.mp3"}, {"w": "<b>fossil fuel<\/b> /ˈfɑː.səl ˈfjuː.əl/", "m": "bahan bakar fosil (batu bara, minyak, gas)", "rd": [["fossil fuel", "/ˈfɑː.səl ˈfjuː.əl/", "bahan bakar fosil (batu bara, minyak, gas)"]], "n": "FOS-sil FU-el: dua tekanan (FOS dan FU). -sil lemah /səl/. fuel = /ˈfjuː.əl/, dua suku kata dengan /j/ di awal. Biasanya jamak: fossil fuels.", "a": "audio/vocab-33-w08.mp3"}, {"w": "<b>retrofit<\/b> /ˈret.roʊ.fɪt/", "m": "memasang perlengkapan baru pada bangunan atau mesin lama", "rd": [["retrofit", "/ˈret.roʊ.fɪt/", "memasang perlengkapan baru pada bangunan atau mesin lama"]], "n": "RET-ro-fit: tekanan di RET (/e/ pendek). /oʊ/ pada -ro- diftong. Akhir -fit /fɪt/ pendek. Pola: retrofit + bangunan + with + perlengkapan.", "a": "audio/vocab-33-w09.mp3"}, {"w": "<b>subsidy<\/b> /ˈsʌb.sə.di/", "m": "subsidi; bantuan dana dari pemerintah", "rd": [["subsidy", "/ˈsʌb.sə.di/", "subsidi; bantuan dana dari pemerintah"]], "n": "SUB-si-dy: tekanan di SUB (/ʌ/ pendek). -si- = /sə/ lemah; akhir -dy = /di/. Jamaknya subsidies /ˈsʌb.sə.diz/. Kata kerja: subsidise.", "a": "audio/vocab-33-w10.mp3"}, {"w": "<b>curb<\/b> /kɝːb/", "m": "membatasi atau mengendalikan (hal yang tak diinginkan)", "rd": [["curb", "/kɝːb/", "membatasi atau mengendalikan (hal yang tak diinginkan)"]], "n": "CURB: satu suku kata, /ɝːb/ dengan /r/ Amerika: lidah ditarik ke belakang tanpa menyentuh langit-langit. Akhir /b/ ringan. Bedakan dari curve /kɝːv/.", "a": "audio/vocab-33-w11.mp3"}, {"w": "<b>tipping point<\/b> /ˈtɪp.ɪŋ ˌpɔɪnt/", "m": "titik kritis; saat perubahan kecil memicu perubahan besar", "rd": [["tipping point", "/ˈtɪp.ɪŋ ˌpɔɪnt/", "titik kritis; saat perubahan kecil memicu perubahan besar"]], "n": "TIP-ping POINT: tekanan utama di TIP, sekunder di POINT. -ing = /ɪŋ/ (jangan /in/ atau /iŋɡ/). /ɔɪ/ pada point adalah diftong.", "a": "audio/vocab-33-w12.mp3"}, {"w": "<b>phase out<\/b> /feɪz aʊt/", "m": "(phrasal verb) menghentikan secara bertahap", "rd": [["phase out", "/feɪz aʊt/", "(phrasal verb) menghentikan secara bertahap"]], "n": "PHASE OUT: dua tekanan. Sambungkan /z/ ke /aʊ/ sehingga terdengar fay-ZAUT. /eɪ/ dan /aʊ/ adalah diftong. Bentuk: phase out + objek, atau phase + objek + out.", "a": "audio/vocab-33-w13.mp3"}, {"w": "<b>a drop in the ocean<\/b> /ə ˌdrɑːp ɪn ði ˈoʊ.ʃən/", "m": "(idiom) jumlah yang terlalu kecil untuk berpengaruh", "rd": [["a drop in the ocean", "/ə ˌdrɑːp ɪn ði ˈoʊ.ʃən/", "(idiom) jumlah yang terlalu kecil untuk berpengaruh"]], "n": "Tekanan di DROP dan O-. Kata fungsi a, in, the lemah dan menyatu: ə-DROP-ɪn-ði-O-shən. the sebelum vokal = /ði/. -cean = /ʃən/.", "a": "audio/vocab-33-w14.mp3"}, {"w": "<b>the writing is on the wall<\/b> /ðə ˌraɪ.tɪŋ ɪz ɑːn ðə ˈwɔːl/", "m": "(idiom) tanda-tanda jelas bahwa sesuatu akan gagal atau berakhir", "rd": [["the writing is on the wall", "/ðə ˌraɪ.tɪŋ ɪz ɑːn ðə ˈwɔːl/", "(idiom) tanda-tanda jelas bahwa sesuatu akan gagal atau berakhir"]], "n": "Tekanan di WRI-, WALL (utama) dan on-. Kata fungsi is, the lemah. /aɪ/ pada writing diftong, wall = /wɔːl/ dengan /ɔː/ bibir membulat. Sering: for + nomina.", "a": "audio/vocab-33-w15.mp3"}]}, {"t": "pron", "title": "Pasangan bunyi dan tekanan", "instr": "Dengarkan perbedaannya, lalu tirukan.", "items": [{"w": "<b>drought /draʊt/ vs doubt /daʊt/<\/b>", "m": "kekeringan vs keraguan", "rd": [["drought", "/draʊt/", "kekeringan"], ["doubt", "/daʊt/", "keraguan"]], "n": "Vokal dan akhir sama /aʊt/; bedanya hanya konsonan awal: drought dimulai gugus /dr/ (lidah naik sedikit ke gusi), doubt cukup /d/. Huruf gh dan b tidak dibaca.", "a": "audio/vocab-33-pair1.mp3"}, {"w": "<b>emissions /ɪˈmɪʃ.ənz/ vs omissions /oʊˈmɪʃ.ənz/<\/b>", "m": "emisi vs penghilangan", "rd": [["emissions", "/ɪˈmɪʃ.ənz/", "emisi"], ["omissions", "/oʊˈmɪʃ.ənz/", "penghilangan; hal yang terlewat"]], "n": "Tekanan sama di MI; yang berbeda suku pertama: /ɪ/ lemah pada emissions vs diftong /oʊ/ pada omissions. Dengarkan awal katanya.", "a": "audio/vocab-33-pair2.mp3"}, {"w": "<b>curb /kɝːb/ vs curve /kɝːv/<\/b>", "m": "membatasi vs lengkung", "rd": [["curb", "/kɝːb/", "membatasi"], ["curve", "/kɝːv/", "lengkung; kurva"]], "n": "Vokal /ɝː/ sama; bedanya konsonan akhir: /b/ (bibir menutup, bergetar) vs /v/ (gigi atas menyentuh bibir bawah, bergetar).", "a": "audio/vocab-33-pair3.mp3"}, {"w": "<b>mitigation /ˌmɪt.əˈɡeɪ.ʃən/ vs migration /maɪˈɡreɪ.ʃən/<\/b>", "m": "mitigasi vs migrasi", "rd": [["mitigation", "/ˌmɪt.əˈɡeɪ.ʃən/", "mitigasi"], ["migration", "/maɪˈɡreɪ.ʃən/", "migrasi"]], "n": "Keduanya ditekan sebelum -tion (GA / GRA). Bedanya: mitigation lima suku kata dengan /ɪ/ dan /ə/, migration empat suku kata dengan /aɪ/ pada awal.", "a": "audio/vocab-33-pair4.mp3"}], "check": ["Saya mengucap tekanan mitigation di -GA- dan deforestation di -TA-.", "Saya membedakan drought /draʊt/ dan doubt /daʊt/, serta curb /kɝːb/ dan curve /kɝːv/.", "Saya membedakan emissions dan omissions, serta mitigation dan migration.", "Saya mengucap -ssion dan -tion sebagai /ʃən/ (emissions, mitigation).", "Saya mengucap drought tanpa menyisipkan vokal, serta menyambung phase out menjadi fay-ZAUT.", "Saya bisa mengucap seluruh daftar 15 kata tanpa melihat teks."]}, {"t": "mcq", "title": "Pilihan ganda: pronunciation", "instr": "Pilih satu jawaban.", "qs": [{"q": "Where is the main stress in “mitigation” /ˌmɪt.əˈɡeɪ.ʃən/?", "opts": ["on the first syllable: MI-ti-ga-tion", "on the third syllable: mi-ti-GA-tion", "on the second syllable: mi-TI-ga-tion", "on the last syllable: mi-ti-ga-TION"], "ans": 1, "why": ["Suku pertama hanya tekanan sekunder. Contoh: “organisation” = or-ga-ni-ZA-tion, bukan OR-ga-ni-za-tion.", "Benar. Tekanan utama jatuh tepat sebelum -tion: mi-ti-GA-tion. Contoh: “deforestation” = de-for-es-TA-tion.", "Suku kedua lemah (/ə/ pada versi cepat). Contoh: “education” = ed-u-CA-tion.", "Akhiran -tion tidak pernah ditekan. Contoh: “station” = STA-tion."], "tip": "Kata berakhiran -tion: tekanan tepat sebelum -tion."}, {"q": "Which word is pronounced with the stress on the SECOND syllable when used as a verb?", "opts": ["drought", "subsidy", "offset", "curb"], "ans": 2, "why": ["drought hanya satu suku kata, jadi tidak ada suku kedua. Contoh: “doubt” juga satu suku kata.", "subsidy tiga suku kata dan ditekan di SUB. Contoh: “subsidise” = SUB-si-dise.", "Benar. to offSET (verb) ditekan di suku kedua; an OFFset (noun) di suku pertama. Contoh: “to record” vs “a record”.", "curb satu suku kata. Contoh: “curve” juga satu suku kata."], "tip": "Nomina dan kata kerja dua suku kata sering berbeda tekanan: a PREsent / to preSENT."}, {"q": "Which pair differs ONLY in the final consonant, /b/ versus /v/?", "opts": ["emissions – omissions", "drought – doubt", "curb – curve", "mitigation – migration"], "ans": 2, "why": ["emissions – omissions berbeda di suku pertama /ɪ/ vs /oʊ/. Contoh: “emit – omit”.", "drought – doubt berbeda di gugus awal /dr/ vs /d/. Contoh: “dry – die”.", "Benar. curb /kɝːb/ dan curve /kɝːv/ identik sampai konsonan akhir. Contoh: “web – wave” juga berbeda di bunyi akhir.", "mitigation – migration berbeda jumlah suku kata dan vokalnya. Contoh: “nation – ration” berbeda hanya satu konsonan."], "tip": "/b/ menutup bibir; /v/ gigi atas menyentuh bibir bawah."}, {"q": "How is the letter combination “-ssions” in “emissions” pronounced?", "opts": ["/ʃənz/, like “shuns”", "/siːnz/, like “seen”", "/ʒənz/, like “vision”", "/tʃənz/, like “chance”"], "ans": 0, "why": ["Benar. -ssi- sebelum vokal dibaca /ʃ/: e-MI-shənz. Contoh: “mission” /ˈmɪʃ.ən/, “passion” /ˈpæʃ.ən/.", "Tidak ada vokal /iː/; huruf -ssi- dibaca /ʃ/. Contoh: “session” = /ˈseʃ.ən/.", "/ʒ/ muncul pada -sion setelah vokal, seperti vision /ˈvɪʒ.ən/, bukan setelah -ss-. Contoh: “decision”.", "/tʃ/ muncul pada -tu-/-ch-, seperti question. Contoh: “future” /ˈfjuː.tʃɚ/."], "tip": "-ssion → /ʃən/ (mission, emission); -sion setelah vokal → /ʒən/ (vision)."}, {"q": "Which phrase is pronounced with the final /z/ linked to the next vowel, like “fay-ZAUT”?", "opts": ["phase out", "a drop in the ocean", "tipping point", "fossil fuel"], "ans": 0, "why": ["Benar. phase out: /z/ dari phase pindah ke awal out: fay-ZAUT. Contoh: “turn off” = tur-NOFF.", "Pada a drop in the ocean, yang disambung adalah /p/ ke in (dro-PIN). Contoh: “drop in”.", "tipping point tidak menyambung konsonan ke vokal; /ŋ/ + /p/ tetap terpisah. Contoh: “tipping point” dua kata dengan jeda halus.", "fossil fuel: /l/ bertemu /f/, tidak ada penyambungan ke vokal. Contoh: “fossil fuel” dua kata terpisah."], "tip": "Konsonan akhir + vokal awal kata berikut biasanya disambung: phase out, turn off."}, {"q": "Which word begins with a two-consonant cluster and has NO extra vowel inserted?", "opts": ["emissions /ɪˈmɪʃ.ənz/", "drought /draʊt/", "offset /ˌɑːfˈset/", "ocean /ˈoʊ.ʃən/"], "ans": 1, "why": ["emissions diawali vokal /ɪ/. Contoh: “emit” /ɪˈmɪt/.", "Benar. drought diawali /dr/ dalam satu suku kata, tanpa de-raut. Contoh: “drop” /drɑːp/, “dream” /driːm/.", "offset diawali vokal /ɑː/. Contoh: “often” /ˈɑːf.ən/.", "ocean diawali diftong /oʊ/. Contoh: “open” /ˈoʊ.pən/."], "tip": "/dr/, /str/, /spr/: ucapkan serentak, tanpa vokal di antaranya."}]}]}]}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var LET='ABCD';
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var main=document.getElementById('main'),tabsEl=document.getElementById('tabs');
+var totals={}, scores={}, sumEl=document.getElementById('sumscore');
+function updSum(){var a=0,b=0;Object.keys(totals).forEach(function(k){a+=scores[k]||0;b+=totals[k]});sumEl.textContent='Skor total '+a+' dari '+b}
+function norm(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[\s。，、！？,.!?~'’"“”]+/g,'')}
+function mcq(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q+'</span></p>';
+    var os=el('div','opts');os.style.paddingLeft='0';
+    q.opts.forEach(function(o,i){var bt=el('button','o','<span class="L">'+LET[i]+'</span><span class="ot">'+o+'</span>');bt.type='button';os.appendChild(bt)});
+    qb.appendChild(os);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    os.querySelectorAll('.o').forEach(function(bt,i){bt.addEventListener('click',function(){
+      if(done)return;done=true;dn++;
+      var ok=(i===q.ans);if(ok){sc++;scores[key]=sc}
+      os.children[q.ans].classList.add('good');
+      var h='';
+      if(ok){res.textContent='Benar. Jawaban: '+LET[q.ans]+'.';res.className='res good';
+        h+='<div class="blk"><p class="pill">Kenapa benar</p><p>'+q.why[q.ans]+'</p></div>';
+      }else{os.children[i].classList.add('bad');res.textContent='Kurang tepat. Jawaban yang benar: '+LET[q.ans]+'.';res.className='res bad';
+        h+='<div class="blk"><p class="pill">Kenapa pilihanmu salah ('+LET[i]+')</p><p>'+q.why[i]+'</p></div>';
+        h+='<div class="blk"><p class="pill">Jawaban benar ('+LET[q.ans]+')</p><p>'+q.why[q.ans]+'</p></div>';
+      }
+      if(q.tip)h+='<div class="blk"><p class="pill">Tip</p><p>'+q.tip+'</p></div>';
+      h+='<details class="det"><summary>Alasan semua opsi</summary><ul>'+q.why.map(function(w,k){return '<li><b>'+LET[k]+'.</b> '+w+'</li>'}).join('')+'</ul></details>';
+      qa.innerHTML=h;qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    })});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){mcq(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function fill(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  if(b.bank)card.appendChild(el('div','bank',b.bank.map(function(w){return '<span>'+w+'</span>'}).join('')));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q.replace(/___/g,'<span class="blank"></span>')+(q.hint?' <span class="ir">('+q.hint+')</span>':'')+'</span></p>';
+    var row=el('div','fillrow');
+    var inp=el('input');inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','none');inp.setAttribute('aria-label','Jawaban soal '+(qi+1));
+    var bt=el('button','btn','Periksa');bt.type='button';
+    row.appendChild(inp);row.appendChild(bt);qb.appendChild(row);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    function check(){
+      if(done)return;if(!inp.value.trim()){res.textContent='Isi jawabannya dulu.';return}
+      done=true;dn++;
+      var ok=q.ans.some(function(a){return norm(a)===norm(inp.value)});
+      if(ok){sc++;scores[key]=sc;res.textContent='Benar.';res.className='res good';inp.className='good'}
+      else{res.textContent='Belum tepat. Jawaban: '+q.ans[0];res.className='res bad';inp.className='bad'}
+      inp.disabled=true;bt.disabled=true;
+      qa.innerHTML='<div class="blk"><p class="pill">Jawaban benar</p><p>'+q.show+'</p></div><div class="blk"><p class="pill">Alasan dan contoh</p><p>'+q.e+'</p></div>'+(ok?'':'<div class="blk"><p class="pill">Tip</p><p>'+(q.tip||'Baca lagi catatan pola di tab sebelumnya, lalu coba ulang.')+'</p></div>');
+      qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    }
+    bt.addEventListener('click',check);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){fill(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function pron(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  var chk=null;
+  (b.items||[]).forEach(function(it){
+    var r=el('div','prow');
+    var rd=(it.rd||[]).map(function(x){return '<li class="rw"><b>'+x[0]+'</b> <span class="rdr">'+x[1]+'</span>'+(x[2]?' = <span class="rda">'+x[2]+'</span>':'')+'</li>'}).join('');
+    r.innerHTML='<div class="top"><span class="pw">'+it.w+'</span><span class="ir">'+it.m+'</span></div>'+(rd?'<ul class="rd">'+rd+'</ul>':'')+(it.n?'<p class="cn">'+it.n+'</p>':'')+
+      '<audio controls preload="metadata" src="'+it.a+'"></audio><a class="dl" href="'+it.a+'" download>Unduh mp3</a>';
+    card.appendChild(r);
+  });
+  if(b.check){
+    card.appendChild(el('h3',null,'Daftar periksa pelafalan (dicentang sendiri)'));
+    card.appendChild(el('p','instr','Ini penilaian mandiri, bukan penilaian suara otomatis. Dengarkan, tirukan dengan suara keras, lalu centang yang sudah terasa pas.'));
+    chk=el('div','chk');
+    b.check.forEach(function(t,i){var l=el('label',null,'<input type="checkbox"><span>'+t+'</span>');chk.appendChild(l)});
+    card.appendChild(chk);
+    var cnt=el('p','score','0 dari '+b.check.length+' tercentang');
+    chk.addEventListener('change',function(){cnt.textContent=chk.querySelectorAll('input:checked').length+' dari '+b.check.length+' tercentang'});
+    card.appendChild(cnt);
+  }
+}
+function writing(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  card.appendChild(el('div','blk','<p class="pill">Tingkat</p><p>'+b.level+'</p>'));
+  card.appendChild(el('div','blk','<p class="pill">Soal</p><p>'+b.prompt+'</p>'));
+  var ta=el('textarea','wr');ta.setAttribute('aria-label','Tulisanmu');ta.placeholder=b.placeholder||'Tulis di sini...';card.appendChild(ta);
+  var cnt=el('p','sub','');card.appendChild(cnt);
+  card.appendChild(el('p','pill','Cek mandiri otomatis (hanya memeriksa hal yang bisa dihitung)'));
+  var ul=el('ul','ck');b.checks.forEach(function(c){ul.appendChild(el('li',null,c.label))});card.appendChild(ul);
+  function sentences(t){return (t.match(/[^.!?。！？]+[.!?。！？]+|[^.!?。！？]+$/g)||[]).filter(function(x){return x.trim()}).length}
+  function words(t){return (t.trim().match(/\S+/g)||[]).length}
+  function run(){
+    var t=ta.value;cnt.textContent=sentences(t)+' kalimat · '+words(t)+' kata · '+t.length+' karakter';
+    b.checks.forEach(function(c,i){
+      var ok=false;
+      if(c.kind==='sent')ok=sentences(t)>=c.min&&sentences(t)<=c.max;
+      else if(c.kind==='re')ok=new RegExp(c.re,'i').test(t);
+      else if(c.kind==='cap'){var ss=(t.match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim()}).filter(Boolean);ok=ss.length>0&&ss.every(function(x){return /^[A-Z]/.test(x)})}
+      else if(c.kind==='end')ok=/[.!?。！？]\s*$/.test(t.trim());
+      var li=ul.children[i];li.className=t.trim()?(ok?'ok':'no'):'';
+    });
+  }
+  ta.addEventListener('input',run);run();
+  var inst=el('div','summary','<b>Koreksi oleh Claude.</b> Halaman ini tidak bisa mengoreksi tulisan bebas. Tekan tombol di bawah, lalu tempel hasilnya di Project khusus (mis. “Koreksi Writing”) di aplikasi Claude. Claude akan membalas dengan kesalahan beserta alasan, versi perbaikan, skor per kriteria, dan 3 catatan prioritas.');
+  card.appendChild(inst);
+  var cb=el('button','btn','Salin untuk dikoreksi Claude');cb.type='button';
+  var msg=el('p','sub','');msg.setAttribute('aria-live','polite');
+  cb.addEventListener('click',function(){
+    var txt=b.copy.replace('{{ANSWER}}',ta.value.trim()||'(belum ditulis)');
+    function ok(){msg.textContent='Tersalin. Tempel di Project koreksi Writing.'}
+    function fb(){var t=el('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){msg.textContent='Gagal menyalin. Blok teksnya manual.'}document.body.removeChild(t)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb)}else{fb()}
+  });
+  card.appendChild(cb);card.appendChild(msg);
+  var det=el('details','det','<summary>Contoh jawaban model dan rubrik</summary>'+'<div class="mdl" style="margin-top:8px">'+b.model+'</div><div class="blk" style="margin-top:8px"><p class="pill">Rubrik</p><ul>'+b.rubric.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul></div>');
+  card.appendChild(det);
+}
+var tabs=D.tabs;
+tabs.forEach(function(t){
+  var a=el('a',null,t.label);a.href='#'+t.id;a.setAttribute('data-t',t.id);tabsEl.querySelector('.grp').appendChild(a);
+  var pack=el('section','pack');pack.id=t.id;main.appendChild(pack);
+  t.blocks.forEach(function(b,bi){
+    var card=el('div','card');pack.appendChild(card);
+    var key=t.id+'-'+bi;
+    if(b.t==='html')card.innerHTML=b.html;
+    else if(b.t==='mcq')mcq(card,b,key);
+    else if(b.t==='fill')fill(card,b,key);
+    else if(b.t==='pron')pron(card,b);
+    else if(b.t==='writing')writing(card,b);
+  });
+});
+var packs=document.querySelectorAll('.pack'),ta=document.querySelectorAll('#tabs a');
+function show(sc){var id=(location.hash||'').replace('#','');var ok=false;packs.forEach(function(p){if(p.id===id)ok=true});if(!ok)id=tabs[0].id;
+  packs.forEach(function(p){p.hidden=(p.id!==id)});ta.forEach(function(a){if(a.getAttribute('data-t')===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sc)window.scrollTo(0,0)}
+window.addEventListener('hashchange',function(){show(true)});show(false);
+document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){
+  var c=b.getAttribute('data-tog');var on=document.body.classList.toggle(c);
+  b.setAttribute('aria-pressed',on?'false':'true');b.textContent=b.getAttribute('data-l')+': '+(on?'Off':'On');});});
+updSum();
+})();
+</script>
+</body>
+</html>
