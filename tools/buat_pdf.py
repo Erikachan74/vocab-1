@@ -103,6 +103,15 @@ JS_DATA = r"""
           h += '<h3>Daftar periksa pelafalan (dicentang sendiri)</h3><ul class="ck">' + b.check.map(c => '<li>☐ ' + c + '</li>').join('') + '</ul>';
         }
       }
+      else if (b.t === 'kalimat') {
+        h += '<h3>' + b.title + '</h3><p><b>Tingkat:</b> ' + b.level + '</p><p>' + b.intro + '</p>';
+        (b.items || []).forEach((it, i) => {
+          h += '<div class="qb pq"><p class="qline"><b>Soal ' + (i+1) + ' dari ' + b.items.length + '.</b></p><div class="zhq">' + it.wh + '</div>' +
+               '<p>Konteks: ' + it.ctx + '</p><div class="lines">' + '<div></div>'.repeat(3) + '</div>' +
+               '<h4>Contoh kalimat model</h4><div class="box">' + it.model + '</div>' +
+               '<p><b>Catatan:</b> ' + it.note + '</p><p><b>Kesalahan umum:</b> ' + it.err + '</p></div>';
+        });
+      }
       else if (b.t === 'writing') {
         h += '<h3>' + b.title + '</h3><p><b>Tingkat:</b> ' + b.level + '</p><p><b>Soal:</b> ' + b.prompt + '</p>';
         h += '<div class="lines">' + '<div></div>'.repeat(14) + '</div>';
