@@ -1,6 +1,6 @@
 """VOICEVOX helper (Jepang). Pasang: lihat prompt tugas / CLAUDE.md (curl rilis GitHub; kamus dari pyopenjtalk)."""
 import os, io, wave, numpy as np
-VV = '/tmp/vv'
+VV = os.environ.get('VV_DIR', '/tmp/vv-ja')
 _syn = None
 SR = 24000
 def syn():
