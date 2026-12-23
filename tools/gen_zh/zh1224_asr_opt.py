@@ -1,7 +1,7 @@
 """ASR opsi dalam konteks persis seperti di audio: '<一/二/三/四>，<opsi>。' (opsi pendek terisolasi tidak andal)."""
 import sys, os, re, difflib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import zh1224_l_audio as A
+import zh1223_l_audio as A
 import sherpa_onnx
 d = '/tmp/asr/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/'
 rec = sherpa_onnx.OfflineRecognizer.from_sense_voice(model=d + 'model.int8.onnx', tokens=d + 'tokens.txt', use_itn=False, num_threads=2)
