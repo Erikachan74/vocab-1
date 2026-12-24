@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocab 41 · Inggris B2 · Public Health, Mental Wellbeing, and Access to Healthcare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; sticky tabs pick a lesson and language; each pack runs audio, quiz, summary, transcript, grammar, vocabulary. */
+:root{
+  --bg:#E8F0FC; --surface:#ffffff; --ink:#14204a; --muted:#56638a;
+  --head:#1C3275; --fill:#1C3275; --on-fill:#ffffff; --gold:#F5A623; --line:#cfdaf0;
+  --good:#17724a; --good-bg:#e0f3e8; --bad:#a8231b; --bad-bg:#fbe6e4; --soft:#f3f7fe; --zebra:#f1f3f7;
+  --f-body:'Noto Sans','Noto Sans SC','Noto Sans JP','Noto Sans CJK SC','Noto Sans CJK JP','Noto Sans CJK TC',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+    --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+    --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+  --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+  --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:1.7rem;line-height:1.2;color:var(--head);text-wrap:balance}
+h2{margin:0;font-size:1.25rem;line-height:1.3;color:var(--head);text-wrap:balance}
+h3{margin:0;font-size:1.05rem;color:var(--head)}
+h4{margin:0;font-size:1rem;color:var(--head)}
+p{margin:0}
+.sub{color:var(--muted)}
+.how{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gl{font-size:.8rem;font-weight:700;color:var(--muted);width:100%}
+.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--head);text-decoration:none;font-weight:500;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current="page"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill);font-weight:700}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pack{display:flex;flex-direction:column;gap:20px}
+.pack[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;gap:16px}
+.card header{display:flex;flex-direction:column;gap:4px}
+audio{width:100%;color-scheme:light dark}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;counter-reset:q}
+.q{counter-increment:q;display:flex;flex-direction:column;gap:10px}
+.qt{font-weight:700;display:flex;gap:10px}
+.qt::before{content:counter(q);flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-size:.85rem;font-weight:700;margin-top:2px}
+.qx{flex:1;min-width:0}
+.opts{display:flex;flex-direction:column;gap:8px;padding-left:2.5rem}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.ot{flex:1;min-width:0}
+.o:hover{border-color:var(--head)}
+.o .L{flex:none;width:1.5rem;height:1.5rem;border-radius:6px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--head);margin-top:1px}
+.q.answered .o{cursor:default}
+.q.answered .o:hover{border-color:var(--line)}
+.o.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.o.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.ex{margin-left:2.5rem;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0;font-size:.93rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.score{font-weight:700;color:var(--head)}
+.btn{font:inherit;font-weight:500;background:transparent;color:var(--head);border:1px solid var(--head);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.btn[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.seg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quizbox{display:flex;flex-direction:column;gap:16px}
+.summary{background:var(--soft);border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0}
+/* stacked foreign text over reading */
+.g{display:inline-block;white-space:nowrap;margin-block:3px;vertical-align:top}
+.c{display:inline-flex;flex-direction:column;align-items:center;padding:0 1px;vertical-align:top}
+.h{font-size:1.28em;line-height:1.3}
+.p{font-size:.6em;line-height:1.15;color:var(--muted);font-weight:500;letter-spacing:.01em}
+.zhq{font-size:1.05rem}
+.o .zhq,.qt.zhq{font-size:1rem}
+.pack.ja-r .pk{display:none}
+.pack:not(.ja-r) .pr{display:none}
+.turns{display:flex;flex-direction:column;gap:10px}
+.turn{display:grid;grid-template-columns:4.6rem 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--soft);border-left:5px solid var(--line)}
+.turn.m{border-left-color:var(--gold)}
+.turn.l{border-left-color:var(--fill)}
+.turn.n .say{color:var(--muted)}
+.who{font-weight:700;color:var(--head);text-align:center}
+.say{line-height:1.45}
+.gp{background:var(--soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.gp .mean{font-weight:500}
+.gp .note{font-size:.92rem;color:var(--muted)}
+.exs{display:flex;flex-direction:column;gap:8px}
+.exl{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--surface);border-radius:8px;border:1px solid var(--line)}
+.exl .gloss{font-size:.9rem;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--fill);color:var(--on-fill);text-align:left;font-weight:700;padding:8px 12px;white-space:nowrap}
+td{padding:6px 12px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+td.w{font-weight:700;font-size:1.02rem;white-space:nowrap}
+td.mn{min-width:9rem}
+.gph{display:block;line-height:1.5}
+.kw{display:flex;flex-direction:column;gap:6px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.kwr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kw .eq{color:var(--muted)}
+.ir{color:var(--muted);font-size:.88em}
+.pill{font-weight:700;color:var(--head)}
+@media (max-width:420px){.turn{grid-template-columns:1fr;gap:4px}.who{text-align:left}.opts,.ex{padding-left:0;margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.chip{display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--fill);color:var(--on-fill);font-size:.85rem;font-weight:700}
+.qa[hidden],.shared[hidden]{display:none}
+.qa{display:flex;flex-direction:column;gap:12px}
+.qb{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.qb:first-of-type{border-top:0;padding-top:0}
+.qline{font-weight:700;font-size:1.05rem;display:flex;gap:10px}
+.qline .qx{flex:1;min-width:0}
+.qn{flex:none;background:var(--fill);color:var(--on-fill);border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:700;height:fit-content;margin-top:3px}
+.res{font-weight:700}
+.res.good{color:var(--good)}.res.bad{color:var(--bad)}
+.blk{display:flex;flex-direction:column;gap:6px}
+.blk ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.pill{font-weight:700;color:var(--head)}
+.shared{display:flex;flex-direction:column;gap:20px}
+
+.nopy .p{display:none}
+.notr .tr{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card h3{margin-top:4px}
+.instr{color:var(--muted);font-size:.93rem}
+.scoreline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+.fillrow input[type=text]{flex:1;min-width:8rem;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+.fillrow input.good{border-color:var(--good);background:var(--good-bg)}
+.fillrow input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.blank{display:inline-block;min-width:3em;border-bottom:2px dotted var(--muted);margin:0 2px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--soft);border:1px dashed var(--line);border-radius:10px}
+.bank span{padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.det summary{cursor:pointer;color:var(--head);font-weight:700;min-height:32px}
+.det ul{margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.prow .top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.prow .pw{font-size:1.15rem;font-weight:700}
+.dl{font-size:.85rem;color:var(--head)}
+.chk{display:flex;flex-direction:column;gap:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;min-height:36px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+textarea.wr{width:100%;min-height:150px;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ck li::before{content:"○ ";color:var(--muted)}
+.ck li.ok::before{content:"✓ ";color:var(--good);font-weight:700}
+.ck li.no::before{content:"✗ ";color:var(--bad);font-weight:700}
+.mdl{background:var(--soft);border-left:4px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0}
+.tw table{min-width:520px}
+.fp{display:flex;flex-direction:column;gap:2px}
+.cn{font-size:.82rem;color:var(--muted)}
+footer.ft{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.fillrow .btn{white-space:nowrap}
+.hanw{font-size:1.3rem}
+.tabs a{cursor:pointer}
+.vcs{display:flex;flex-direction:column;gap:10px}
+.vc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.vh{min-width:4.2rem;font-size:1.15rem;font-weight:700}
+.vb{flex:1;min-width:11rem;display:flex;flex-direction:column;gap:4px}
+.vc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+@media (max-width:480px){.vc2{grid-template-columns:1fr}}
+.sumbar{position:static}
+.rd{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:.95rem}
+.rd .rdr{font-style:italic;color:var(--head,inherit)}
+.rd .rda{color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h1>Vocab 41: Inggris B2 · Public Health, Mental Wellbeing, and Access to Healthcare</h1>
+    <p class="sub" lang="id">Fase 1, Jumat 25 Desember 2026. 15 kata dan ungkapan tema kesehatan masyarakat, kesehatan mental, dan akses layanan kesehatan (sama dengan Listening 42 dan Grammar+Writing 41), pilihan ganda, isian, dan bagian Pronunciation dengan IPA, tekanan kata, dan audio “listen and repeat”.</p>
+    <ol class="how" lang="id"><li>Mulai dari tab Kartu: kata, IPA, arti, dan contoh. Tombol Terjemahan On/Off menyembunyikan terjemahan Indonesia.</li><li>Kerjakan Pilihan ganda dan Isian. Setiap jawaban salah dibahas: kenapa salah, jawaban benar, contoh, dan tip.</li><li>Buka tab Pronunciation: putar audio (tiap baris tabel punya audio sendiri), tirukan, lalu centang daftar periksa. Daftar itu penilaian mandiri, bukan penilaian suara otomatis.</li></ol>
+    <div class="tools"><span class="score" id="sumscore">Skor total 0 dari 0</span><button type="button" class="btn" data-tog="notr" data-l="Terjemahan" aria-pressed="true">Terjemahan: On</button></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Bagian kelas"><div class="grp"></div></nav>
+  <div id="main" style="display:flex;flex-direction:column;gap:20px"></div>
+  <footer class="ft" lang="id">Sumber/acuan: CEFR B2 sampai C1 (Cambridge English Profile, topik health, medicine, dan wellbeing), Cambridge Dictionary untuk IPA (aksen Amerika). Audio: Kokoro TTS, suara bawaan af_heart (Inggris Amerika); kata tunggal lewat kalimat pembawa lalu dipotong. Kelas dibuat dengan bantuan Claude.</footer>
+</main>
+<script type="application/json" id="data">{"tabs": [{"id": "kartu", "label": "1 · Kartu", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">15 kata tema “Public Health, Mental Wellbeing, and Access to Healthcare”<\/h3><p class=\"instr\" lang=\"id\">Tema sama dengan Listening 42 dan Grammar+Writing 41 hari ini. Level B2 ke atas: kesehatan masyarakat (outbreak, epidemic, sanitation, preventive), penyakit dan layanan (chronic, diagnosis, referral, waiting list, underserved), kesehatan mental (wellbeing, resilience, stigma), serta phrasal verb dan idiom (come down with, bounce back, under the weather). IPA memakai aksen Amerika.<\/p><div class=\"vcs\"><div class=\"vc\"><div class=\"vh\">outbreak<\/div><div class=\"vb\"><p><b>/ˈaʊt.breɪk/<\/b> · <span lang=\"id\">wabah; kemunculan mendadak suatu penyakit di suatu tempat<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Health officials confirmed an outbreak of measles in three schools.<br><span class=\"ir tr\" lang=\"id\">Petugas kesehatan memastikan adanya wabah campak di tiga sekolah.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">epidemic<\/div><div class=\"vb\"><p><b>/ˌep.əˈdem.ɪk/<\/b> · <span lang=\"id\">epidemi; penyakit yang menyebar cepat pada banyak orang di suatu wilayah<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">The city struggled to cope with a flu epidemic during the winter.<br><span class=\"ir tr\" lang=\"id\">Kota itu kesulitan menangani epidemi flu selama musim dingin.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">sanitation<\/div><div class=\"vb\"><p><b>/ˌsæn.əˈteɪ.ʃən/<\/b> · <span lang=\"id\">sanitasi; sistem kebersihan seperti air bersih, toilet, dan pembuangan limbah<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Poor sanitation is a major cause of diseases such as cholera and typhoid.<br><span class=\"ir tr\" lang=\"id\">Sanitasi yang buruk adalah penyebab utama penyakit seperti kolera dan tifus.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">chronic<\/div><div class=\"vb\"><p><b>/ˈkrɑː.nɪk/<\/b> · <span lang=\"id\">kronis; berlangsung lama atau terus-menerus (penyakit, masalah)<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">Millions of people live with chronic conditions such as diabetes and asthma.<br><span class=\"ir tr\" lang=\"id\">Jutaan orang hidup dengan penyakit kronis seperti diabetes dan asma.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">diagnosis<\/div><div class=\"vb\"><p><b>/ˌdaɪ.əɡˈnoʊ.sɪs/<\/b> · <span lang=\"id\">diagnosis; penentuan jenis penyakit berdasarkan gejala dan pemeriksaan<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">An early diagnosis greatly improves the chances of successful treatment.<br><span class=\"ir tr\" lang=\"id\">Diagnosis dini sangat meningkatkan peluang keberhasilan pengobatan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">referral<\/div><div class=\"vb\"><p><b>/rɪˈfɝː.əl/<\/b> · <span lang=\"id\">rujukan; surat atau proses mengirim pasien ke dokter spesialis<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">You will need a referral from your GP before you can see a specialist.<br><span class=\"ir tr\" lang=\"id\">Anda memerlukan surat rujukan dari dokter umum sebelum bisa menemui spesialis.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">waiting list<\/div><div class=\"vb\"><p><b>/ˈweɪ.tɪŋ ˌlɪst/<\/b> · <span lang=\"id\">daftar tunggu; antrean panjang untuk perawatan atau layanan<\/span> <span class=\"ir\" lang=\"id\">(noun phrase)<\/span><\/p><p class=\"exl2\">Some patients have been on the waiting list for hip surgery for over a year.<br><span class=\"ir tr\" lang=\"id\">Beberapa pasien sudah berada di daftar tunggu operasi pinggul lebih dari setahun.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">underserved<\/div><div class=\"vb\"><p><b>/ˌʌn.dɚˈsɝːvd/<\/b> · <span lang=\"id\">kurang terlayani; wilayah atau kelompok yang kekurangan layanan penting<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">Rural and underserved communities often have no clinic within fifty kilometres.<br><span class=\"ir tr\" lang=\"id\">Komunitas pedesaan dan yang kurang terlayani sering tidak punya klinik dalam jarak lima puluh kilometer.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">wellbeing<\/div><div class=\"vb\"><p><b>/ˌwelˈbiː.ɪŋ/<\/b> · <span lang=\"id\">kesejahteraan; kondisi sehat, nyaman, dan bahagia secara fisik dan mental<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">The school has introduced a programme to support pupils’ mental wellbeing.<br><span class=\"ir tr\" lang=\"id\">Sekolah itu memperkenalkan program untuk mendukung kesejahteraan mental murid.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">resilience<\/div><div class=\"vb\"><p><b>/rɪˈzɪl.jəns/<\/b> · <span lang=\"id\">daya lenting; kemampuan pulih dari kesulitan atau tekanan<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Strong friendships can build resilience in young people facing stress.<br><span class=\"ir tr\" lang=\"id\">Persahabatan yang kuat dapat membangun daya lenting pada anak muda yang menghadapi tekanan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">stigma<\/div><div class=\"vb\"><p><b>/ˈstɪɡ.mə/<\/b> · <span lang=\"id\">stigma; cap buruk atau rasa malu yang melekat pada suatu kondisi atau kelompok<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Stigma around mental illness stops many people from asking for help.<br><span class=\"ir tr\" lang=\"id\">Stigma seputar penyakit mental membuat banyak orang tidak berani meminta bantuan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">preventive<\/div><div class=\"vb\"><p><b>/prɪˈven.tɪv/<\/b> · <span lang=\"id\">bersifat pencegahan; mencegah penyakit sebelum muncul<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">Regular screening is a key part of preventive healthcare.<br><span class=\"ir tr\" lang=\"id\">Pemeriksaan rutin adalah bagian penting dari perawatan kesehatan preventif.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">come down with<\/div><div class=\"vb\"><p><b>/kʌm daʊn wɪð/<\/b> · <span lang=\"id\">(phrasal verb) jatuh sakit karena penyakit ringan, mis. flu atau pilek<\/span> <span class=\"ir\" lang=\"id\">(phrasal verb)<\/span><\/p><p class=\"exl2\">Half of the team came down with flu just before the deadline.<br><span class=\"ir tr\" lang=\"id\">Separuh tim jatuh sakit karena flu tepat sebelum tenggat.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">bounce back<\/div><div class=\"vb\"><p><b>/baʊns bæk/<\/b> · <span lang=\"id\">(phrasal verb) pulih dengan cepat setelah sakit, kegagalan, atau kesulitan<\/span> <span class=\"ir\" lang=\"id\">(phrasal verb)<\/span><\/p><p class=\"exl2\">Children often bounce back quickly after a minor illness.<br><span class=\"ir tr\" lang=\"id\">Anak-anak sering pulih dengan cepat setelah sakit ringan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">under the weather<\/div><div class=\"vb\"><p><b>/ˌʌn.dɚ ðə ˈweð.ɚ/<\/b> · <span lang=\"id\">(idiom) kurang enak badan; sedikit sakit atau lesu<\/span> <span class=\"ir\" lang=\"id\">(idiom)<\/span><\/p><p class=\"exl2\">I’m feeling a bit under the weather, so I’ll stay home today.<br><span class=\"ir tr\" lang=\"id\">Badan saya kurang enak, jadi hari ini saya di rumah saja.<\/span><\/p><\/div><\/div><\/div>"}, {"t": "html", "html": "<h3 lang=\"id\">Formal dan sehari-hari<\/h3><div class=\"vcs\"><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>The ministry has announced a programme of preventive measures aimed at reducing the incidence of chronic conditions among the population.<br><span class=\"ir tr\" lang=\"id\">Resmi: Kementerian mengumumkan program tindakan pencegahan yang bertujuan menurunkan angka kejadian penyakit kronis pada penduduk.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>They’re rolling out checkups and advice so fewer people end up with long-term illnesses.<br><span class=\"ir tr\" lang=\"id\">Santai: Mereka mau gelar pemeriksaan dan penyuluhan biar makin sedikit orang yang kena penyakit jangka panjang.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>Patients residing in underserved areas frequently experience prolonged delays between referral and treatment.<br><span class=\"ir tr\" lang=\"id\">Resmi: Pasien yang tinggal di wilayah kurang terlayani sering mengalami keterlambatan panjang antara rujukan dan pengobatan.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>If you live out in the sticks, you can wait ages between being referred and actually being seen.<br><span class=\"ir tr\" lang=\"id\">Santai: Kalau lu tinggal di pelosok, lu bisa nunggu lama banget antara dirujuk sampai beneran ditangani.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>I am afraid I shall be unable to attend the meeting, as I am suffering from a mild indisposition.<br><span class=\"ir tr\" lang=\"id\">Resmi: Mohon maaf, saya tidak dapat menghadiri rapat karena sedang kurang sehat.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>Sorry, I can’t make it — I’m a bit under the weather.<br><span class=\"ir tr\" lang=\"id\">Santai: Sori, gue nggak bisa dateng, badan gue lagi nggak enak.<\/span><\/p><\/div><\/div>"}]}, {"id": "pilihan", "label": "2 · Pilihan ganda", "blocks": [{"t": "mcq", "title": "Pilihan ganda: kosakata B2", "instr": "Pilih satu jawaban. Pembahasan muncul setelah menjawab.", "qs": [{"q": "“Health officials are trying to contain the outbreak.” What is an outbreak?", "opts": ["a long-term illness that never goes away", "a planned programme of vaccination", "a sudden appearance of a disease in a place or group", "a hospital department for emergencies"], "ans": 2, "why": ["Penyakit jangka panjang disebut chronic illness. Contoh: “a chronic condition such as diabetes”.", "Program vaksinasi disebut vaccination campaign / programme. Contoh: “a nationwide vaccination campaign”.", "Benar. outbreak = kemunculan mendadak suatu penyakit (atau kekerasan) di suatu tempat. Contoh: “an outbreak of food poisoning” = wabah keracunan makanan.", "Unit gawat darurat disebut A&E / emergency room. Contoh: “She was taken to the emergency room.”"], "tip": "outbreak of + penyakit: contain, control, report, or trace an outbreak."}, {"q": "The disease spread quickly through one region but did not reach other countries. It is best described as an ____.", "opts": ["epidemic", "endemic", "episode", "epitaph"], "ans": 0, "why": ["Benar. epidemic = penyakit yang menyebar cepat pada banyak orang di satu wilayah. Contoh: “a cholera epidemic” = epidemi kolera.", "endemic (adjektiva) = selalu ada di suatu daerah, bukan menyebar tiba-tiba. Contoh: “Malaria is endemic in parts of Africa.”", "episode = satu kejadian atau bagian cerita. Contoh: “an episode of depression” = satu episode depresi.", "epitaph = tulisan pada batu nisan. Contoh: “a short epitaph”."], "tip": "epidemic (satu wilayah) → pandemic (banyak negara); endemic = menetap."}, {"q": "Millions of people lack access to clean water and basic ____, which spreads infectious diseases.", "opts": ["sanctuary", "sanity", "sanction", "sanitation"], "ans": 3, "why": ["sanctuary = tempat perlindungan. Contoh: “a wildlife sanctuary”.", "sanity = kewarasan. Contoh: “She questioned his sanity.”", "sanction = sanksi atau izin resmi. Contoh: “economic sanctions”.", "Benar. sanitation = sanitasi (air bersih, toilet, pembuangan limbah). Contoh: “improve sanitation in slums”."], "tip": "sanitation ≠ sanity: water and sanitation, poor sanitation."}, {"q": "Unlike an acute infection, a ____ illness can last for months or even years.", "opts": ["chronicle", "chronic", "synchronic", "chronological"], "ans": 1, "why": ["chronicle (nomina) = catatan peristiwa menurut urutan waktu. Contoh: “a chronicle of the war”.", "Benar. chronic = kronis, berlangsung lama. Contoh: “chronic back pain” = nyeri punggung kronis.", "synchronic bukan kosakata umum (berkaitan dengan satu titik waktu dalam linguistik). Contoh: “synchronic analysis”.", "chronological = berurutan menurut waktu. Contoh: “in chronological order”."], "tip": "chronic (penyakit lama) ↔ acute (muncul mendadak dan berat)."}, {"q": "An early ____ of the condition meant that doctors could start treatment immediately.", "opts": ["symptom", "prognosis", "diagnosis", "prescription"], "ans": 2, "why": ["symptom = gejala yang dirasakan pasien. Contoh: “a symptom of flu”.", "prognosis = perkiraan perkembangan penyakit di masa depan. Contoh: “The prognosis is good.” = Prospek kesembuhan baik.", "Benar. diagnosis = penentuan jenis penyakit. Contoh: “a correct diagnosis” = diagnosis yang tepat.", "prescription = resep obat. Contoh: “a prescription for antibiotics”."], "tip": "symptom (gejala) → diagnosis (penentuan) → prognosis (perkiraan)."}, {"q": "You can only see the specialist if your GP writes you a ____.", "opts": ["referral", "reference", "preference", "deference"], "ans": 0, "why": ["Benar. referral = surat atau proses rujukan ke spesialis. Contoh: “a referral to a cardiologist”.", "reference = referensi (surat keterangan kerja atau sumber pustaka). Contoh: “a reference from my former boss”.", "preference = pilihan atau kecenderungan. Contoh: “a personal preference”.", "deference = sikap hormat. Contoh: “out of deference to her age”."], "tip": "referral (medis) vs reference (surat keterangan, rujukan pustaka)."}, {"q": "Because of staff shortages, thousands of patients are on a ____ for routine operations.", "opts": ["shortlist", "waiting list", "checklist", "playlist"], "ans": 1, "why": ["shortlist = daftar calon terpilih. Contoh: “She was shortlisted for the job.”", "Benar. waiting list = daftar tunggu. Contoh: “join the waiting list for surgery”.", "checklist = daftar periksa. Contoh: “a safety checklist”.", "playlist = daftar putar lagu. Contoh: “a workout playlist”."], "tip": "waiting list: be on / join / cut / shorten the waiting list."}, {"q": "Which sentence uses “underserved” correctly?", "opts": ["The underserved was delicious and warm.", "The restaurant was underserved by its own kitchen.", "He underserved his punishment before being released.", "Rural areas are often underserved, with few clinics and doctors."], "ans": 3, "why": ["underserved adalah adjektiva, bukan nomina yang bisa lezat. Contoh: “the underserved population”.", "Konteks restoran salah; kata ini tentang kekurangan layanan publik atau pasar. Contoh: “an underserved market”.", "Kata yang dimaksud mungkin served (menjalani hukuman), bukan underserved. Contoh: “He served two years in prison.”", "Benar. underserved = kurang mendapat layanan penting. Contoh: “underserved communities” = komunitas yang kurang terlayani."], "tip": "underserved + areas / communities / populations / patients."}, {"q": "Which sentence uses “wellbeing” correctly?", "opts": ["Regular exercise improves both physical and mental wellbeing.", "She wellbeing the patients every morning.", "The wellbeing was announced on the news yesterday.", "He is very wellbeing after his holiday."], "ans": 0, "why": ["Benar. wellbeing = nomina (kesejahteraan). Contoh: “support staff wellbeing” = mendukung kesejahteraan staf.", "wellbeing bukan kata kerja. Contoh: “She cares for the patients.”", "wellbeing bukan kejadian yang diumumkan. Contoh: “A new policy was announced.”", "Sebagai adjektiva dipakai well, bukan wellbeing. Contoh: “He is very well after his holiday.”"], "tip": "wellbeing (n): mental / emotional / physical wellbeing; adjektiva = well."}, {"q": "The campaign aims to break the ____ attached to mental illness, so that people feel able to ask for help.", "opts": ["strategy", "stamina", "stigma", "symptom"], "ans": 2, "why": ["strategy = strategi. Contoh: “a new marketing strategy”.", "stamina = daya tahan fisik. Contoh: “a runner with great stamina”.", "Benar. stigma = cap buruk sosial; kolokasi: break / reduce the stigma. Contoh: “the stigma of unemployment”.", "symptom = gejala penyakit. Contoh: “a symptom of stress”."], "tip": "stigma attached to / around / surrounding + kondisi."}, {"q": "“I’m feeling a bit under the weather today.” What does the speaker mean?", "opts": ["It is raining heavily outside.", "I feel slightly unwell.", "I am working outdoors.", "I am extremely angry."], "ans": 1, "why": ["Idiom ini tidak bicara soal cuaca sungguhan. Contoh: “It’s pouring with rain.” = hujan deras.", "Benar. under the weather = kurang enak badan. Contoh: “She stayed home because she was under the weather.”", "Bukan soal bekerja di luar ruangan. Contoh: “She works outdoors.”", "Marah dinyatakan dengan furious / fuming. Contoh: “He was furious.”"], "tip": "under the weather = sedikit sakit; bukan untuk penyakit berat."}]}]}, {"id": "isian", "label": "3 · Isian", "blocks": [{"t": "fill", "title": "Isian", "instr": "Ketik jawaban lalu tekan Periksa. Huruf besar/kecil tidak berpengaruh. Soal bertanda kata dalam huruf kapital adalah word formation: ubah bentuk kata itu.", "qs": [{"q": "Half of the team ____ down with flu just before the deadline. (past simple of a phrasal verb: become ill)", "ans": ["came"], "show": "<b>came<\/b>", "e": "come down with + penyakit ringan; bentuk lampau came. Contoh: “She came down with a cold.” = Ia terkena pilek.", "hint": "phrasal verb", "tip": "come DOWN with."}, {"q": "It took her several months to ____ back from the injury. (recover quickly)", "ans": ["bounce"], "show": "<b>bounce<\/b>", "e": "bounce back (from) = pulih cepat. Contoh: “bounce back from a setback” = bangkit dari kemunduran.", "hint": "satu kata", "tip": "BOUNCE BACK."}, {"q": "Strong friendships help young people build ____ when life becomes difficult. (RESILIENT)", "ans": ["resilience"], "show": "<b>resilience<\/b>", "e": "resilient (adj) → resilience (n). Contoh: “show great resilience” = menunjukkan daya lenting yang besar.", "hint": "word formation", "tip": "re-SIL-ience."}, {"q": "____ care, such as vaccination and regular screening, is cheaper than treating advanced disease. (PREVENT)", "ans": ["preventive", "preventative"], "show": "<b>Preventive<\/b> (juga: Preventative)", "e": "prevent (v) → preventive (adj). Contoh: “preventive measures” = langkah pencegahan.", "hint": "word formation", "tip": "pre-VEN-tive."}, {"q": "Regular exercise improves both physical and mental ____. (state of being healthy and comfortable)", "ans": ["wellbeing", "well-being"], "show": "<b>wellbeing<\/b> (juga: well-being)", "e": "wellbeing = kesejahteraan. Contoh: “employee wellbeing” = kesejahteraan karyawan.", "hint": "satu kata", "tip": "well-BE-ing."}, {"q": "I’ve been feeling a little under the ____ for a couple of days. (slightly unwell)", "ans": ["weather"], "show": "<b>weather<\/b>", "e": "under the weather = kurang enak badan. Contoh: “feel under the weather”.", "hint": "idiom", "tip": "/ˈweð.ɚ/ dengan dua bunyi /ð/ dalam frasa."}, {"q": "The GP gave me a ____ to see a skin specialist. (REFER)", "ans": ["referral"], "show": "<b>referral<\/b>", "e": "refer (v) → referral (n). Contoh: “a referral letter” = surat rujukan.", "hint": "word formation", "tip": "re-FER-ral."}, {"q": "Communities that lack basic services such as clinics and transport are described as ____. (UNDER + SERVE, adjective)", "ans": ["underserved"], "show": "<b>underserved<\/b>", "e": "underserved communities = komunitas kurang terlayani. Contoh: “underserved rural areas”.", "hint": "satu kata", "tip": "un-der-SERVED."}, {"q": "She has suffered from ____ back pain for years. (lasting a long time)", "ans": ["chronic"], "show": "<b>chronic<\/b>", "e": "chronic = kronis. Contoh: “a chronic illness” = penyakit kronis.", "hint": "satu kata", "tip": "ch dibaca /k/."}, {"q": "The authorities acted quickly to contain the ____ of cholera. (sudden appearance of a disease)", "ans": ["outbreak"], "show": "<b>outbreak<\/b>", "e": "outbreak of + penyakit. Contoh: “an outbreak of measles” = wabah campak.", "hint": "satu kata", "tip": "OUT-break."}]}]}, {"id": "lafal", "label": "4 · Pronunciation", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">Bunyi dan tekanan yang perlu dijaga<\/h3><p class=\"instr\" lang=\"id\">Tiap baris punya audio contoh cara ngomongnya: dengarkan, lalu tirukan saat jeda.<\/p><div class=\"tw\"><table><thead><tr><th>Fitur<\/th><th>Contoh hari ini<\/th><th>Catatan<\/th><\/tr><\/thead><tbody><tr><td>Tekanan tepat sebelum -ation dan -ic<\/td><td>sanitation, epidemic, diagnosis<\/td><td lang=\"id\">Pada kata berakhiran -ation dan -ic, tekanan jatuh pada suku tepat sebelum akhiran: san-i-TA-tion, ep-i-DEM-ic. Pada diagnosis tekanan utama di NO sebelum -sis. Kontras: epidemic vs pandemic (keduanya ditekan di DEM).<br><audio controls preload=\"metadata\" src=\"audio/vocab-41-fitur1.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Tekanan di suku pertama<\/td><td>outbreak, chronic, stigma<\/td><td lang=\"id\">Kata benda dan adjektiva dua suku kata sering ditekan di awal: OUT-break, CHRON-ic, STIG-ma. Suku kedua melemah. Kontras: stigma vs enigma (enigma ditekan di suku kedua).<br><audio controls preload=\"metadata\" src=\"audio/vocab-41-fitur2.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Awalan re-/pre- lemah, tekanan di suku kedua<\/td><td>referral, resilience, preventive<\/td><td lang=\"id\">Awalan re- dan pre- dibaca /rɪ/ dan /prɪ/ yang lemah, lalu tekanan di suku kedua: re-FER-ral, re-SIL-ience, pre-VEN-tive. Kontras: referral vs reference (reference ditekan di awal).<br><audio controls preload=\"metadata\" src=\"audio/vocab-41-fitur3.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Huruf yang tidak dibaca seperti tulisannya<\/td><td>chronic, diagnosis, resilience<\/td><td lang=\"id\">ch dalam chronic dibaca /k/; g dalam diagnosis dibaca jelas /ɡ/; s dalam resilience dibaca /z/ (re-ZIL-ience). Jangan membaca sesuai ejaan Indonesia.<br><audio controls preload=\"metadata\" src=\"audio/vocab-41-fitur4.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Diftong /aʊ/, /eɪ/, /aɪ/, dan /oʊ/<\/td><td>outbreak, sanitation, diagnosis<\/td><td lang=\"id\">Diftong adalah gerak dari satu bunyi vokal ke bunyi lain dalam satu suku: /aʊ/ pada out, /eɪ/ pada break dan ta, /aɪ/ pada di-, dan /oʊ/ pada no. Jangan memendekkannya menjadi vokal tunggal.<br><audio controls preload=\"metadata\" src=\"audio/vocab-41-fitur5.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Tekanan utama dan tekanan ringan<\/td><td>wellbeing, underserved, waiting list<\/td><td lang=\"id\">Kata panjang punya tekanan utama dan ringan: well-BE-ing (utama di BE), un-der-SERVED (utama di SERVED), WAIT-ing LIST (utama di WAIT). Tekanan ringan lebih lemah, tetapi vokalnya tetap penuh.<br><audio controls preload=\"metadata\" src=\"audio/vocab-41-fitur6.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Bunyi /ð/ pada with dan weather<\/td><td>come down with, under the weather<\/td><td lang=\"id\">Bunyi th bersuara /ð/: ujung lidah di antara gigi dan pita suara bergetar. Muncul pada with, the, dan weather. Jangan diganti /d/ atau /z/.<br><audio controls preload=\"metadata\" src=\"audio/vocab-41-fitur7.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Penyambungan bunyi pada phrasal verb dan idiom<\/td><td>come down with, bounce back, under the weather<\/td><td lang=\"id\">Kata fungsi lemah dan menempel: come-DOWN-with, BOUNCE-BACK, un-der-the-WEA-ther. Konsonan akhir disambung ke vokal berikutnya bila ada: come-DOWN.<br><audio controls preload=\"metadata\" src=\"audio/vocab-41-fitur8.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><\/tbody><\/table><\/div><p class=\"instr\" lang=\"id\">Pasangan yang sering tertukar hari ini: epidemic/pandemic, diagnose/diagnosis, stigma/enigma, referral/reference. Latihan ada di bawah.<\/p>"}, {"t": "pron", "title": "Listen and repeat: 15 kata", "instr": "Setiap audio: kata, jeda 2 detik, kata lagi, jeda 2 detik. Tirukan keras-keras.", "items": [{"w": "Semua kata berurutan", "m": "listen and repeat penuh", "n": "Satu file: tiap kata diikuti jeda untuk menirukan.", "a": "audio/vocab-41-semua.mp3"}, {"w": "<b>outbreak<\/b> /ˈaʊt.breɪk/", "m": "wabah; kemunculan mendadak suatu penyakit di suatu tempat", "rd": [["outbreak", "/ˈaʊt.breɪk/", "wabah; kemunculan mendadak suatu penyakit di suatu tempat"]], "n": "OUT-break: tekanan di OUT (/aʊ/ diftong). -break = /breɪk/ dengan diftong /eɪ/ dan gugus /br/ tanpa vokal sisipan. Kolokasi: an outbreak of + penyakit; contain / control an outbreak.", "a": "audio/vocab-41-w01.mp3"}, {"w": "<b>epidemic<\/b> /ˌep.əˈdem.ɪk/", "m": "epidemi; penyakit yang menyebar cepat pada banyak orang di suatu wilayah", "rd": [["epidemic", "/ˌep.əˈdem.ɪk/", "epidemi; penyakit yang menyebar cepat pada banyak orang di suatu wilayah"]], "n": "ep-i-DEM-ic: tekanan utama di DEM (/e/ pendek), tekanan ringan di EP. Suku tengah /ə/ lemah. Bedakan: pandemic /pænˈdem.ɪk/ (menyebar ke banyak negara) dan endemic /enˈdem.ɪk/ (selalu ada di suatu daerah).", "a": "audio/vocab-41-w02.mp3"}, {"w": "<b>sanitation<\/b> /ˌsæn.əˈteɪ.ʃən/", "m": "sanitasi; sistem kebersihan seperti air bersih, toilet, dan pembuangan limbah", "rd": [["sanitation", "/ˌsæn.əˈteɪ.ʃən/", "sanitasi; sistem kebersihan seperti air bersih, toilet, dan pembuangan limbah"]], "n": "san-i-TA-tion: tekanan utama di TA (/eɪ/ diftong) tepat sebelum -tion /ʃən/. Suku tengah /ə/ lemah. Kolokasi: access to clean water and sanitation; sanitation workers.", "a": "audio/vocab-41-w03.mp3"}, {"w": "<b>chronic<\/b> /ˈkrɑː.nɪk/", "m": "kronis; berlangsung lama atau terus-menerus (penyakit, masalah)", "rd": [["chronic", "/ˈkrɑː.nɪk/", "kronis; berlangsung lama atau terus-menerus (penyakit, masalah)"]], "n": "CHRON-ic: tekanan di CHRON. ch- dibaca /k/ (bukan /tʃ/), o dibaca /ɑː/ (aksen Amerika). Kolokasi: chronic illness / pain / condition / disease. Lawan: acute /əˈkjuːt/.", "a": "audio/vocab-41-w04.mp3"}, {"w": "<b>diagnosis<\/b> /ˌdaɪ.əɡˈnoʊ.sɪs/", "m": "diagnosis; penentuan jenis penyakit berdasarkan gejala dan pemeriksaan", "rd": [["diagnosis", "/ˌdaɪ.əɡˈnoʊ.sɪs/", "diagnosis; penentuan jenis penyakit berdasarkan gejala dan pemeriksaan"]], "n": "di-ag-NO-sis: tekanan utama di NO (/oʊ/ diftong); /ɡ/ dibaca jelas (tidak senyap seperti pada sign). Jamak: diagnoses /ˌdaɪ.əɡˈnoʊ.siːz/. Kata kerja diagnose /ˈdaɪ.əɡ.noʊs/ ditekan di awal.", "a": "audio/vocab-41-w05.mp3"}, {"w": "<b>referral<\/b> /rɪˈfɝː.əl/", "m": "rujukan; surat atau proses mengirim pasien ke dokter spesialis", "rd": [["referral", "/rɪˈfɝː.əl/", "rujukan; surat atau proses mengirim pasien ke dokter spesialis"]], "n": "re-FER-ral: tekanan di FER (/ɝː/ vokal berwarna r, satu bunyi). Suku awal /rɪ/ lemah. Kata kerja: refer /rɪˈfɝː/ (tekanan sama). Kolokasi: a referral to a specialist; refer someone to a clinic.", "a": "audio/vocab-41-w06.mp3"}, {"w": "<b>waiting list<\/b> /ˈweɪ.tɪŋ ˌlɪst/", "m": "daftar tunggu; antrean panjang untuk perawatan atau layanan", "rd": [["waiting list", "/ˈweɪ.tɪŋ ˌlɪst/", "daftar tunggu; antrean panjang untuk perawatan atau layanan"]], "n": "WAIT-ing LIST: tekanan utama di WAIT, tekanan ringan di LIST. /eɪ/ pada wait diftong; -ing = /ɪŋ/. Kolokasi: be on / join / cut a waiting list; long waiting lists.", "a": "audio/vocab-41-w07.mp3"}, {"w": "<b>underserved<\/b> /ˌʌn.dɚˈsɝːvd/", "m": "kurang terlayani; wilayah atau kelompok yang kekurangan layanan penting", "rd": [["underserved", "/ˌʌn.dɚˈsɝːvd/", "kurang terlayani; wilayah atau kelompok yang kekurangan layanan penting"]], "n": "un-der-SERVED: tekanan utama di SERVED (/sɝːvd/ satu suku), tekanan ringan di UN. /ʌ/ pendek pada un-. -ed setelah /v/ dibaca /d/. Kolokasi: underserved areas / communities / populations.", "a": "audio/vocab-41-w08.mp3"}, {"w": "<b>wellbeing<\/b> /ˌwelˈbiː.ɪŋ/", "m": "kesejahteraan; kondisi sehat, nyaman, dan bahagia secara fisik dan mental", "rd": [["wellbeing", "/ˌwelˈbiː.ɪŋ/", "kesejahteraan; kondisi sehat, nyaman, dan bahagia secara fisik dan mental"]], "n": "well-BE-ing: tekanan utama di BE (/iː/ panjang), tekanan ringan di WELL. Boleh ditulis well-being atau wellbeing. Kolokasi: mental / emotional / physical wellbeing; the wellbeing of staff.", "a": "audio/vocab-41-w09.mp3"}, {"w": "<b>resilience<\/b> /rɪˈzɪl.jəns/", "m": "daya lenting; kemampuan pulih dari kesulitan atau tekanan", "rd": [["resilience", "/rɪˈzɪl.jəns/", "daya lenting; kemampuan pulih dari kesulitan atau tekanan"]], "n": "re-SIL-ience: tekanan di SIL (/ɪ/ pendek). Huruf s dibaca /z/ (re-ZIL). -ience = /jəns/ (seperti ‘yens’). Adjektiva: resilient /rɪˈzɪl.jənt/. Kolokasi: build / show resilience.", "a": "audio/vocab-41-w10.mp3"}, {"w": "<b>stigma<\/b> /ˈstɪɡ.mə/", "m": "stigma; cap buruk atau rasa malu yang melekat pada suatu kondisi atau kelompok", "rd": [["stigma", "/ˈstɪɡ.mə/", "stigma; cap buruk atau rasa malu yang melekat pada suatu kondisi atau kelompok"]], "n": "STIG-ma: tekanan di STIG (/ɪ/ pendek). /ɡ/ dibaca jelas, akhir /mə/ lemah. Jamak: stigmas atau stigmata (formal). Kolokasi: the stigma of / attached to; reduce / break the stigma; adjektiva stigmatised.", "a": "audio/vocab-41-w11.mp3"}, {"w": "<b>preventive<\/b> /prɪˈven.tɪv/", "m": "bersifat pencegahan; mencegah penyakit sebelum muncul", "rd": [["preventive", "/prɪˈven.tɪv/", "bersifat pencegahan; mencegah penyakit sebelum muncul"]], "n": "pre-VEN-tive: tekanan di VEN (/e/ pendek). Suku awal /prɪ/ lemah. Bentuk lain: preventative (sama artinya, 4 suku kata). Kolokasi: preventive measures / medicine / care. Kata kerja: prevent /prɪˈvent/.", "a": "audio/vocab-41-w12.mp3"}, {"w": "<b>come down with<\/b> /kʌm daʊn wɪð/", "m": "(phrasal verb) jatuh sakit karena penyakit ringan, mis. flu atau pilek", "rd": [["come down with", "/kʌm daʊn wɪð/", "(phrasal verb) jatuh sakit karena penyakit ringan, mis. flu atau pilek"]], "n": "come DOWN with: tekanan di DOWN (/aʊ/ diftong); come dan with lemah. with berakhir /ɪð/ (th bersuara, ujung lidah di antara gigi). Pola: come down with + penyakit (flu, a cold, a fever).", "a": "audio/vocab-41-w13.mp3"}, {"w": "<b>bounce back<\/b> /baʊns bæk/", "m": "(phrasal verb) pulih dengan cepat setelah sakit, kegagalan, atau kesulitan", "rd": [["bounce back", "/baʊns bæk/", "(phrasal verb) pulih dengan cepat setelah sakit, kegagalan, atau kesulitan"]], "n": "BOUNCE BACK: dua tekanan; /baʊns/ berakhir /s/ jelas, lalu /bæk/ dengan /æ/ terbuka. Pola: bounce back from + masalah (bounce back from an injury / a setback).", "a": "audio/vocab-41-w14.mp3"}, {"w": "<b>under the weather<\/b> /ˌʌn.dɚ ðə ˈweð.ɚ/", "m": "(idiom) kurang enak badan; sedikit sakit atau lesu", "rd": [["under the weather", "/ˌʌn.dɚ ðə ˈweð.ɚ/", "(idiom) kurang enak badan; sedikit sakit atau lesu"]], "n": "under the WEA-ther: tekanan utama di WEA; the lemah /ðə/. Dua bunyi th bersuara /ð/ (the dan weather): getarkan pita suara, lidah di antara gigi. weather ≠ whether; keduanya /ˈweð.ɚ/.", "a": "audio/vocab-41-w15.mp3"}]}, {"t": "pron", "title": "Pasangan bunyi dan tekanan", "instr": "Dengarkan perbedaannya, lalu tirukan.", "items": [{"w": "<b>epidemic /ˌep.əˈdem.ɪk/ vs pandemic /pænˈdem.ɪk/<\/b>", "m": "epidemi vs pandemi", "rd": [["epidemic", "/ˌep.əˈdem.ɪk/", "epidemi; menyebar luas di satu wilayah"], ["pandemic", "/pænˈdem.ɪk/", "pandemi; menyebar ke banyak negara"]], "n": "Tekanan utama sama di DEM dan akhiran sama -demic. Bedanya suku awal: epidemic punya tiga suku kata (ep-i-DEM-ic) dengan tekanan ringan di EP; pandemic tiga suku kata dengan awal /pæn/ yang lemah.", "a": "audio/vocab-41-pair1.mp3"}, {"w": "<b>diagnose /ˈdaɪ.əɡ.noʊs/ vs diagnosis /ˌdaɪ.əɡˈnoʊ.sɪs/<\/b>", "m": "mendiagnosis vs diagnosis", "rd": [["diagnose", "/ˈdaɪ.əɡ.noʊs/", "mendiagnosis (kata kerja)"], ["diagnosis", "/ˌdaɪ.əɡˈnoʊ.sɪs/", "diagnosis (kata benda)"]], "n": "Kata kerja ditekan di suku pertama (DI-ag-nose), kata benda di suku ketiga (di-ag-NO-sis). Akhirnya juga beda: -nose /noʊs/ vs -nosis /noʊ.sɪs/.", "a": "audio/vocab-41-pair2.mp3"}, {"w": "<b>stigma /ˈstɪɡ.mə/ vs enigma /ɪˈnɪɡ.mə/<\/b>", "m": "stigma vs teka-teki", "rd": [["stigma", "/ˈstɪɡ.mə/", "stigma"], ["enigma", "/ɪˈnɪɡ.mə/", "teka-teki; sesuatu yang misterius"]], "n": "Akhiran sama -igma /ɪɡ.mə/. Stigma ditekan di suku pertama (STIG-ma); enigma di suku kedua (e-NIG-ma) dengan suku awal /ɪ/ lemah.", "a": "audio/vocab-41-pair3.mp3"}, {"w": "<b>referral /rɪˈfɝː.əl/ vs reference /ˈref.rəns/<\/b>", "m": "rujukan vs referensi", "rd": [["referral", "/rɪˈfɝː.əl/", "rujukan"], ["reference", "/ˈref.rəns/", "referensi; rujukan pustaka"]], "n": "Referral ditekan di FER (/ɝː/), tiga suku kata; reference ditekan di suku pertama REF dan biasanya diucapkan dua suku kata (REF-rəns).", "a": "audio/vocab-41-pair4.mp3"}], "check": ["Saya mengucap tekanan epidemic di -DEM-, sanitation di -TA-, dan diagnosis di -NO-.", "Saya membedakan epidemic dan pandemic, serta stigma dan enigma.", "Saya membedakan diagnose (tekanan di DI-) dan diagnosis (tekanan di -NO-).", "Saya mengucap ch pada chronic sebagai /k/ dan s pada resilience sebagai /z/.", "Saya mengucap bunyi /ð/ pada with dan weather, bukan /d/.", "Saya menyambung come down with dan bounce back dengan lancar.", "Saya bisa mengucap seluruh daftar 15 kata tanpa melihat teks."]}, {"t": "mcq", "title": "Pilihan ganda: pronunciation", "instr": "Pilih satu jawaban.", "qs": [{"q": "Where is the main stress in “epidemic” /ˌep.əˈdem.ɪk/?", "opts": ["on the second syllable: e-PI-dem-ic", "on the first syllable: EP-i-dem-ic", "on the third syllable: ep-i-DEM-ic", "on the last syllable: ep-i-dem-IC"], "ans": 2, "why": ["Suku kedua /ə/ lemah. Contoh: “photograph” = PHO-to-graph, suku tengah lemah.", "EP hanya punya tekanan ringan. Contoh: “epilepsy” = EP-i-lep-sy (kata lain, tekanan di awal).", "Benar. Tekanan utama di DEM, tepat sebelum -ic. Contoh: “economic” = ec-o-NOM-ic.", "Akhiran -ic tidak ditekan; tekanan jatuh sebelum -ic. Contoh: “athletic” = ath-LET-ic."], "tip": "Sebelum -ic, tekanan jatuh pada suku di depannya."}, {"q": "Which word is stressed on the FIRST syllable?", "opts": ["chronic", "referral", "resilience", "preventive"], "ans": 0, "why": ["Benar. CHRON-ic: tekanan di suku pertama. Contoh: “panic” = PAN-ic.", "referral = re-FER-ral (suku kedua). Contoh: “arrival” = ar-RI-val.", "resilience = re-SIL-ience (suku kedua). Contoh: “experience” = ex-PE-ri-ence.", "preventive = pre-VEN-tive (suku kedua). Contoh: “attractive” = at-TRAC-tive."], "tip": "Awalan re-/pre- yang lemah biasanya diikuti tekanan di suku kedua."}, {"q": "How is the letter “g” pronounced in “diagnosis” /ˌdaɪ.əɡˈnoʊ.sɪs/?", "opts": ["it is silent, as in “sign”", "as a clear /ɡ/ sound", "as /dʒ/, like j in “judge”", "as /ŋ/ only, with no /ɡ/"], "ans": 1, "why": ["g senyap pada sign dan design, tetapi tidak pada diagnosis. Contoh: “sign” = /saɪn/.", "Benar. g dibaca jelas: di-ag-NO-sis. Contoh: “magnet” /ˈmæɡ.nɪt/.", "/dʒ/ muncul pada g sebelum e/i/y tertentu. Contoh: “gentle”, “giant”.", "/ŋ/ tanpa /ɡ/ terjadi pada -ng akhir, mis. “sing”. Pada diagnosis, g mulai suku baru."], "tip": "g senyap hanya pada gn di awal atau akhir kata (gnome, sign); di tengah sering dibaca."}, {"q": "What is the difference between the verb “diagnose” and the noun “diagnosis”?", "opts": ["There is no difference in stress", "Both are stressed on the first syllable", "The verb is stressed on the last syllable; the noun on the first", "The verb is stressed on the first syllable; the noun on the third"], "ans": 3, "why": ["Ada perbedaan jelas, dan itu sering diuji. Contoh: “analyse” vs “analysis”.", "Pada kata benda tekanan utama berpindah ke NO. Contoh: “analysis” = a-NAL-y-sis.", "Kata kerja tidak ditekan di akhir (-nose ringan). Contoh: “analyse” = AN-a-lyse.", "Benar. DI-ag-nose /ˈdaɪ.əɡ.noʊs/ (kata kerja) vs di-ag-NO-sis /ˌdaɪ.əɡˈnoʊ.sɪs/ (kata benda). Contoh: “an accurate diagnosis” vs “to diagnose a patient”."], "tip": "Akhiran -sis menarik tekanan ke suku sebelumnya: dia-GNO-sis, a-NAL-y-sis."}, {"q": "Which phrase contains the voiced /ð/ sound (tongue between the teeth, voice on)?", "opts": ["under the weather", "bounce back", "waiting list", "outbreak"], "ans": 0, "why": ["Benar. the dan weather memuat /ð/. Contoh: “this”, “that”, “mother”.", "bounce back: /b/, /s/, /k/; tidak ada th. Contoh: “thank” baru memuat /θ/.", "waiting list: tidak ada th. Contoh: “with” akhir /ð/.", "outbreak: tidak ada th. Contoh: “without” = /wɪˈðaʊt/."], "tip": "/ð/ (bersuara): the, this, weather; /θ/ (tak bersuara): think, health."}, {"q": "Which word shares the ending -igma /ɪɡ.mə/ with “stigma” but is stressed on the SECOND syllable?", "opts": ["chronic", "diagnosis", "enigma", "outbreak"], "ans": 2, "why": ["chronic tidak berakhiran -igma dan ditekan di suku pertama. Contoh: “CHRON-ic”.", "diagnosis tidak berakhiran -igma dan ditekan di NO. Contoh: “diagnosis” = di-ag-NO-sis.", "Benar. e-NIG-ma /ɪˈnɪɡ.mə/: tekanan di suku kedua, sedangkan STIG-ma di suku pertama. Contoh: “an enigma” = sesuatu yang misterius.", "outbreak tidak berakhiran -igma dan ditekan di OUT. Contoh: “OUT-break”."], "tip": "stigma (STIG-ma) vs enigma (e-NIG-ma): akhiran sama, tekanan beda."}]}]}]}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var LET='ABCD';
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var main=document.getElementById('main'),tabsEl=document.getElementById('tabs');
+var totals={}, scores={}, sumEl=document.getElementById('sumscore');
+function updSum(){var a=0,b=0;Object.keys(totals).forEach(function(k){a+=scores[k]||0;b+=totals[k]});sumEl.textContent='Skor total '+a+' dari '+b}
+function norm(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[\s。，、！？,.!?~'’"“”]+/g,'')}
+function mcq(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q+'</span></p>';
+    var os=el('div','opts');os.style.paddingLeft='0';
+    q.opts.forEach(function(o,i){var bt=el('button','o','<span class="L">'+LET[i]+'</span><span class="ot">'+o+'</span>');bt.type='button';os.appendChild(bt)});
+    qb.appendChild(os);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    os.querySelectorAll('.o').forEach(function(bt,i){bt.addEventListener('click',function(){
+      if(done)return;done=true;dn++;
+      var ok=(i===q.ans);if(ok){sc++;scores[key]=sc}
+      os.children[q.ans].classList.add('good');
+      var h='';
+      if(ok){res.textContent='Benar. Jawaban: '+LET[q.ans]+'.';res.className='res good';
+        h+='<div class="blk"><p class="pill">Kenapa benar</p><p>'+q.why[q.ans]+'</p></div>';
+      }else{os.children[i].classList.add('bad');res.textContent='Kurang tepat. Jawaban yang benar: '+LET[q.ans]+'.';res.className='res bad';
+        h+='<div class="blk"><p class="pill">Kenapa pilihanmu salah ('+LET[i]+')</p><p>'+q.why[i]+'</p></div>';
+        h+='<div class="blk"><p class="pill">Jawaban benar ('+LET[q.ans]+')</p><p>'+q.why[q.ans]+'</p></div>';
+      }
+      if(q.tip)h+='<div class="blk"><p class="pill">Tip</p><p>'+q.tip+'</p></div>';
+      h+='<details class="det"><summary>Alasan semua opsi</summary><ul>'+q.why.map(function(w,k){return '<li><b>'+LET[k]+'.</b> '+w+'</li>'}).join('')+'</ul></details>';
+      qa.innerHTML=h;qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    })});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){mcq(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function fill(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  if(b.bank)card.appendChild(el('div','bank',b.bank.map(function(w){return '<span>'+w+'</span>'}).join('')));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q.replace(/___/g,'<span class="blank"></span>')+(q.hint?' <span class="ir">('+q.hint+')</span>':'')+'</span></p>';
+    var row=el('div','fillrow');
+    var inp=el('input');inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','none');inp.setAttribute('aria-label','Jawaban soal '+(qi+1));
+    var bt=el('button','btn','Periksa');bt.type='button';
+    row.appendChild(inp);row.appendChild(bt);qb.appendChild(row);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    function check(){
+      if(done)return;if(!inp.value.trim()){res.textContent='Isi jawabannya dulu.';return}
+      done=true;dn++;
+      var ok=q.ans.some(function(a){return norm(a)===norm(inp.value)});
+      if(ok){sc++;scores[key]=sc;res.textContent='Benar.';res.className='res good';inp.className='good'}
+      else{res.textContent='Belum tepat. Jawaban: '+q.ans[0];res.className='res bad';inp.className='bad'}
+      inp.disabled=true;bt.disabled=true;
+      qa.innerHTML='<div class="blk"><p class="pill">Jawaban benar</p><p>'+q.show+'</p></div><div class="blk"><p class="pill">Alasan dan contoh</p><p>'+q.e+'</p></div>'+(ok?'':'<div class="blk"><p class="pill">Tip</p><p>'+(q.tip||'Baca lagi catatan pola di tab sebelumnya, lalu coba ulang.')+'</p></div>');
+      qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    }
+    bt.addEventListener('click',check);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){fill(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function pron(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  var chk=null;
+  (b.items||[]).forEach(function(it){
+    var r=el('div','prow');
+    var rd=(it.rd||[]).map(function(x){return '<li class="rw"><b>'+x[0]+'</b> <span class="rdr">'+x[1]+'</span>'+(x[2]?' = <span class="rda">'+x[2]+'</span>':'')+'</li>'}).join('');
+    r.innerHTML='<div class="top"><span class="pw">'+it.w+'</span><span class="ir">'+it.m+'</span></div>'+(rd?'<ul class="rd">'+rd+'</ul>':'')+(it.n?'<p class="cn">'+it.n+'</p>':'')+
+      '<audio controls preload="metadata" src="'+it.a+'"></audio><a class="dl" href="'+it.a+'" download>Unduh mp3</a>';
+    card.appendChild(r);
+  });
+  if(b.check){
+    card.appendChild(el('h3',null,'Daftar periksa pelafalan (dicentang sendiri)'));
+    card.appendChild(el('p','instr','Ini penilaian mandiri, bukan penilaian suara otomatis. Dengarkan, tirukan dengan suara keras, lalu centang yang sudah terasa pas.'));
+    chk=el('div','chk');
+    b.check.forEach(function(t,i){var l=el('label',null,'<input type="checkbox"><span>'+t+'</span>');chk.appendChild(l)});
+    card.appendChild(chk);
+    var cnt=el('p','score','0 dari '+b.check.length+' tercentang');
+    chk.addEventListener('change',function(){cnt.textContent=chk.querySelectorAll('input:checked').length+' dari '+b.check.length+' tercentang'});
+    card.appendChild(cnt);
+  }
+}
+function writing(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  card.appendChild(el('div','blk','<p class="pill">Tingkat</p><p>'+b.level+'</p>'));
+  card.appendChild(el('div','blk','<p class="pill">Soal</p><p>'+b.prompt+'</p>'));
+  var ta=el('textarea','wr');ta.setAttribute('aria-label','Tulisanmu');ta.placeholder=b.placeholder||'Tulis di sini...';card.appendChild(ta);
+  var cnt=el('p','sub','');card.appendChild(cnt);
+  card.appendChild(el('p','pill','Cek mandiri otomatis (hanya memeriksa hal yang bisa dihitung)'));
+  var ul=el('ul','ck');b.checks.forEach(function(c){ul.appendChild(el('li',null,c.label))});card.appendChild(ul);
+  function sentences(t){return (t.match(/[^.!?。！？]+[.!?。！？]+|[^.!?。！？]+$/g)||[]).filter(function(x){return x.trim()}).length}
+  function words(t){return (t.trim().match(/\S+/g)||[]).length}
+  function run(){
+    var t=ta.value;cnt.textContent=sentences(t)+' kalimat · '+words(t)+' kata · '+t.length+' karakter';
+    b.checks.forEach(function(c,i){
+      var ok=false;
+      if(c.kind==='sent')ok=sentences(t)>=c.min&&sentences(t)<=c.max;
+      else if(c.kind==='re')ok=new RegExp(c.re,'i').test(t);
+      else if(c.kind==='cap'){var ss=(t.match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim()}).filter(Boolean);ok=ss.length>0&&ss.every(function(x){return /^[A-Z]/.test(x)})}
+      else if(c.kind==='end')ok=/[.!?。！？]\s*$/.test(t.trim());
+      var li=ul.children[i];li.className=t.trim()?(ok?'ok':'no'):'';
+    });
+  }
+  ta.addEventListener('input',run);run();
+  var inst=el('div','summary','<b>Koreksi oleh Claude.</b> Halaman ini tidak bisa mengoreksi tulisan bebas. Tekan tombol di bawah, lalu tempel hasilnya di Project khusus (mis. “Koreksi Writing”) di aplikasi Claude. Claude akan membalas dengan kesalahan beserta alasan, versi perbaikan, skor per kriteria, dan 3 catatan prioritas.');
+  card.appendChild(inst);
+  var cb=el('button','btn','Salin untuk dikoreksi Claude');cb.type='button';
+  var msg=el('p','sub','');msg.setAttribute('aria-live','polite');
+  cb.addEventListener('click',function(){
+    var txt=b.copy.replace('{{ANSWER}}',ta.value.trim()||'(belum ditulis)');
+    function ok(){msg.textContent='Tersalin. Tempel di Project koreksi Writing.'}
+    function fb(){var t=el('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){msg.textContent='Gagal menyalin. Blok teksnya manual.'}document.body.removeChild(t)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb)}else{fb()}
+  });
+  card.appendChild(cb);card.appendChild(msg);
+  var det=el('details','det','<summary>Contoh jawaban model dan rubrik</summary>'+'<div class="mdl" style="margin-top:8px">'+b.model+'</div><div class="blk" style="margin-top:8px"><p class="pill">Rubrik</p><ul>'+b.rubric.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul></div>');
+  card.appendChild(det);
+}
+var tabs=D.tabs;
+tabs.forEach(function(t){
+  var a=el('a',null,t.label);a.href='#'+t.id;a.setAttribute('data-t',t.id);tabsEl.querySelector('.grp').appendChild(a);
+  var pack=el('section','pack');pack.id=t.id;main.appendChild(pack);
+  t.blocks.forEach(function(b,bi){
+    var card=el('div','card');pack.appendChild(card);
+    var key=t.id+'-'+bi;
+    if(b.t==='html')card.innerHTML=b.html;
+    else if(b.t==='mcq')mcq(card,b,key);
+    else if(b.t==='fill')fill(card,b,key);
+    else if(b.t==='pron')pron(card,b);
+    else if(b.t==='writing')writing(card,b);
+  });
+});
+var packs=document.querySelectorAll('.pack'),ta=document.querySelectorAll('#tabs a');
+function show(sc){var id=(location.hash||'').replace('#','');var ok=false;packs.forEach(function(p){if(p.id===id)ok=true});if(!ok)id=tabs[0].id;
+  packs.forEach(function(p){p.hidden=(p.id!==id)});ta.forEach(function(a){if(a.getAttribute('data-t')===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sc)window.scrollTo(0,0)}
+window.addEventListener('hashchange',function(){show(true)});show(false);
+document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){
+  var c=b.getAttribute('data-tog');var on=document.body.classList.toggle(c);
+  b.setAttribute('aria-pressed',on?'false':'true');b.textContent=b.getAttribute('data-l')+': '+(on?'Off':'On');});});
+updSum();
+})();
+</script>
+</body>
+</html>
