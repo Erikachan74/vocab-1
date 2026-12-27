@@ -24,7 +24,7 @@ def asr(a):
     global _rec
     import sherpa_onnx
     if _rec is None:
-        d = '/tmp/asr/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/'
+        d = os.environ.get('ASR_DIR', '/tmp/asr') + '/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/'
         _rec = sherpa_onnx.OfflineRecognizer.from_sense_voice(model=d + 'model.int8.onnx', tokens=d + 'tokens.txt', use_itn=False, num_threads=2)
     s = _rec.create_stream(); s.accept_waveform(EN_SR, a); _rec.decode_stream(s); return s.result.text
 def norm(t): return re.sub(r'[^a-z0-9 ]', '', t.lower().replace('’', "'").replace("'", '')).split()
