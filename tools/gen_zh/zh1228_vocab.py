@@ -140,7 +140,7 @@ def pron_mcq():
          'tí (nada 2) salah; 体 bernada 3 (rendah): tǐ.',
          'dǐ memakai d- (tanpa hembusan); 体 memakai t- (berhembus): tǐ.'], '身 shēn berakhir -n (ujung lidah di gigi atas); 体 tǐ rendah.')
     add('Pinyin yang tepat untuk %s (sering) adalah …' % gl('经常'), ['jīng cháng', 'jīn cháng', 'jīng chǎng', 'qīng cháng'], 0,
-        ['Benar. 经常 = jīng cháng: nada 1 (tinggi datar) lalu nada 2 (naik); keduanya berakhir -ng. ' + ex(S('我 经常 和 朋友 一起 打 篮球 。'), '{我:Aku} {经常:sering} {和:bersama} {朋友:teman} {一起:bersama} {打:main} {篮球:basket}.'),
+        ['Benar. 经常 = jīng cháng: nada 1 (tinggi datar) lalu nada 2 (naik); keduanya berakhir -ng. ' + ex(S('我们 经常 一起 打 篮球 。'), '{我们:Kita} {经常:sering} {一起:bersama} {打:main} {篮球:basket}.'),
          'jīn berakhir -n; 经 berakhir -ng: jīng.',
          'chǎng (nada 3) salah; 常 bernada 2 (naik): cháng.',
          'qīng memakai q- (berhembus); 经 memakai j- (tanpa hembusan): jīng.'], '经常 jīng cháng: tinggi datar lalu naik; dua-duanya berakhir -ng.')

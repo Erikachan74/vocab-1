@@ -14,9 +14,9 @@ V = [
  ('踢', 'tī', 'menendang; bermain (sepak bola)', 'kata kerja (HSK 2, kata baru)', S('星期天 我们 在 学校 踢 足球 。'), '{星期天:Minggu} {我们:kami} di {学校:sekolah} {踢:bermain} {足球:sepak bola}.', 'tī nada 1 (tinggi datar). t- berhembus kuat; -i = “i”. 踢 = menendang; 踢足球 = bermain sepak bola. Jangan tertukar dengan 打 dǎ: 打 untuk bola yang dipukul atau dilempar, 踢 untuk bola yang ditendang dengan kaki.'),
  ('跳舞', 'tiào wǔ', 'menari', 'kata kerja (HSK 2, kata baru)', S('她 很 会 跳舞 。'), '{她:Dia} {很:sangat} {会:pandai} {跳舞:menari}.', 'tiào nada 4 + wǔ nada 3. t- berhembus; -iao = “yau”; wǔ = “u” dengan bibir bulat. 跳 = melompat, 舞 = tarian. 跳舞 = menari; 会跳舞 = bisa menari.'),
  ('身体', 'shēn tǐ', 'badan; tubuh; kesehatan', 'kata benda (HSK 2, kata baru)', S('运动 对 身体 好 。'), '{运动:Olahraga} {对:untuk} {身体:badan} {好:baik}.', 'shēn nada 1 + tǐ nada 3. sh- lidah menggulung; -en = “en” (tanpa -g, beda dengan -eng). 身 = tubuh, 体 = badan. 身体好 = badan sehat; 对身体好 = baik untuk badan.'),
- ('累', 'lèi', 'lelah; capek', 'kata sifat (HSK 2, kata baru)', S('我 今天 很 累 ， 想 休息 。'), '{我:Aku} {今天:hari ini} {很:sangat} {累:lelah}, {想:ingin} {休息:istirahat}.', 'lèi nada 4 (turun). l- lidah di belakang gigi atas; -ei = “ei”. 很累 = sangat lelah; 不累 = tidak lelah (dibaca bú lèi). 累 bisa dipakai setelah olahraga untuk menyatakan badan capek.'),
+ ('累', 'lèi', 'lelah; capek', 'kata sifat (HSK 2, kata baru)', S('我 今天 很 累 ， 想 休息 一下 。'), '{我:Aku} {今天:hari ini} {很:sangat} {累:lelah}, {想:ingin} {休息:istirahat} {一下:sebentar}.', 'lèi nada 4 (turun). l- lidah di belakang gigi atas; -ei = “ei”. 很累 = sangat lelah; 不累 = tidak lelah (dibaca bú lèi). 累 bisa dipakai setelah olahraga untuk menyatakan badan capek.'),
  ('快', 'kuài', 'cepat', 'kata sifat (HSK 2, kata baru)', S('爸爸 游泳 很 快 。'), '{爸爸:Ayah} {游泳:berenang} {很:sangat} {快:cepat}.', 'kuài nada 4 (turun). k- berhembus; -uai = “uai”. Bunyi dan nadanya sama dengan 块 kuài (yuan, sudah diajarkan), tetapi hurufnya berbeda: 快 = cepat, 块 = yuan. Lawannya 慢 màn (lambat).'),
- ('经常', 'jīng cháng', 'sering', 'kata keterangan (HSK 2, kata baru)', S('我 经常 和 朋友 一起 打 篮球 。'), '{我:Aku} {经常:sering} {和:bersama} {朋友:teman} {一起:bersama} {打:main} {篮球:basket}.', 'jīng nada 1 + cháng nada 2. j- lidah rata, bibir tersenyum, tanpa hembusan; ch- lidah menggulung dengan hembusan; -ing dan -ang berakhir -ng. 经常 ditaruh sebelum kata kerja: 经常打篮球 = sering bermain basket.'),
+ ('经常', 'jīng cháng', 'sering', 'kata keterangan (HSK 2, kata baru)', S('我们 经常 一起 打 篮球 。'), '{我们:Kita} {经常:sering} {一起:bersama} {打:main} {篮球:basket}.', 'jīng nada 1 + cháng nada 2. j- lidah rata, bibir tersenyum, tanpa hembusan; ch- lidah menggulung dengan hembusan; -ing dan -ang berakhir -ng. 经常 ditaruh sebelum kata kerja: 经常打篮球 = sering bermain basket.'),
  ('开始', 'kāi shǐ', 'mulai', 'kata kerja (HSK 2, kata baru)', S('我 今年 开始 学 游泳 。'), '{我:Aku} {今年:tahun ini} {开始:mulai} {学:belajar} {游泳:berenang}.', 'kāi nada 1 + shǐ nada 3. k- berhembus; sh- lidah menggulung; -i sesudah sh- bunyi “i” tertahan (bukan “i” biasa). 开始 + kata kerja = mulai melakukan. 开 kāi juga ada di 开车 (mengemudi), 始 shǐ = permulaan.'),
  ('跑', 'pǎo', 'berlari', 'kata kerja (HSK 2, kata baru)', S('今天 我 跑 了 三 十 分钟 。'), '{今天:Hari ini} {我:aku} {跑:berlari} {三:tiga} {十:puluh} {分钟:menit}.', 'pǎo nada 3 (rendah). p- berhembus; -ao = “au”. 跑 sendiri berarti berlari; di 跑步 ia berpasangan dengan 步. Dengan lama waktu: 跑了三十分钟 = berlari selama tiga puluh menit.'),
  # pendukung (sudah diajarkan)
@@ -51,10 +51,10 @@ FITUR = [
 FITUR_EX = {
  '踢': S('星期天 我们 在 学校 踢 足球 。'), '身体': S('运动 对 身体 好 。'), '开始': S('我 今年 开始 学 游泳 。'), '游泳': S('星期六 我 和 爸爸 一起 去 游泳 。'),
  '篮球': S('我 想 买 一 个 篮球 。'), '足球': S('我 的 朋友 很 会 踢 足球 。'), '跑步': S('我 经常 早上 去 学校 跑步 。'), '打': S('我 喜欢 打 篮球 。'),
- '跳舞': S('她 很 会 跳舞 。'), '运动': S('我 喜欢 运动 ， 你 呢 ？'), '累': S('我 今天 很 累 ， 想 休息 。'), '快': S('爸爸 游泳 很 快 。'),
+ '跳舞': S('她 很 会 跳舞 。'), '运动': S('我 喜欢 运动 ， 你 呢 ？'), '累': S('我 今天 很 累 ， 想 休息 一下 。'), '快': S('爸爸 游泳 很 快 。'),
  '休息': S('我们 休息 一下 吧 。'), '朋友': S('我 和 朋友 一起 去 游泳 。'), '东西': S('你 想 买 什么 东西 ？'), '女朋友': S('他 的 女朋友 很 漂亮 。'),
  '鱼': S('我 喜欢 吃 鱼 。'), '不累': S('我 今天 不 累 。'), '不快': S('他 游泳 不 快 。'), '不打': S('我 今天 不 打 篮球 。'),
- '你好': S('老师 ， 你 好 。'), '很好': S('我 的 身体 很 好 。'), '水果': S('我 想 给 家人 买 水果 。'), '经常': S('我 经常 和 朋友 一起 打 篮球 。'),
+ '你好': S('老师 ， 你 好 。'), '很好': S('我 身体 很 好 。'), '水果': S('我 想 给 家人 买 水果 。'), '经常': S('我们 经常 一起 打 篮球 。'),
 }
 FITUR_SAY = {'不累': '不累。', '不快': '不快。', '不打': '不打。', '你好': '你好。', '很好': '很好。'}
 SAYW = {}
