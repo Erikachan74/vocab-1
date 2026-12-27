@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocab 43 · Inggris B2 · Digital Privacy, Data, and Cybersecurity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; sticky tabs pick a lesson and language; each pack runs audio, quiz, summary, transcript, grammar, vocabulary. */
+:root{
+  --bg:#E8F0FC; --surface:#ffffff; --ink:#14204a; --muted:#56638a;
+  --head:#1C3275; --fill:#1C3275; --on-fill:#ffffff; --gold:#F5A623; --line:#cfdaf0;
+  --good:#17724a; --good-bg:#e0f3e8; --bad:#a8231b; --bad-bg:#fbe6e4; --soft:#f3f7fe; --zebra:#f1f3f7;
+  --f-body:'Noto Sans','Noto Sans SC','Noto Sans JP','Noto Sans CJK SC','Noto Sans CJK JP','Noto Sans CJK TC',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+    --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+    --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+  --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+  --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:1.7rem;line-height:1.2;color:var(--head);text-wrap:balance}
+h2{margin:0;font-size:1.25rem;line-height:1.3;color:var(--head);text-wrap:balance}
+h3{margin:0;font-size:1.05rem;color:var(--head)}
+h4{margin:0;font-size:1rem;color:var(--head)}
+p{margin:0}
+.sub{color:var(--muted)}
+.how{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gl{font-size:.8rem;font-weight:700;color:var(--muted);width:100%}
+.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--head);text-decoration:none;font-weight:500;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current="page"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill);font-weight:700}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pack{display:flex;flex-direction:column;gap:20px}
+.pack[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;gap:16px}
+.card header{display:flex;flex-direction:column;gap:4px}
+audio{width:100%;color-scheme:light dark}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;counter-reset:q}
+.q{counter-increment:q;display:flex;flex-direction:column;gap:10px}
+.qt{font-weight:700;display:flex;gap:10px}
+.qt::before{content:counter(q);flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-size:.85rem;font-weight:700;margin-top:2px}
+.qx{flex:1;min-width:0}
+.opts{display:flex;flex-direction:column;gap:8px;padding-left:2.5rem}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.ot{flex:1;min-width:0}
+.o:hover{border-color:var(--head)}
+.o .L{flex:none;width:1.5rem;height:1.5rem;border-radius:6px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--head);margin-top:1px}
+.q.answered .o{cursor:default}
+.q.answered .o:hover{border-color:var(--line)}
+.o.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.o.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.ex{margin-left:2.5rem;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0;font-size:.93rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.score{font-weight:700;color:var(--head)}
+.btn{font:inherit;font-weight:500;background:transparent;color:var(--head);border:1px solid var(--head);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.btn[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.seg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quizbox{display:flex;flex-direction:column;gap:16px}
+.summary{background:var(--soft);border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0}
+/* stacked foreign text over reading */
+.g{display:inline-block;white-space:nowrap;margin-block:3px;vertical-align:top}
+.c{display:inline-flex;flex-direction:column;align-items:center;padding:0 1px;vertical-align:top}
+.h{font-size:1.28em;line-height:1.3}
+.p{font-size:.6em;line-height:1.15;color:var(--muted);font-weight:500;letter-spacing:.01em}
+.zhq{font-size:1.05rem}
+.o .zhq,.qt.zhq{font-size:1rem}
+.pack.ja-r .pk{display:none}
+.pack:not(.ja-r) .pr{display:none}
+.turns{display:flex;flex-direction:column;gap:10px}
+.turn{display:grid;grid-template-columns:4.6rem 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--soft);border-left:5px solid var(--line)}
+.turn.m{border-left-color:var(--gold)}
+.turn.l{border-left-color:var(--fill)}
+.turn.n .say{color:var(--muted)}
+.who{font-weight:700;color:var(--head);text-align:center}
+.say{line-height:1.45}
+.gp{background:var(--soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.gp .mean{font-weight:500}
+.gp .note{font-size:.92rem;color:var(--muted)}
+.exs{display:flex;flex-direction:column;gap:8px}
+.exl{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--surface);border-radius:8px;border:1px solid var(--line)}
+.exl .gloss{font-size:.9rem;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--fill);color:var(--on-fill);text-align:left;font-weight:700;padding:8px 12px;white-space:nowrap}
+td{padding:6px 12px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+td.w{font-weight:700;font-size:1.02rem;white-space:nowrap}
+td.mn{min-width:9rem}
+.gph{display:block;line-height:1.5}
+.kw{display:flex;flex-direction:column;gap:6px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.kwr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kw .eq{color:var(--muted)}
+.ir{color:var(--muted);font-size:.88em}
+.pill{font-weight:700;color:var(--head)}
+@media (max-width:420px){.turn{grid-template-columns:1fr;gap:4px}.who{text-align:left}.opts,.ex{padding-left:0;margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.chip{display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--fill);color:var(--on-fill);font-size:.85rem;font-weight:700}
+.qa[hidden],.shared[hidden]{display:none}
+.qa{display:flex;flex-direction:column;gap:12px}
+.qb{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.qb:first-of-type{border-top:0;padding-top:0}
+.qline{font-weight:700;font-size:1.05rem;display:flex;gap:10px}
+.qline .qx{flex:1;min-width:0}
+.qn{flex:none;background:var(--fill);color:var(--on-fill);border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:700;height:fit-content;margin-top:3px}
+.res{font-weight:700}
+.res.good{color:var(--good)}.res.bad{color:var(--bad)}
+.blk{display:flex;flex-direction:column;gap:6px}
+.blk ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.pill{font-weight:700;color:var(--head)}
+.shared{display:flex;flex-direction:column;gap:20px}
+
+.nopy .p{display:none}
+.notr .tr{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card h3{margin-top:4px}
+.instr{color:var(--muted);font-size:.93rem}
+.scoreline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+.fillrow input[type=text]{flex:1;min-width:8rem;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+.fillrow input.good{border-color:var(--good);background:var(--good-bg)}
+.fillrow input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.blank{display:inline-block;min-width:3em;border-bottom:2px dotted var(--muted);margin:0 2px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--soft);border:1px dashed var(--line);border-radius:10px}
+.bank span{padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.det summary{cursor:pointer;color:var(--head);font-weight:700;min-height:32px}
+.det ul{margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.prow .top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.prow .pw{font-size:1.15rem;font-weight:700}
+.dl{font-size:.85rem;color:var(--head)}
+.chk{display:flex;flex-direction:column;gap:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;min-height:36px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+textarea.wr{width:100%;min-height:150px;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ck li::before{content:"○ ";color:var(--muted)}
+.ck li.ok::before{content:"✓ ";color:var(--good);font-weight:700}
+.ck li.no::before{content:"✗ ";color:var(--bad);font-weight:700}
+.mdl{background:var(--soft);border-left:4px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0}
+.tw table{min-width:520px}
+.fp{display:flex;flex-direction:column;gap:2px}
+.cn{font-size:.82rem;color:var(--muted)}
+footer.ft{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.fillrow .btn{white-space:nowrap}
+.hanw{font-size:1.3rem}
+.tabs a{cursor:pointer}
+.vcs{display:flex;flex-direction:column;gap:10px}
+.vc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.vh{min-width:4.2rem;font-size:1.15rem;font-weight:700}
+.vb{flex:1;min-width:11rem;display:flex;flex-direction:column;gap:4px}
+.vc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+@media (max-width:480px){.vc2{grid-template-columns:1fr}}
+.sumbar{position:static}
+.rd{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:.95rem}
+.rd .rdr{font-style:italic;color:var(--head,inherit)}
+.rd .rda{color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h1>Vocab 43: Inggris B2 · Digital Privacy, Data, and Cybersecurity</h1>
+    <p class="sub" lang="id">Fase 1, Senin 28 Desember 2026. 15 kata dan ungkapan tema privasi digital, data pribadi, dan keamanan siber (sama dengan Listening 44 dan Grammar+Writing 43), pilihan ganda, isian, dan bagian Pronunciation dengan IPA, tekanan kata, dan audio “listen and repeat”.</p>
+    <ol class="how" lang="id"><li>Mulai dari tab Kartu: kata, IPA, arti, dan contoh. Tombol Terjemahan On/Off menyembunyikan terjemahan Indonesia.</li><li>Kerjakan Pilihan ganda dan Isian. Setiap jawaban salah dibahas: kenapa salah, jawaban benar, contoh, dan tip.</li><li>Buka tab Pronunciation: putar audio (tiap baris tabel punya audio sendiri), tirukan, lalu centang daftar periksa. Daftar itu penilaian mandiri, bukan penilaian suara otomatis.</li></ol>
+    <div class="tools"><span class="score" id="sumscore">Skor total 0 dari 0</span><button type="button" class="btn" data-tog="notr" data-l="Terjemahan" aria-pressed="true">Terjemahan: On</button></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Bagian kelas"><div class="grp"></div></nav>
+  <div id="main" style="display:flex;flex-direction:column;gap:20px"></div>
+  <footer class="ft" lang="id">Sumber/acuan: CEFR B2 sampai C1 (Cambridge English Profile, topik technology, privacy, dan security), Cambridge Dictionary untuk IPA (aksen Amerika). Audio: Kokoro TTS, suara bawaan af_heart (Inggris Amerika); kata tunggal lewat kalimat pembawa lalu dipotong. Kelas dibuat dengan bantuan Claude.</footer>
+</main>
+<script type="application/json" id="data">{"tabs": [{"id": "kartu", "label": "1 · Kartu", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">15 kata tema “Digital Privacy, Data, and Cybersecurity”<\/h3><p class=\"instr\" lang=\"id\">Tema sama dengan Listening 44 dan Grammar+Writing 43 hari ini. Level B2 ke atas: ancaman dan keamanan (breach, phishing, identity theft, vulnerable, safeguard), data dan privasi (encryption, authentication, consent, surveillance, anonymous, invasion of privacy), serta phrasal verb dan idiom (opt out, sign up for, keep track of, red flag). IPA memakai aksen Amerika.<\/p><div class=\"vcs\"><div class=\"vc\"><div class=\"vh\">breach<\/div><div class=\"vb\"><p><b>/briːtʃ/<\/b> · <span lang=\"id\">pelanggaran atau kebocoran; celah yang membuat sistem atau aturan ditembus<\/span> <span class=\"ir\" lang=\"id\">(noun / verb)<\/span><\/p><p class=\"exl2\">The company admitted that a data breach had exposed the details of two million customers.<br><span class=\"ir tr\" lang=\"id\">Perusahaan itu mengakui bahwa kebocoran data telah membuka rincian dua juta pelanggan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">encryption<\/div><div class=\"vb\"><p><b>/ɪnˈkrɪp.ʃən/<\/b> · <span lang=\"id\">enkripsi; pengacakan data supaya hanya pihak berhak yang bisa membacanya<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">End-to-end encryption means that only the sender and the receiver can read the message.<br><span class=\"ir tr\" lang=\"id\">Enkripsi ujung ke ujung berarti hanya pengirim dan penerima yang dapat membaca pesan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">surveillance<\/div><div class=\"vb\"><p><b>/sɚˈveɪ.ləns/<\/b> · <span lang=\"id\">pengawasan; pemantauan orang atau tempat secara terus-menerus<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Critics say that mass surveillance threatens the freedom of ordinary citizens.<br><span class=\"ir tr\" lang=\"id\">Para pengkritik berkata bahwa pengawasan massal mengancam kebebasan warga biasa.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">consent<\/div><div class=\"vb\"><p><b>/kənˈsent/<\/b> · <span lang=\"id\">persetujuan; izin yang diberikan secara sadar dan sukarela<\/span> <span class=\"ir\" lang=\"id\">(noun / verb)<\/span><\/p><p class=\"exl2\">Companies must obtain a user’s consent before collecting personal data.<br><span class=\"ir tr\" lang=\"id\">Perusahaan harus memperoleh persetujuan pengguna sebelum mengumpulkan data pribadi.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">authentication<\/div><div class=\"vb\"><p><b>/ɔːˌθen.tɪˈkeɪ.ʃən/<\/b> · <span lang=\"id\">autentikasi; proses membuktikan bahwa seseorang benar-benar dirinya<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Banks now use fingerprint authentication instead of passwords alone.<br><span class=\"ir tr\" lang=\"id\">Bank kini memakai autentikasi sidik jari, bukan hanya kata sandi.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">vulnerable<\/div><div class=\"vb\"><p><b>/ˈvʌl.nɚ.ə.bəl/<\/b> · <span lang=\"id\">rentan; mudah diserang atau dirugikan<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">Old software is vulnerable to attack because it no longer receives security updates.<br><span class=\"ir tr\" lang=\"id\">Perangkat lunak lama rentan terhadap serangan karena tidak lagi menerima pembaruan keamanan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">anonymous<\/div><div class=\"vb\"><p><b>/əˈnɑː.nə.məs/<\/b> · <span lang=\"id\">anonim; tanpa nama atau identitas yang diketahui<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">The tip came from an anonymous source who wanted to remain unnamed.<br><span class=\"ir tr\" lang=\"id\">Informasi itu datang dari sumber anonim yang ingin tetap tanpa nama.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">phishing<\/div><div class=\"vb\"><p><b>/ˈfɪʃ.ɪŋ/<\/b> · <span lang=\"id\">phishing; penipuan lewat pesan palsu untuk mencuri data atau uang<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Phishing emails often pretend to come from a bank and ask you to confirm your password.<br><span class=\"ir tr\" lang=\"id\">Email phishing sering berpura-pura datang dari bank dan meminta Anda mengonfirmasi kata sandi.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">identity theft<\/div><div class=\"vb\"><p><b>/aɪˈden.t̬ə.t̬i θeft/<\/b> · <span lang=\"id\">pencurian identitas; memakai data pribadi orang lain untuk menipu<\/span> <span class=\"ir\" lang=\"id\">(noun phrase)<\/span><\/p><p class=\"exl2\">Throwing away bank statements without shredding them can lead to identity theft.<br><span class=\"ir tr\" lang=\"id\">Membuang laporan bank tanpa dicacah dapat berujung pada pencurian identitas.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">safeguard<\/div><div class=\"vb\"><p><b>/ˈseɪf.ɡɑːrd/<\/b> · <span lang=\"id\">melindungi; atau tindakan pengaman yang melindungi dari bahaya<\/span> <span class=\"ir\" lang=\"id\">(verb / noun)<\/span><\/p><p class=\"exl2\">Strong passwords help to safeguard your personal information online.<br><span class=\"ir tr\" lang=\"id\">Kata sandi yang kuat membantu melindungi informasi pribadi Anda di dunia maya.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">opt out<\/div><div class=\"vb\"><p><b>/ɑːpt aʊt/<\/b> · <span lang=\"id\">(phrasal verb) memilih tidak ikut serta dalam suatu layanan atau program<\/span> <span class=\"ir\" lang=\"id\">(phrasal verb)<\/span><\/p><p class=\"exl2\">You can opt out of targeted advertising in your account settings.<br><span class=\"ir tr\" lang=\"id\">Anda dapat memilih tidak ikut iklan bertarget di pengaturan akun Anda.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">sign up for<\/div><div class=\"vb\"><p><b>/saɪn ʌp fɔːr/<\/b> · <span lang=\"id\">(phrasal verb) mendaftar untuk suatu layanan atau kegiatan<\/span> <span class=\"ir\" lang=\"id\">(phrasal verb)<\/span><\/p><p class=\"exl2\">I signed up for a free trial without reading the terms, which was a mistake.<br><span class=\"ir tr\" lang=\"id\">Saya mendaftar uji coba gratis tanpa membaca ketentuannya, dan itu kesalahan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">keep track of<\/div><div class=\"vb\"><p><b>/kiːp træk ʌv/<\/b> · <span lang=\"id\">(phrasal verb) memantau atau mengikuti perkembangan sesuatu<\/span> <span class=\"ir\" lang=\"id\">(phrasal verb)<\/span><\/p><p class=\"exl2\">A password manager helps you keep track of dozens of different logins.<br><span class=\"ir tr\" lang=\"id\">Pengelola kata sandi membantu Anda melacak puluhan login yang berbeda.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">red flag<\/div><div class=\"vb\"><p><b>/red flæɡ/<\/b> · <span lang=\"id\">(idiom) tanda peringatan bahwa ada sesuatu yang mencurigakan atau berbahaya<\/span> <span class=\"ir\" lang=\"id\">(idiom)<\/span><\/p><p class=\"exl2\">A request to send money urgently is a major red flag in any online message.<br><span class=\"ir tr\" lang=\"id\">Permintaan mengirim uang secara mendesak adalah tanda bahaya besar dalam pesan daring mana pun.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">invasion of privacy<\/div><div class=\"vb\"><p><b>/ɪnˈveɪ.ʒən əv ˈpraɪ.və.si/<\/b> · <span lang=\"id\">pelanggaran privasi; campur tangan yang tidak diinginkan terhadap urusan pribadi<\/span> <span class=\"ir\" lang=\"id\">(noun phrase)<\/span><\/p><p class=\"exl2\">Many people consider reading someone’s private messages an invasion of privacy.<br><span class=\"ir tr\" lang=\"id\">Banyak orang menganggap membaca pesan pribadi seseorang sebagai pelanggaran privasi.<\/span><\/p><\/div><\/div><\/div>"}, {"t": "html", "html": "<h3 lang=\"id\">Formal dan sehari-hari<\/h3><div class=\"vcs\"><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>The organisation has implemented encryption and multi-factor authentication to safeguard its customers’ personal data against any further breach.<br><span class=\"ir tr\" lang=\"id\">Resmi: Organisasi itu telah menerapkan enkripsi dan autentikasi multi-faktor untuk melindungi data pribadi pelanggannya dari kebocoran lanjutan.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>They’ve locked everything down properly so that nobody can get at people’s details again.<br><span class=\"ir tr\" lang=\"id\">Santai: Mereka sudah ngunci semuanya dengan bener biar nggak ada yang bisa ngintip data orang lagi.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>Users must give their explicit consent before the application collects data relating to their location.<br><span class=\"ir tr\" lang=\"id\">Resmi: Pengguna harus memberikan persetujuan tegas sebelum aplikasi mengumpulkan data yang berkaitan dengan lokasinya.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>The app has to ask you first before it tracks where you are.<br><span class=\"ir tr\" lang=\"id\">Santai: Aplikasinya harus nanya dulu sebelum ngelacak lu lagi di mana.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>I should be grateful if you would remove my details from your mailing list, as I did not intend to subscribe.<br><span class=\"ir tr\" lang=\"id\">Resmi: Saya akan berterima kasih apabila Anda menghapus data saya dari daftar surat, karena saya tidak bermaksud berlangganan.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>Can you take me off your mailing list? I never meant to sign up.<br><span class=\"ir tr\" lang=\"id\">Santai: Tolong hapus gue dari daftar emailnya, ya? Gue nggak pernah niat daftar.<\/span><\/p><\/div><\/div>"}]}, {"id": "pilihan", "label": "2 · Pilihan ganda", "blocks": [{"t": "mcq", "title": "Pilihan ganda: kosakata B2", "instr": "Pilih satu jawaban. Pembahasan muncul setelah menjawab.", "qs": [{"q": "“The company admitted that a data breach had exposed customers’ details.” What is a data breach?", "opts": ["a legal agreement between a company and its users", "a scheduled update that improves a system’s speed", "an incident in which protected information is accessed or leaked without permission", "a backup copy of important files"], "ans": 2, "why": ["Perjanjian hukum antara perusahaan dan pengguna disebut terms of service. Contoh: “read the terms of service”.", "Pembaruan terjadwal disebut a system update. Contoh: “a scheduled software update”.", "Benar. data breach = kebocoran data: informasi terlindungi diakses atau bocor tanpa izin. Contoh: “a breach of security” = pelanggaran keamanan.", "Salinan cadangan disebut a backup. Contoh: “make a backup of your files”."], "tip": "breach of + contract / privacy / security; a data breach = kebocoran data."}, {"q": "Messages sent with end-to-end ____ can only be read by the sender and the receiver.", "opts": ["encryption", "encouragement", "enclosure", "endorsement"], "ans": 0, "why": ["Benar. encryption = enkripsi, pengacakan data agar hanya pihak berhak yang dapat membacanya. Contoh: “strong encryption” = enkripsi yang kuat.", "encouragement = dorongan semangat. Contoh: “words of encouragement”.", "enclosure = lampiran atau area berpagar. Contoh: “an enclosure for animals”.", "endorsement = dukungan atau rekomendasi. Contoh: “a celebrity endorsement”."], "tip": "encrypt (v) → encryption (n); lawan: decrypt."}, {"q": "Critics argue that mass ____ in public spaces threatens citizens’ freedom.", "opts": ["surplus", "surrender", "survival", "surveillance"], "ans": 3, "why": ["surplus = kelebihan. Contoh: “a budget surplus”.", "surrender = menyerah. Contoh: “The army refused to surrender.”", "survival = kelangsungan hidup. Contoh: “the survival of the species”.", "Benar. surveillance = pengawasan terus-menerus. Contoh: “under constant surveillance” = diawasi terus-menerus."], "tip": "surveillance: CCTV / mass / online surveillance; under surveillance."}, {"q": "Under the new law, companies must obtain a user’s ____ before collecting any personal data.", "opts": ["consensus", "consent", "consequence", "content"], "ans": 1, "why": ["consensus = kesepakatan umum dalam sebuah kelompok. Contoh: “reach a consensus”.", "Benar. consent = persetujuan yang diberikan secara sadar. Contoh: “informed consent” = persetujuan setelah diberi penjelasan.", "consequence = akibat. Contoh: “face the consequences”.", "content = isi. Contoh: “the content of an email”."], "tip": "consent (izin individu) vs consensus (kesepakatan kelompok)."}, {"q": "Banks increasingly rely on fingerprint or face ____ rather than passwords alone.", "opts": ["authorship", "authority", "authentication", "autograph"], "ans": 2, "why": ["authorship = kepenulisan. Contoh: “a dispute over authorship”.", "authority = wewenang atau otoritas. Contoh: “the local authorities”.", "Benar. authentication = autentikasi, pembuktian identitas pengguna. Contoh: “two-factor authentication” = autentikasi dua faktor.", "autograph = tanda tangan terkenal. Contoh: “a signed autograph”."], "tip": "authenticate (v) → authentication (n); authentic (adj) = asli."}, {"q": "Software that is no longer updated is ____ to attack.", "opts": ["vulnerable", "valuable", "variable", "viable"], "ans": 0, "why": ["Benar. vulnerable (to) = rentan terhadap. Contoh: “vulnerable to infection” = rentan terhadap infeksi.", "valuable = berharga. Contoh: “valuable data”.", "variable = berubah-ubah. Contoh: “variable results”.", "viable = layak dijalankan. Contoh: “a viable option”."], "tip": "vulnerable to + hal; the vulnerable = kelompok yang rentan."}, {"q": "A journalist received information from an ____ source who did not want to be named.", "opts": ["unanimous", "anonymous", "enormous", "autonomous"], "ans": 1, "why": ["unanimous = disetujui oleh semua orang. Contoh: “a unanimous vote”.", "Benar. anonymous = tanpa nama yang diketahui. Contoh: “an anonymous donation” = donasi anonim.", "enormous = sangat besar. Contoh: “an enormous building”.", "autonomous = otonom, mandiri. Contoh: “an autonomous region”."], "tip": "anonymous (tanpa nama) ≠ unanimous (bulat suara)."}, {"q": "You receive an email that claims to be from your bank and urges you to confirm your password immediately. This is probably ____.", "opts": ["streaming", "fishing", "browsing", "phishing"], "ans": 3, "why": ["streaming = menonton atau mendengar lewat internet. Contoh: “streaming music”.", "fishing = memancing ikan; bunyinya sama dengan phishing, tetapi artinya lain. Contoh: “go fishing at the lake”.", "browsing = menjelajah internet. Contoh: “browsing the web”.", "Benar. phishing = penipuan lewat pesan palsu untuk mencuri data. Contoh: “a phishing attack” = serangan phishing."], "tip": "phishing /ˈfɪʃ.ɪŋ/ dan fishing /ˈfɪʃ.ɪŋ/ homofon: bedakan dari konteks."}, {"q": "Which sentence uses “safeguard” correctly?", "opts": ["Regular updates help to safeguard your device against viruses.", "The safeguard was delicious and very sweet.", "She safeguarded the exam before the lesson started.", "He is very safeguard to strangers online."], "ans": 0, "why": ["Benar. safeguard (v) = melindungi; pola safeguard + objek + against. Contoh: “safeguard your savings” = melindungi tabunganmu.", "safeguard bukan benda yang bisa terasa manis. Contoh: “a legal safeguard” = pengaman hukum.", "Tidak berarti ‘mengerjakan’ ujian. Contoh: “She sat the exam.” = Ia mengikuti ujian.", "safeguard bukan adjektiva. Contoh: “He is very cautious with strangers online.”"], "tip": "safeguard (v/n): safeguard against, legal safeguards."}, {"q": "“The app lets you opt out of personalised adverts.” What does “opt out” mean here?", "opts": ["log in again", "pay an extra fee", "choose not to take part", "delete the whole app"], "ans": 2, "why": ["Masuk lagi disebut log in. Contoh: “log in with your password”.", "Membayar biaya tambahan tidak berkaitan. Contoh: “pay a subscription fee”.", "Benar. opt out (of) = memilih tidak ikut serta. Contoh: “opt out of the email newsletter” = memilih tidak menerima buletin.", "Menghapus aplikasi disebut uninstall / delete. Contoh: “uninstall the app”."], "tip": "opt out ↔ opt in; opt out of + hal."}, {"q": "“A request to send money urgently is a red flag.” What does the speaker mean?", "opts": ["It is a signal that the offer is genuine.", "It is a warning sign that something may be wrong.", "It is a polite way of asking for help.", "It is an official instruction from a bank."], "ans": 1, "why": ["Justru kebalikannya: bendera merah menandakan bahaya, bukan keaslian. Contoh: “a green light” = tanda lampu hijau.", "Benar. red flag = tanda peringatan. Contoh: “Late payments are a red flag for lenders.”", "Bukan cara sopan meminta tolong. Contoh: “Could you give me a hand?”", "Bukan instruksi resmi dari bank. Contoh: “an official notice”."], "tip": "red flag (n): a red flag for / raise a red flag; lawan sikap: green light."}]}]}, {"id": "isian", "label": "3 · Isian", "blocks": [{"t": "fill", "title": "Isian", "instr": "Ketik jawaban lalu tekan Periksa. Huruf besar/kecil tidak berpengaruh. Soal bertanda kata dalam huruf kapital adalah word formation: ubah bentuk kata itu.", "qs": [{"q": "The hackers gained access to the system through a security ____. (a gap that lets attackers in)", "ans": ["breach"], "show": "<b>breach<\/b>", "e": "a security breach = pelanggaran atau celah keamanan. Contoh: “a data breach” = kebocoran data.", "hint": "satu kata", "tip": "/briːtʃ/, bukan beach."}, {"q": "All the messages are protected by end-to-end ____. (ENCRYPT)", "ans": ["encryption"], "show": "<b>encryption<\/b>", "e": "encrypt (v) → encryption (n). Contoh: “data encryption” = enkripsi data.", "hint": "word formation", "tip": "en-CRYP-tion."}, {"q": "Without your ____, we cannot share your details with other companies. (permission given freely)", "ans": ["consent"], "show": "<b>consent<\/b>", "e": "consent = persetujuan. Contoh: “give your consent” = memberikan persetujuan.", "hint": "satu kata", "tip": "con-SENT."}, {"q": "She became a victim of identity ____ when someone used her details to open a loan. (stealing)", "ans": ["theft"], "show": "<b>theft<\/b>", "e": "identity theft = pencurian identitas; theft adalah kata benda dari steal. Contoh: “car theft” = pencurian mobil.", "hint": "satu kata", "tip": "th = /θ/."}, {"q": "Old software is ____ to attack because it no longer receives updates. (VULNERABILITY → adjective)", "ans": ["vulnerable"], "show": "<b>vulnerable<\/b>", "e": "vulnerable (adj) = rentan; vulnerability (n) = kerentanan. Contoh: “vulnerable to scams”.", "hint": "word formation", "tip": "VUL-ner-a-ble."}, {"q": "Many customers prefer to ____ out of marketing emails. (choose not to receive them)", "ans": ["opt"], "show": "<b>opt<\/b>", "e": "opt out of = memilih tidak ikut. Contoh: “opt out of the scheme”.", "hint": "phrasal verb", "tip": "op-TOUT disambung."}, {"q": "A password manager helps you keep ____ of dozens of different logins. (follow or monitor)", "ans": ["track"], "show": "<b>track<\/b>", "e": "keep track of = memantau; lawan: lose track of. Contoh: “keep track of expenses”.", "hint": "satu kata", "tip": "keep TRACK of."}, {"q": "Checking someone’s private messages without their knowledge is an ____ of privacy. (INVADE → noun)", "ans": ["invasion"], "show": "<b>invasion<\/b>", "e": "invade (v) → invasion (n). Contoh: “an invasion of privacy” = pelanggaran privasi.", "hint": "word formation", "tip": "in-VA-sion, -sion = /ʒən/."}, {"q": "Strong passwords help to ____ your personal information online. (protect)", "ans": ["safeguard"], "show": "<b>safeguard<\/b>", "e": "safeguard = melindungi. Contoh: “safeguard your data against theft”.", "hint": "satu kata", "tip": "SAFE-guard."}, {"q": "I ____ up for a free trial without reading the terms, which was a mistake. (past simple of a phrasal verb: register)", "ans": ["signed"], "show": "<b>signed<\/b>", "e": "sign up for = mendaftar untuk; bentuk lampau signed. Contoh: “She signed up for a course.”", "hint": "phrasal verb", "tip": "sign UP for; g senyap."}]}]}, {"id": "lafal", "label": "4 · Pronunciation", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">Bunyi dan tekanan yang perlu dijaga<\/h3><p class=\"instr\" lang=\"id\">Tiap baris punya audio contoh cara ngomongnya: dengarkan, lalu tirukan saat jeda.<\/p><div class=\"tw\"><table><thead><tr><th>Fitur<\/th><th>Contoh hari ini<\/th><th>Catatan<\/th><\/tr><\/thead><tbody><tr><td>Tekanan tepat sebelum -tion<\/td><td>encryption, authentication, invasion of privacy<\/td><td lang=\"id\">Pada kata berakhiran -tion, tekanan jatuh pada suku tepat sebelum akhiran: en-CRYP-tion, au-then-ti-CA-tion, in-VA-sion. Akhiran -tion dan -sion dibaca /ʃən/ atau /ʒən/, bukan ‘tion’ seperti ejaan.<br><audio controls preload=\"metadata\" src=\"audio/vocab-43-fitur1.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Awalan lemah, tekanan di suku kedua<\/td><td>consent, anonymous, surveillance<\/td><td lang=\"id\">Awalan con-, a-, dan sur- dibaca lemah (/kən/, /ə/, /sɚ/), lalu tekanan di suku kedua: con-SENT, a-NON-y-mous, sur-VEIL-lance. Kontras: anonymous vs unanimous.<br><audio controls preload=\"metadata\" src=\"audio/vocab-43-fitur2.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Tekanan di suku pertama pada kata majemuk<\/td><td>safeguard, red flag, identity theft<\/td><td lang=\"id\">Kata majemuk dan frasa tetap sering ditekan di awal: SAFE-guard, RED FLAG, i-DEN-ti-ty THEFT. Bagian kedua tetap jelas, tetapi bagian pertama terdengar lebih kuat.<br><audio controls preload=\"metadata\" src=\"audio/vocab-43-fitur3.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Bunyi /θ/ tak bersuara<\/td><td>authentication, identity theft<\/td><td lang=\"id\">th pada authentication dan theft dibaca /θ/: ujung lidah di antara gigi dan tidak ada getaran di tenggorokan. Jangan diganti /t/ atau /s/.<br><audio controls preload=\"metadata\" src=\"audio/vocab-43-fitur4.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Gugus /br/ dan vokal panjang /iː/<\/td><td>breach<\/td><td lang=\"id\">breach diawali gugus /br/ (dua konsonan cepat berurutan) dan vokal panjang /iː/. Kontras dengan beach yang tidak punya /r/. Latih: bibir menutup untuk /b/, lalu lidah langsung ke posisi /r/.<br><audio controls preload=\"metadata\" src=\"audio/vocab-43-fitur5.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Bunyi /ʃ/ dan /ʒ/<\/td><td>phishing, encryption, invasion<\/td><td lang=\"id\">sh /ʃ/ pada phishing dan -tion pada encryption; /ʒ/ (bersuara) pada -sion di invasion, seperti s pada vision. Bedakan: /ʃ/ tanpa getaran, /ʒ/ dengan getaran.<br><audio controls preload=\"metadata\" src=\"audio/vocab-43-fitur6.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Penyambungan bunyi pada phrasal verb<\/td><td>opt out, sign up for, keep track of<\/td><td lang=\"id\">Konsonan akhir disambung ke vokal berikutnya: op-TOUT, sign-UP-for, keep-TRACK-of. Kata fungsi of dan for lemah (/əv/, /fɚ/). Tekanan jatuh pada kata kunci (OUT, UP, TRACK).<br><audio controls preload=\"metadata\" src=\"audio/vocab-43-fitur7.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Vokal pendek /ɪ/, /ʌ/, dan /æ/<\/td><td>encryption, vulnerable, red flag<\/td><td lang=\"id\">Tiga vokal pendek yang sering salah: /ɪ/ pada CRYP, /ʌ/ pada VUL, dan /æ/ pada FLAG. Jangan memanjangkan atau mengganti dengan /e/ atau /a/ Indonesia.<br><audio controls preload=\"metadata\" src=\"audio/vocab-43-fitur8.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><\/tbody><\/table><\/div><p class=\"instr\" lang=\"id\">Pasangan yang sering tertukar hari ini: breach/beach, consent/consensus, anonymous/unanimous, encrypt/decrypt. Latihan ada di bawah.<\/p>"}, {"t": "pron", "title": "Listen and repeat: 15 kata", "instr": "Setiap audio: kata, jeda 2 detik, kata lagi, jeda 2 detik. Tirukan keras-keras.", "items": [{"w": "Semua kata berurutan", "m": "listen and repeat penuh", "n": "Satu file: tiap kata diikuti jeda untuk menirukan.", "a": "audio/vocab-43-semua.mp3"}, {"w": "<b>breach<\/b> /briːtʃ/", "m": "pelanggaran atau kebocoran; celah yang membuat sistem atau aturan ditembus", "rd": [["breach", "/briːtʃ/", "pelanggaran atau kebocoran; celah yang membuat sistem atau aturan ditembus"]], "n": "BREACH: satu suku kata; /br/ tanpa vokal sisipan, vokal panjang /iː/, akhir /tʃ/. Jangan baca seperti beach /biːtʃ/ (tanpa /r/). Kolokasi: a data / security breach; a breach of contract / privacy.", "a": "audio/vocab-43-w01.mp3"}, {"w": "<b>encryption<\/b> /ɪnˈkrɪp.ʃən/", "m": "enkripsi; pengacakan data supaya hanya pihak berhak yang bisa membacanya", "rd": [["encryption", "/ɪnˈkrɪp.ʃən/", "enkripsi; pengacakan data supaya hanya pihak berhak yang bisa membacanya"]], "n": "en-CRYP-tion: tekanan di CRYP (/ɪ/ pendek) tepat sebelum -tion /ʃən/. Suku awal /ɪn/ lemah. Kata kerja encrypt /ɪnˈkrɪpt/ (tekanan sama); lawan: decrypt /diːˈkrɪpt/.", "a": "audio/vocab-43-w02.mp3"}, {"w": "<b>surveillance<\/b> /sɚˈveɪ.ləns/", "m": "pengawasan; pemantauan orang atau tempat secara terus-menerus", "rd": [["surveillance", "/sɚˈveɪ.ləns/", "pengawasan; pemantauan orang atau tempat secara terus-menerus"]], "n": "sur-VEIL-lance: tekanan di VEIL (/eɪ/ diftong). Suku awal /sɚ/ lemah; akhir /ləns/ lemah. Jangan menekan suku pertama. Kolokasi: under surveillance; CCTV surveillance; mass surveillance.", "a": "audio/vocab-43-w03.mp3"}, {"w": "<b>consent<\/b> /kənˈsent/", "m": "persetujuan; izin yang diberikan secara sadar dan sukarela", "rd": [["consent", "/kənˈsent/", "persetujuan; izin yang diberikan secara sadar dan sukarela"]], "n": "con-SENT: tekanan di SENT (/e/ pendek). Suku awal /kən/ lemah. Kolokasi: give / obtain / withdraw consent; informed consent. Kata kerja: consent to + hal (consent to the terms).", "a": "audio/vocab-43-w04.mp3"}, {"w": "<b>authentication<\/b> /ɔːˌθen.tɪˈkeɪ.ʃən/", "m": "autentikasi; proses membuktikan bahwa seseorang benar-benar dirinya", "rd": [["authentication", "/ɔːˌθen.tɪˈkeɪ.ʃən/", "autentikasi; proses membuktikan bahwa seseorang benar-benar dirinya"]], "n": "au-then-ti-CA-tion: tekanan utama di CA (/eɪ/), tekanan ringan di THEN. th dibaca /θ/ tak bersuara (ujung lidah di antara gigi tanpa getaran). Kata kerja: authenticate /ɔːˈθen.tɪ.keɪt/.", "a": "audio/vocab-43-w05.mp3"}, {"w": "<b>vulnerable<\/b> /ˈvʌl.nɚ.ə.bəl/", "m": "rentan; mudah diserang atau dirugikan", "rd": [["vulnerable", "/ˈvʌl.nɚ.ə.bəl/", "rentan; mudah diserang atau dirugikan"]], "n": "VUL-ner-a-ble: tekanan di VUL (/ʌ/ pendek). Tiga suku sesudahnya lemah; sering diucapkan tiga suku kata saja (VUL-nrə-bəl). Kolokasi: vulnerable to + hal; vulnerable groups.", "a": "audio/vocab-43-w06.mp3"}, {"w": "<b>anonymous<\/b> /əˈnɑː.nə.məs/", "m": "anonim; tanpa nama atau identitas yang diketahui", "rd": [["anonymous", "/əˈnɑː.nə.məs/", "anonim; tanpa nama atau identitas yang diketahui"]], "n": "a-NON-y-mous: tekanan di NON (/ɑː/). Suku awal /ə/ lemah; akhir /məs/ lemah. Jangan campur dengan unanimous /juːˈnæn.ə.məs/ (bulat suara). Kolokasi: an anonymous donor / source / tip.", "a": "audio/vocab-43-w07.mp3"}, {"w": "<b>phishing<\/b> /ˈfɪʃ.ɪŋ/", "m": "phishing; penipuan lewat pesan palsu untuk mencuri data atau uang", "rd": [["phishing", "/ˈfɪʃ.ɪŋ/", "phishing; penipuan lewat pesan palsu untuk mencuri data atau uang"]], "n": "PHISH-ing: tekanan di PHISH; ph dibaca /f/. Dibaca sama persis dengan fishing /ˈfɪʃ.ɪŋ/ (memancing); bedanya hanya ejaan dan konteks. Kolokasi: a phishing email / attack / scam.", "a": "audio/vocab-43-w08.mp3"}, {"w": "<b>identity theft<\/b> /aɪˈden.t̬ə.t̬i θeft/", "m": "pencurian identitas; memakai data pribadi orang lain untuk menipu", "rd": [["identity theft", "/aɪˈden.t̬ə.t̬i θeft/", "pencurian identitas; memakai data pribadi orang lain untuk menipu"]], "n": "i-DEN-ti-ty THEFT: dua tekanan, di DEN dan THEFT. th pada theft dibaca /θ/ tak bersuara; akhir /ft/ jelas. Kolokasi: victim of identity theft; protect against identity theft.", "a": "audio/vocab-43-w09.mp3"}, {"w": "<b>safeguard<\/b> /ˈseɪf.ɡɑːrd/", "m": "melindungi; atau tindakan pengaman yang melindungi dari bahaya", "rd": [["safeguard", "/ˈseɪf.ɡɑːrd/", "melindungi; atau tindakan pengaman yang melindungi dari bahaya"]], "n": "SAFE-guard: tekanan di SAFE (/eɪ/ diftong). g dibaca /ɡ/ jelas; akhir /ɑːrd/ dengan r Amerika. Kolokasi: safeguard against / safeguard your data; legal safeguards.", "a": "audio/vocab-43-w10.mp3"}, {"w": "<b>opt out<\/b> /ɑːpt aʊt/", "m": "(phrasal verb) memilih tidak ikut serta dalam suatu layanan atau program", "rd": [["opt out", "/ɑːpt aʊt/", "(phrasal verb) memilih tidak ikut serta dalam suatu layanan atau program"]], "n": "opt OUT: tekanan di OUT (/aʊ/ diftong); /pt/ pada opt dibaca cepat lalu langsung menyambung ke out: op-tout. Pola: opt out of + hal. Lawan: opt in.", "a": "audio/vocab-43-w11.mp3"}, {"w": "<b>sign up for<\/b> /saɪn ʌp fɔːr/", "m": "(phrasal verb) mendaftar untuk suatu layanan atau kegiatan", "rd": [["sign up for", "/saɪn ʌp fɔːr/", "(phrasal verb) mendaftar untuk suatu layanan atau kegiatan"]], "n": "sign UP for: tekanan di UP (/ʌ/ pendek); sign dibaca /saɪn/ (g senyap), for lemah /fɚ/. Disambung: sign-UP-for. Pola: sign up for + layanan; sign up to + situs.", "a": "audio/vocab-43-w12.mp3"}, {"w": "<b>keep track of<\/b> /kiːp træk ʌv/", "m": "(phrasal verb) memantau atau mengikuti perkembangan sesuatu", "rd": [["keep track of", "/kiːp træk ʌv/", "(phrasal verb) memantau atau mengikuti perkembangan sesuatu"]], "n": "keep TRACK of: tekanan di TRACK (/æ/ terbuka); of lemah /əv/ dan menyambung: track-of. Gugus /tr/ tanpa vokal sisipan. Pola: keep track of + hal; lawan: lose track of.", "a": "audio/vocab-43-w13.mp3"}, {"w": "<b>red flag<\/b> /red flæɡ/", "m": "(idiom) tanda peringatan bahwa ada sesuatu yang mencurigakan atau berbahaya", "rd": [["red flag", "/red flæɡ/", "(idiom) tanda peringatan bahwa ada sesuatu yang mencurigakan atau berbahaya"]], "n": "RED FLAG: dua tekanan; red /red/ dengan /e/ pendek, flag /flæɡ/ dengan /fl/ tanpa vokal sisipan dan /ɡ/ jelas. Kolokasi: a red flag for; raise / spot a red flag.", "a": "audio/vocab-43-w14.mp3"}, {"w": "<b>invasion of privacy<\/b> /ɪnˈveɪ.ʒən əv ˈpraɪ.və.si/", "m": "pelanggaran privasi; campur tangan yang tidak diinginkan terhadap urusan pribadi", "rd": [["invasion of privacy", "/ɪnˈveɪ.ʒən əv ˈpraɪ.və.si/", "pelanggaran privasi; campur tangan yang tidak diinginkan terhadap urusan pribadi"]], "n": "in-VA-sion of PRI-va-cy: tekanan di VA (/eɪ/) dan PRI (/aɪ/). Bunyi /ʒ/ pada -sion (seperti s pada vision), of lemah /əv/. Variasi: privacy bisa /ˈprɪv.ə.si/ (Inggris Britania).", "a": "audio/vocab-43-w15.mp3"}]}, {"t": "pron", "title": "Pasangan bunyi dan tekanan", "instr": "Dengarkan perbedaannya, lalu tirukan.", "items": [{"w": "<b>breach /briːtʃ/ vs beach /biːtʃ/<\/b>", "m": "pelanggaran vs pantai", "rd": [["breach", "/briːtʃ/", "pelanggaran; kebocoran"], ["beach", "/biːtʃ/", "pantai"]], "n": "Vokal dan akhiran sama (/iːtʃ/). Bedanya hanya /r/: breach diawali gugus /br/ (bibir menutup lalu lidah melengkung ke belakang), beach hanya /b/.", "a": "audio/vocab-43-pair1.mp3"}, {"w": "<b>consent /kənˈsent/ vs consensus /kənˈsen.səs/<\/b>", "m": "persetujuan vs kesepakatan umum", "rd": [["consent", "/kənˈsent/", "persetujuan"], ["consensus", "/kənˈsen.səs/", "konsensus; kesepakatan umum"]], "n": "Dua-duanya ditekan di SEN. Consent hanya dua suku kata dan berakhir /t/ jelas; consensus tiga suku kata dan berakhir /səs/.", "a": "audio/vocab-43-pair2.mp3"}, {"w": "<b>anonymous /əˈnɑː.nə.məs/ vs unanimous /juːˈnæn.ə.məs/<\/b>", "m": "anonim vs bulat suara", "rd": [["anonymous", "/əˈnɑː.nə.məs/", "anonim"], ["unanimous", "/juːˈnæn.ə.məs/", "bulat; disetujui semua orang"]], "n": "Akhiran sama /-nə.məs/. Anonymous ditekan di NON (/ɑː/) dan diawali /ə/; unanimous ditekan di NAN (/æ/) dan diawali /juː/.", "a": "audio/vocab-43-pair3.mp3"}, {"w": "<b>encrypt /ɪnˈkrɪpt/ vs decrypt /diːˈkrɪpt/<\/b>", "m": "mengenkripsi vs mendekripsi", "rd": [["encrypt", "/ɪnˈkrɪpt/", "mengenkripsi; mengacak data"], ["decrypt", "/diːˈkrɪpt/", "mendekripsi; membuka acakan data"]], "n": "Dua-duanya ditekan di CRYPT. Bedanya awalan: en- lemah /ɪn/, de- /diː/ dengan vokal panjang. Akhiran /pt/ dibaca cepat.", "a": "audio/vocab-43-pair4.mp3"}], "check": ["Saya mengucap tekanan encryption di -CRYP- dan authentication di -CA-.", "Saya membedakan breach (ada /r/) dan beach, serta consent dan consensus.", "Saya membedakan anonymous (tekanan di -NON-) dan unanimous (tekanan di -NAN-).", "Saya mengucap th pada authentication dan theft sebagai /θ/, bukan /t/.", "Saya mengucap bunyi /ʒ/ pada invasion dan /ʃ/ pada phishing.", "Saya menyambung opt out, sign up for, dan keep track of dengan lancar.", "Saya bisa mengucap seluruh daftar 15 kata tanpa melihat teks."]}, {"t": "mcq", "title": "Pilihan ganda: pronunciation", "instr": "Pilih satu jawaban.", "qs": [{"q": "Where is the main stress in “encryption” /ɪnˈkrɪp.ʃən/?", "opts": ["on the last syllable: en-cryp-TION", "on the first syllable: EN-cryp-tion", "on the second syllable: en-CRYP-tion", "there is no main stress"], "ans": 2, "why": ["Akhiran -tion tidak pernah ditekan. Contoh: “information” = in-for-MA-tion.", "EN adalah awalan yang lemah /ɪn/. Contoh: “enjoy” = en-JOY.", "Benar. Tekanan utama di CRYP, tepat sebelum -tion. Contoh: “education” = ed-u-CA-tion (tekanan sebelum -tion).", "Setiap kata berdua suku atau lebih punya satu tekanan utama. Contoh: “banana” = ba-NA-na."], "tip": "Sebelum -tion, tekanan jatuh pada suku di depannya."}, {"q": "Which word is stressed on the FIRST syllable?", "opts": ["safeguard", "consent", "anonymous", "surveillance"], "ans": 0, "why": ["Benar. SAFE-guard: tekanan di suku pertama. Contoh: “bodyguard” = BOD-y-guard.", "consent = con-SENT (suku kedua). Contoh: “content” (kata kerja) = con-TENT.", "anonymous = a-NON-y-mous (suku kedua). Contoh: “economy” = e-CON-o-my.", "surveillance = sur-VEIL-lance (suku kedua). Contoh: “appearance” = ap-PEAR-ance."], "tip": "Kata majemuk sering ditekan di bagian pertama: SAFE-guard, FIRE-wall."}, {"q": "Which word contains the voiceless /θ/ sound?", "opts": ["anonymous", "authentication", "consent", "phishing"], "ans": 1, "why": ["anonymous tidak punya th. Contoh: “another” memuat /ð/, bukan /θ/.", "Benar. au-THEN-ti-ca-tion: th dibaca /θ/ tak bersuara. Contoh: “thick”, “health”.", "consent tidak punya th. Contoh: “content”.", "phishing: ph dibaca /f/ dan sh /ʃ/; tidak ada /θ/. Contoh: “fishing”."], "tip": "/θ/: thin, think, health, theft; /ð/: the, this, that."}, {"q": "How is “ph” pronounced in “phishing”?", "opts": ["it is silent", "as /p/ followed by /h/", "as /ʃ/", "as /f/"], "ans": 3, "why": ["ph tidak senyap. Contoh: “phrase” = /freɪz/.", "ph bukan /p/ + /h/. Contoh: “elephant” = /ˈel.ə.fənt/.", "/ʃ/ ada pada sh di tengah kata, bukan pada ph. Contoh: “fish” = /fɪʃ/.", "Benar. ph = /f/: /ˈfɪʃ.ɪŋ/, sama dengan fishing. Contoh: “photo” = /ˈfoʊ.t̬oʊ/."], "tip": "ph hampir selalu /f/ (phone, photo, phrase)."}, {"q": "What is the difference between “breach” and “beach”?", "opts": ["breach has the sound /r/ after /b/; beach does not", "breach has a short vowel; beach has a long one", "breach is stressed on the last syllable", "there is no difference in pronunciation"], "ans": 0, "why": ["Benar. breach /briːtʃ/ memuat /r/; beach /biːtʃ/ tidak. Contoh: “brain” vs “bane”.", "Keduanya memakai vokal panjang /iː/. Contoh: “feel” /fiːl/ vs “fill” /fɪl/ (pendek) bukan pasangan ini.", "Keduanya satu suku kata; tekanan tidak relevan. Contoh: “speech” = satu suku kata.", "Ada perbedaan jelas pada /r/. Contoh: “bread” vs “bed” /bed/."], "tip": "Latih /br/: bread, break, breach, bridge."}, {"q": "Which phrase has the voiced /ʒ/ sound (like s in “vision”)?", "opts": ["red flag", "phishing", "invasion of privacy", "keep track of"], "ans": 2, "why": ["red flag tidak punya /ʒ/. Contoh: “beige” = /beɪʒ/.", "phishing memuat /ʃ/ (tak bersuara), bukan /ʒ/. Contoh: “fish” = /fɪʃ/.", "Benar. in-VA-sion memuat /ʒ/ pada -sion. Contoh: “decision”, “television”.", "keep track of tidak punya /ʒ/. Contoh: “measure” = /ˈmeʒ.ɚ/."], "tip": "/ʒ/: vision, usual, measure; /ʃ/: ship, nation, fish."}]}]}]}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var LET='ABCD';
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var main=document.getElementById('main'),tabsEl=document.getElementById('tabs');
+var totals={}, scores={}, sumEl=document.getElementById('sumscore');
+function updSum(){var a=0,b=0;Object.keys(totals).forEach(function(k){a+=scores[k]||0;b+=totals[k]});sumEl.textContent='Skor total '+a+' dari '+b}
+function norm(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[\s。，、！？,.!?~'’"“”]+/g,'')}
+function mcq(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q+'</span></p>';
+    var os=el('div','opts');os.style.paddingLeft='0';
+    q.opts.forEach(function(o,i){var bt=el('button','o','<span class="L">'+LET[i]+'</span><span class="ot">'+o+'</span>');bt.type='button';os.appendChild(bt)});
+    qb.appendChild(os);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    os.querySelectorAll('.o').forEach(function(bt,i){bt.addEventListener('click',function(){
+      if(done)return;done=true;dn++;
+      var ok=(i===q.ans);if(ok){sc++;scores[key]=sc}
+      os.children[q.ans].classList.add('good');
+      var h='';
+      if(ok){res.textContent='Benar. Jawaban: '+LET[q.ans]+'.';res.className='res good';
+        h+='<div class="blk"><p class="pill">Kenapa benar</p><p>'+q.why[q.ans]+'</p></div>';
+      }else{os.children[i].classList.add('bad');res.textContent='Kurang tepat. Jawaban yang benar: '+LET[q.ans]+'.';res.className='res bad';
+        h+='<div class="blk"><p class="pill">Kenapa pilihanmu salah ('+LET[i]+')</p><p>'+q.why[i]+'</p></div>';
+        h+='<div class="blk"><p class="pill">Jawaban benar ('+LET[q.ans]+')</p><p>'+q.why[q.ans]+'</p></div>';
+      }
+      if(q.tip)h+='<div class="blk"><p class="pill">Tip</p><p>'+q.tip+'</p></div>';
+      h+='<details class="det"><summary>Alasan semua opsi</summary><ul>'+q.why.map(function(w,k){return '<li><b>'+LET[k]+'.</b> '+w+'</li>'}).join('')+'</ul></details>';
+      qa.innerHTML=h;qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    })});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){mcq(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function fill(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  if(b.bank)card.appendChild(el('div','bank',b.bank.map(function(w){return '<span>'+w+'</span>'}).join('')));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q.replace(/___/g,'<span class="blank"></span>')+(q.hint?' <span class="ir">('+q.hint+')</span>':'')+'</span></p>';
+    var row=el('div','fillrow');
+    var inp=el('input');inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','none');inp.setAttribute('aria-label','Jawaban soal '+(qi+1));
+    var bt=el('button','btn','Periksa');bt.type='button';
+    row.appendChild(inp);row.appendChild(bt);qb.appendChild(row);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    function check(){
+      if(done)return;if(!inp.value.trim()){res.textContent='Isi jawabannya dulu.';return}
+      done=true;dn++;
+      var ok=q.ans.some(function(a){return norm(a)===norm(inp.value)});
+      if(ok){sc++;scores[key]=sc;res.textContent='Benar.';res.className='res good';inp.className='good'}
+      else{res.textContent='Belum tepat. Jawaban: '+q.ans[0];res.className='res bad';inp.className='bad'}
+      inp.disabled=true;bt.disabled=true;
+      qa.innerHTML='<div class="blk"><p class="pill">Jawaban benar</p><p>'+q.show+'</p></div><div class="blk"><p class="pill">Alasan dan contoh</p><p>'+q.e+'</p></div>'+(ok?'':'<div class="blk"><p class="pill">Tip</p><p>'+(q.tip||'Baca lagi catatan pola di tab sebelumnya, lalu coba ulang.')+'</p></div>');
+      qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    }
+    bt.addEventListener('click',check);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){fill(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function pron(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  var chk=null;
+  (b.items||[]).forEach(function(it){
+    var r=el('div','prow');
+    var rd=(it.rd||[]).map(function(x){return '<li class="rw"><b>'+x[0]+'</b> <span class="rdr">'+x[1]+'</span>'+(x[2]?' = <span class="rda">'+x[2]+'</span>':'')+'</li>'}).join('');
+    r.innerHTML='<div class="top"><span class="pw">'+it.w+'</span><span class="ir">'+it.m+'</span></div>'+(rd?'<ul class="rd">'+rd+'</ul>':'')+(it.n?'<p class="cn">'+it.n+'</p>':'')+
+      '<audio controls preload="metadata" src="'+it.a+'"></audio><a class="dl" href="'+it.a+'" download>Unduh mp3</a>';
+    card.appendChild(r);
+  });
+  if(b.check){
+    card.appendChild(el('h3',null,'Daftar periksa pelafalan (dicentang sendiri)'));
+    card.appendChild(el('p','instr','Ini penilaian mandiri, bukan penilaian suara otomatis. Dengarkan, tirukan dengan suara keras, lalu centang yang sudah terasa pas.'));
+    chk=el('div','chk');
+    b.check.forEach(function(t,i){var l=el('label',null,'<input type="checkbox"><span>'+t+'</span>');chk.appendChild(l)});
+    card.appendChild(chk);
+    var cnt=el('p','score','0 dari '+b.check.length+' tercentang');
+    chk.addEventListener('change',function(){cnt.textContent=chk.querySelectorAll('input:checked').length+' dari '+b.check.length+' tercentang'});
+    card.appendChild(cnt);
+  }
+}
+function writing(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  card.appendChild(el('div','blk','<p class="pill">Tingkat</p><p>'+b.level+'</p>'));
+  card.appendChild(el('div','blk','<p class="pill">Soal</p><p>'+b.prompt+'</p>'));
+  var ta=el('textarea','wr');ta.setAttribute('aria-label','Tulisanmu');ta.placeholder=b.placeholder||'Tulis di sini...';card.appendChild(ta);
+  var cnt=el('p','sub','');card.appendChild(cnt);
+  card.appendChild(el('p','pill','Cek mandiri otomatis (hanya memeriksa hal yang bisa dihitung)'));
+  var ul=el('ul','ck');b.checks.forEach(function(c){ul.appendChild(el('li',null,c.label))});card.appendChild(ul);
+  function sentences(t){return (t.match(/[^.!?。！？]+[.!?。！？]+|[^.!?。！？]+$/g)||[]).filter(function(x){return x.trim()}).length}
+  function words(t){return (t.trim().match(/\S+/g)||[]).length}
+  function run(){
+    var t=ta.value;cnt.textContent=sentences(t)+' kalimat · '+words(t)+' kata · '+t.length+' karakter';
+    b.checks.forEach(function(c,i){
+      var ok=false;
+      if(c.kind==='sent')ok=sentences(t)>=c.min&&sentences(t)<=c.max;
+      else if(c.kind==='re')ok=new RegExp(c.re,'i').test(t);
+      else if(c.kind==='cap'){var ss=(t.match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim()}).filter(Boolean);ok=ss.length>0&&ss.every(function(x){return /^[A-Z]/.test(x)})}
+      else if(c.kind==='end')ok=/[.!?。！？]\s*$/.test(t.trim());
+      var li=ul.children[i];li.className=t.trim()?(ok?'ok':'no'):'';
+    });
+  }
+  ta.addEventListener('input',run);run();
+  var inst=el('div','summary','<b>Koreksi oleh Claude.</b> Halaman ini tidak bisa mengoreksi tulisan bebas. Tekan tombol di bawah, lalu tempel hasilnya di Project khusus (mis. “Koreksi Writing”) di aplikasi Claude. Claude akan membalas dengan kesalahan beserta alasan, versi perbaikan, skor per kriteria, dan 3 catatan prioritas.');
+  card.appendChild(inst);
+  var cb=el('button','btn','Salin untuk dikoreksi Claude');cb.type='button';
+  var msg=el('p','sub','');msg.setAttribute('aria-live','polite');
+  cb.addEventListener('click',function(){
+    var txt=b.copy.replace('{{ANSWER}}',ta.value.trim()||'(belum ditulis)');
+    function ok(){msg.textContent='Tersalin. Tempel di Project koreksi Writing.'}
+    function fb(){var t=el('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){msg.textContent='Gagal menyalin. Blok teksnya manual.'}document.body.removeChild(t)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb)}else{fb()}
+  });
+  card.appendChild(cb);card.appendChild(msg);
+  var det=el('details','det','<summary>Contoh jawaban model dan rubrik</summary>'+'<div class="mdl" style="margin-top:8px">'+b.model+'</div><div class="blk" style="margin-top:8px"><p class="pill">Rubrik</p><ul>'+b.rubric.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul></div>');
+  card.appendChild(det);
+}
+var tabs=D.tabs;
+tabs.forEach(function(t){
+  var a=el('a',null,t.label);a.href='#'+t.id;a.setAttribute('data-t',t.id);tabsEl.querySelector('.grp').appendChild(a);
+  var pack=el('section','pack');pack.id=t.id;main.appendChild(pack);
+  t.blocks.forEach(function(b,bi){
+    var card=el('div','card');pack.appendChild(card);
+    var key=t.id+'-'+bi;
+    if(b.t==='html')card.innerHTML=b.html;
+    else if(b.t==='mcq')mcq(card,b,key);
+    else if(b.t==='fill')fill(card,b,key);
+    else if(b.t==='pron')pron(card,b);
+    else if(b.t==='writing')writing(card,b);
+  });
+});
+var packs=document.querySelectorAll('.pack'),ta=document.querySelectorAll('#tabs a');
+function show(sc){var id=(location.hash||'').replace('#','');var ok=false;packs.forEach(function(p){if(p.id===id)ok=true});if(!ok)id=tabs[0].id;
+  packs.forEach(function(p){p.hidden=(p.id!==id)});ta.forEach(function(a){if(a.getAttribute('data-t')===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sc)window.scrollTo(0,0)}
+window.addEventListener('hashchange',function(){show(true)});show(false);
+document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){
+  var c=b.getAttribute('data-tog');var on=document.body.classList.toggle(c);
+  b.setAttribute('aria-pressed',on?'false':'true');b.textContent=b.getAttribute('data-l')+': '+(on?'Off':'On');});});
+updSum();
+})();
+</script>
+</body>
+</html>
