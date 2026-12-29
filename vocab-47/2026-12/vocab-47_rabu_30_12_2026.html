@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocab 47 · Inggris B2 · Food Systems, Nutrition, and Food Waste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; sticky tabs pick a lesson and language; each pack runs audio, quiz, summary, transcript, grammar, vocabulary. */
+:root{
+  --bg:#E8F0FC; --surface:#ffffff; --ink:#14204a; --muted:#56638a;
+  --head:#1C3275; --fill:#1C3275; --on-fill:#ffffff; --gold:#F5A623; --line:#cfdaf0;
+  --good:#17724a; --good-bg:#e0f3e8; --bad:#a8231b; --bad-bg:#fbe6e4; --soft:#f3f7fe; --zebra:#f1f3f7;
+  --f-body:'Noto Sans','Noto Sans SC','Noto Sans JP','Noto Sans CJK SC','Noto Sans CJK JP','Noto Sans CJK TC',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+    --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+    --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1530; --surface:#172046; --ink:#e8ecfa; --muted:#9fabd2;
+  --head:#b9c8ff; --fill:#3a56b8; --on-fill:#ffffff; --line:#2b3868;
+  --good:#7fe0ab; --good-bg:#12382a; --bad:#ffa39c; --bad-bg:#40191a; --soft:#1c2755; --zebra:#1c2755;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:1.7rem;line-height:1.2;color:var(--head);text-wrap:balance}
+h2{margin:0;font-size:1.25rem;line-height:1.3;color:var(--head);text-wrap:balance}
+h3{margin:0;font-size:1.05rem;color:var(--head)}
+h4{margin:0;font-size:1rem;color:var(--head)}
+p{margin:0}
+.sub{color:var(--muted)}
+.how{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gl{font-size:.8rem;font-weight:700;color:var(--muted);width:100%}
+.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--head);text-decoration:none;font-weight:500;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current="page"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill);font-weight:700}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pack{display:flex;flex-direction:column;gap:20px}
+.pack[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 16px;display:flex;flex-direction:column;gap:16px}
+.card header{display:flex;flex-direction:column;gap:4px}
+audio{width:100%;color-scheme:light dark}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;counter-reset:q}
+.q{counter-increment:q;display:flex;flex-direction:column;gap:10px}
+.qt{font-weight:700;display:flex;gap:10px}
+.qt::before{content:counter(q);flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-size:.85rem;font-weight:700;margin-top:2px}
+.qx{flex:1;min-width:0}
+.opts{display:flex;flex-direction:column;gap:8px;padding-left:2.5rem}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.ot{flex:1;min-width:0}
+.o:hover{border-color:var(--head)}
+.o .L{flex:none;width:1.5rem;height:1.5rem;border-radius:6px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--head);margin-top:1px}
+.q.answered .o{cursor:default}
+.q.answered .o:hover{border-color:var(--line)}
+.o.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.o.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.ex{margin-left:2.5rem;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0;font-size:.93rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.score{font-weight:700;color:var(--head)}
+.btn{font:inherit;font-weight:500;background:transparent;color:var(--head);border:1px solid var(--head);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.btn[aria-pressed="true"]{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.seg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quizbox{display:flex;flex-direction:column;gap:16px}
+.summary{background:var(--soft);border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0}
+/* stacked foreign text over reading */
+.g{display:inline-block;white-space:nowrap;margin-block:3px;vertical-align:top}
+.c{display:inline-flex;flex-direction:column;align-items:center;padding:0 1px;vertical-align:top}
+.h{font-size:1.28em;line-height:1.3}
+.p{font-size:.6em;line-height:1.15;color:var(--muted);font-weight:500;letter-spacing:.01em}
+.zhq{font-size:1.05rem}
+.o .zhq,.qt.zhq{font-size:1rem}
+.pack.ja-r .pk{display:none}
+.pack:not(.ja-r) .pr{display:none}
+.turns{display:flex;flex-direction:column;gap:10px}
+.turn{display:grid;grid-template-columns:4.6rem 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--soft);border-left:5px solid var(--line)}
+.turn.m{border-left-color:var(--gold)}
+.turn.l{border-left-color:var(--fill)}
+.turn.n .say{color:var(--muted)}
+.who{font-weight:700;color:var(--head);text-align:center}
+.say{line-height:1.45}
+.gp{background:var(--soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.gp .mean{font-weight:500}
+.gp .note{font-size:.92rem;color:var(--muted)}
+.exs{display:flex;flex-direction:column;gap:8px}
+.exl{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--surface);border-radius:8px;border:1px solid var(--line)}
+.exl .gloss{font-size:.9rem;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--fill);color:var(--on-fill);text-align:left;font-weight:700;padding:8px 12px;white-space:nowrap}
+td{padding:6px 12px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+td.w{font-weight:700;font-size:1.02rem;white-space:nowrap}
+td.mn{min-width:9rem}
+.gph{display:block;line-height:1.5}
+.kw{display:flex;flex-direction:column;gap:6px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.kwr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kw .eq{color:var(--muted)}
+.ir{color:var(--muted);font-size:.88em}
+.pill{font-weight:700;color:var(--head)}
+@media (max-width:420px){.turn{grid-template-columns:1fr;gap:4px}.who{text-align:left}.opts,.ex{padding-left:0;margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.chip{display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--fill);color:var(--on-fill);font-size:.85rem;font-weight:700}
+.qa[hidden],.shared[hidden]{display:none}
+.qa{display:flex;flex-direction:column;gap:12px}
+.qb{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.qb:first-of-type{border-top:0;padding-top:0}
+.qline{font-weight:700;font-size:1.05rem;display:flex;gap:10px}
+.qline .qx{flex:1;min-width:0}
+.qn{flex:none;background:var(--fill);color:var(--on-fill);border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:700;height:fit-content;margin-top:3px}
+.res{font-weight:700}
+.res.good{color:var(--good)}.res.bad{color:var(--bad)}
+.blk{display:flex;flex-direction:column;gap:6px}
+.blk ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}
+.pill{font-weight:700;color:var(--head)}
+.shared{display:flex;flex-direction:column;gap:20px}
+
+.nopy .p{display:none}
+.notr .tr{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card h3{margin-top:4px}
+.instr{color:var(--muted);font-size:.93rem}
+.scoreline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap}
+.fillrow input[type=text]{flex:1;min-width:8rem;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+.fillrow input.good{border-color:var(--good);background:var(--good-bg)}
+.fillrow input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.blank{display:inline-block;min-width:3em;border-bottom:2px dotted var(--muted);margin:0 2px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--soft);border:1px dashed var(--line);border-radius:10px}
+.bank span{padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.det summary{cursor:pointer;color:var(--head);font-weight:700;min-height:32px}
+.det ul{margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.prow .top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.prow .pw{font-size:1.15rem;font-weight:700}
+.dl{font-size:.85rem;color:var(--head)}
+.chk{display:flex;flex-direction:column;gap:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;min-height:36px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+textarea.wr{width:100%;min-height:150px;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ck li::before{content:"○ ";color:var(--muted)}
+.ck li.ok::before{content:"✓ ";color:var(--good);font-weight:700}
+.ck li.no::before{content:"✗ ";color:var(--bad);font-weight:700}
+.mdl{background:var(--soft);border-left:4px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0}
+.tw table{min-width:520px}
+.fp{display:flex;flex-direction:column;gap:2px}
+.cn{font-size:.82rem;color:var(--muted)}
+footer.ft{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.fillrow .btn{white-space:nowrap}
+.hanw{font-size:1.3rem}
+.tabs a{cursor:pointer}
+.vcs{display:flex;flex-direction:column;gap:10px}
+.vc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.vh{min-width:4.2rem;font-size:1.15rem;font-weight:700}
+.vb{flex:1;min-width:11rem;display:flex;flex-direction:column;gap:4px}
+.vc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+@media (max-width:480px){.vc2{grid-template-columns:1fr}}
+.sumbar{position:static}
+.rd{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:.95rem}
+.rd .rdr{font-style:italic;color:var(--head,inherit)}
+.rd .rda{color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h1>Vocab 47: Inggris B2 · Food Systems, Nutrition, and Food Waste</h1>
+    <p class="sub" lang="id">Fase 1, Rabu 30 Desember 2026. 15 kata dan ungkapan tema sistem pangan, gizi, dan sampah makanan (sama dengan Listening 48 dan Grammar+Writing 47), pilihan ganda, isian, dan bagian Pronunciation dengan IPA, tekanan kata, dan audio “listen and repeat”.</p>
+    <ol class="how" lang="id"><li>Mulai dari tab Kartu: kata, IPA, arti, dan contoh. Tombol Terjemahan On/Off menyembunyikan terjemahan Indonesia.</li><li>Kerjakan Pilihan ganda dan Isian. Setiap jawaban salah dibahas: kenapa salah, jawaban benar, contoh, dan tip.</li><li>Buka tab Pronunciation: putar audio (tiap baris tabel punya audio sendiri), tirukan, lalu centang daftar periksa. Daftar itu penilaian mandiri, bukan penilaian suara otomatis.</li></ol>
+    <div class="tools"><span class="score" id="sumscore">Skor total 0 dari 0</span><button type="button" class="btn" data-tog="notr" data-l="Terjemahan" aria-pressed="true">Terjemahan: On</button></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Bagian kelas"><div class="grp"></div></nav>
+  <div id="main" style="display:flex;flex-direction:column;gap:20px"></div>
+  <footer class="ft" lang="id">Sumber/acuan: CEFR B2 sampai C1 (Cambridge English Profile, topik food, health, dan environment), Cambridge Dictionary untuk IPA (aksen Amerika). Audio: Kokoro TTS, suara bawaan af_heart (Inggris Amerika); kata tunggal lewat kalimat pembawa lalu dipotong. Kelas dibuat dengan bantuan Claude.</footer>
+</main>
+<script type="application/json" id="data">{"tabs": [{"id": "kartu", "label": "1 · Kartu", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">15 kata tema “Food Systems, Nutrition, and Food Waste”<\/h3><p class=\"instr\" lang=\"id\">Tema sama dengan Listening 48 dan Grammar+Writing 47 hari ini. Level B2 ke atas: gizi dan kesehatan (malnutrition, nutritious, fortified, dietary, intake, processed), pertanian dan pasokan (livestock, yield, perishable, famine, scarcity, compost), serta phrasal verb dan idiom (cut down on, stock up on, bite off more than you can chew). IPA memakai aksen Amerika.<\/p><div class=\"vcs\"><div class=\"vc\"><div class=\"vh\">malnutrition<\/div><div class=\"vb\"><p><b>/ˌmæl.nuːˈtrɪʃ.ən/<\/b> · <span lang=\"id\">malnutrisi; kekurangan atau ketidakseimbangan gizi yang merusak kesehatan<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Malnutrition in early childhood can affect a person’s health for the rest of their life.<br><span class=\"ir tr\" lang=\"id\">Malnutrisi pada masa kanak-kanak awal dapat memengaruhi kesehatan seseorang seumur hidup.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">perishable<\/div><div class=\"vb\"><p><b>/ˈper.ɪ.ʃə.bəl/<\/b> · <span lang=\"id\">mudah busuk; tidak dapat disimpan lama<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">Perishable goods such as fish and dairy products must be transported in refrigerated lorries.<br><span class=\"ir tr\" lang=\"id\">Barang yang mudah busuk seperti ikan dan produk susu harus diangkut dengan truk berpendingin.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">nutritious<\/div><div class=\"vb\"><p><b>/nuːˈtrɪʃ.əs/<\/b> · <span lang=\"id\">bergizi; mengandung zat yang dibutuhkan tubuh<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">A nutritious breakfast helps children to concentrate during morning lessons.<br><span class=\"ir tr\" lang=\"id\">Sarapan yang bergizi membantu anak berkonsentrasi selama pelajaran pagi.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">livestock<\/div><div class=\"vb\"><p><b>/ˈlaɪv.stɑːk/<\/b> · <span lang=\"id\">ternak; hewan yang dipelihara untuk diambil hasilnya<\/span> <span class=\"ir\" lang=\"id\">(noun (uncountable))<\/span><\/p><p class=\"exl2\">Raising livestock produces far more greenhouse gases than growing vegetables.<br><span class=\"ir tr\" lang=\"id\">Beternak menghasilkan jauh lebih banyak gas rumah kaca daripada menanam sayuran.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">famine<\/div><div class=\"vb\"><p><b>/ˈfæm.ɪn/<\/b> · <span lang=\"id\">kelaparan massal; kekurangan pangan yang parah di suatu wilayah<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">The drought led to a famine that affected millions of people across the region.<br><span class=\"ir tr\" lang=\"id\">Kekeringan itu menimbulkan kelaparan massal yang menimpa jutaan orang di seluruh wilayah.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">processed<\/div><div class=\"vb\"><p><b>/ˈprɑː.sest/<\/b> · <span lang=\"id\">olahan; telah melalui proses industri (tentang makanan)<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">Doctors recommend eating fewer processed meals and more fresh vegetables.<br><span class=\"ir tr\" lang=\"id\">Dokter menyarankan makan lebih sedikit makanan olahan dan lebih banyak sayuran segar.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">fortified<\/div><div class=\"vb\"><p><b>/ˈfɔːr.t̬ə.faɪd/<\/b> · <span lang=\"id\">diperkaya; ditambah vitamin atau mineral<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">Many breakfast cereals are fortified with iron and vitamin D.<br><span class=\"ir tr\" lang=\"id\">Banyak sereal sarapan diperkaya dengan zat besi dan vitamin D.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">dietary<\/div><div class=\"vb\"><p><b>/ˈdaɪ.ə.ter.i/<\/b> · <span lang=\"id\">berkaitan dengan makanan yang biasa dimakan; diet<\/span> <span class=\"ir\" lang=\"id\">(adjective)<\/span><\/p><p class=\"exl2\">The restaurant offers menus for a variety of dietary requirements, including vegan and gluten-free.<br><span class=\"ir tr\" lang=\"id\">Restoran itu menawarkan menu untuk beragam kebutuhan diet, termasuk vegan dan bebas gluten.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">intake<\/div><div class=\"vb\"><p><b>/ˈɪn.teɪk/<\/b> · <span lang=\"id\">asupan; jumlah yang dimakan atau diminum<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Doctors advise adults to reduce their daily salt intake to below five grams.<br><span class=\"ir tr\" lang=\"id\">Dokter menyarankan orang dewasa mengurangi asupan garam harian hingga di bawah lima gram.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">yield<\/div><div class=\"vb\"><p><b>/jiːld/<\/b> · <span lang=\"id\">hasil panen; menghasilkan<\/span> <span class=\"ir\" lang=\"id\">(noun / verb)<\/span><\/p><p class=\"exl2\">New irrigation methods have doubled the yield per hectare on some farms.<br><span class=\"ir tr\" lang=\"id\">Metode irigasi baru telah menggandakan hasil panen per hektare di sejumlah pertanian.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">scarcity<\/div><div class=\"vb\"><p><b>/ˈsker.sə.t̬i/<\/b> · <span lang=\"id\">kelangkaan; keadaan sulit didapat karena jumlahnya kurang<\/span> <span class=\"ir\" lang=\"id\">(noun)<\/span><\/p><p class=\"exl2\">Water scarcity is already forcing farmers in dry regions to grow different crops.<br><span class=\"ir tr\" lang=\"id\">Kelangkaan air sudah memaksa petani di wilayah kering menanam tanaman yang berbeda.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">compost<\/div><div class=\"vb\"><p><b>/ˈkɑːm.poʊst/<\/b> · <span lang=\"id\">kompos; mengomposkan sisa organik<\/span> <span class=\"ir\" lang=\"id\">(noun / verb)<\/span><\/p><p class=\"exl2\">We put vegetable peelings and coffee grounds into the compost bin in the garden.<br><span class=\"ir tr\" lang=\"id\">Kami memasukkan kulit sayur dan ampas kopi ke tempat kompos di kebun.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">cut down on<\/div><div class=\"vb\"><p><b>/kʌt daʊn ɑːn/<\/b> · <span lang=\"id\">(phrasal verb) mengurangi konsumsi atau penggunaan sesuatu<\/span> <span class=\"ir\" lang=\"id\">(phrasal verb)<\/span><\/p><p class=\"exl2\">I am trying to cut down on sugar, so I have stopped adding it to my tea.<br><span class=\"ir tr\" lang=\"id\">Saya berusaha mengurangi gula, jadi saya berhenti menambahkannya ke teh saya.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">stock up on<\/div><div class=\"vb\"><p><b>/stɑːk ʌp ɑːn/<\/b> · <span lang=\"id\">(phrasal verb) menimbun persediaan sesuatu dalam jumlah banyak<\/span> <span class=\"ir\" lang=\"id\">(phrasal verb)<\/span><\/p><p class=\"exl2\">Before the long holiday, many families stock up on rice, tinned food, and bottled water.<br><span class=\"ir tr\" lang=\"id\">Sebelum libur panjang, banyak keluarga menimbun beras, makanan kaleng, dan air kemasan.<\/span><\/p><\/div><\/div><div class=\"vc\"><div class=\"vh\">bite off more than you can chew<\/div><div class=\"vb\"><p><b>/baɪt ɔːf mɔːr ðæn juː kæn tʃuː/<\/b> · <span lang=\"id\">(idiom) mengambil tanggung jawab yang terlalu besar untuk sanggup dikerjakan<\/span> <span class=\"ir\" lang=\"id\">(idiom)<\/span><\/p><p class=\"exl2\">She tried to cook for forty guests alone and realised she had bitten off more than she could chew.<br><span class=\"ir tr\" lang=\"id\">Ia mencoba memasak untuk empat puluh tamu seorang diri dan sadar ia telah mengambil lebih dari yang sanggup ia tangani.<\/span><\/p><\/div><\/div><\/div>"}, {"t": "html", "html": "<h3 lang=\"id\">Formal dan sehari-hari<\/h3><div class=\"vcs\"><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>Diets that are high in processed food and low in fresh produce have been linked to a growing number of dietary health problems.<br><span class=\"ir tr\" lang=\"id\">Resmi: Pola makan yang tinggi makanan olahan dan rendah produk segar dikaitkan dengan makin banyaknya masalah kesehatan akibat pola makan.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>If you eat loads of ready meals and hardly any fresh stuff, it’s going to catch up with you.<br><span class=\"ir tr\" lang=\"id\">Santai: Kalau lu makan banyak makanan instan dan hampir nggak ada yang segar, lama-lama kena juga.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>Prolonged drought has reduced crop yields so severely that the region is now facing a risk of famine.<br><span class=\"ir tr\" lang=\"id\">Resmi: Kekeringan berkepanjangan telah menurunkan hasil panen begitu parah sehingga wilayah itu kini menghadapi risiko kelaparan massal.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>There’s been no rain for ages, so the harvests are tiny and people could go hungry.<br><span class=\"ir tr\" lang=\"id\">Santai: Udah lama banget nggak hujan, jadi panennya sedikit banget dan orang bisa kelaparan.<\/span><\/p><\/div><div class=\"vc2\"><p><span class=\"pill\" lang=\"id\">Formal<\/span><br>It is advisable to cut down on salt and to stock up on perishable items only when they can be consumed promptly.<br><span class=\"ir tr\" lang=\"id\">Resmi: Dianjurkan untuk mengurangi garam dan menimbun barang mudah busuk hanya bila dapat dikonsumsi segera.<\/span><\/p><p><span class=\"pill\" lang=\"id\">Sehari-hari<\/span><br>Go easy on the salt, and don’t buy loads of fresh stuff you’ll never get through.<br><span class=\"ir tr\" lang=\"id\">Santai: Kurangin garamnya, dan jangan beli banyak barang segar yang nggak bakal habis.<\/span><\/p><\/div><\/div>"}]}, {"id": "pilihan", "label": "2 · Pilihan ganda", "blocks": [{"t": "mcq", "title": "Pilihan ganda: kosakata B2", "instr": "Pilih satu jawaban. Pembahasan muncul setelah menjawab.", "qs": [{"q": "“Malnutrition in childhood can have lifelong effects.” What is malnutrition?", "opts": ["a fear of eating in public", "a condition caused by not getting the right amount or balance of nutrients", "an allergy to dairy products", "a style of cooking with very little oil"], "ans": 1, "why": ["Takut makan di depan umum bukan itu. Contoh: “a fear of flying” = takut terbang.", "Benar. malnutrition = kekurangan atau ketidakseimbangan gizi, termasuk gizi lebih. Contoh: “child malnutrition” = malnutrisi anak.", "Alergi susu disebut a dairy allergy. Contoh: “a nut allergy” = alergi kacang.", "Gaya memasak rendah minyak tidak bernama itu. Contoh: “low-fat cooking”."], "tip": "mal- = buruk, salah: malnutrition, malfunction, malpractice."}, {"q": "Fish and dairy products are ____ goods, so they must be kept in cold storage.", "opts": ["durable", "portable", "valuable", "perishable"], "ans": 3, "why": ["durable = tahan lama dan kuat. Contoh: “durable boots”.", "portable = mudah dibawa. Contoh: “a portable charger”.", "valuable = berharga. Contoh: “a valuable painting”.", "Benar. perishable = mudah busuk. Contoh: “perishable food” lawan “non-perishable food”."], "tip": "perish (v) = binasa/busuk → perishable (adj)."}, {"q": "A ____ breakfast of oats, fruit, and yoghurt keeps you full until lunchtime.", "opts": ["nutritious", "ambitious", "suspicious", "cautious"], "ans": 0, "why": ["Benar. nutritious = bergizi. Contoh: “a nutritious meal” = makanan bergizi.", "ambitious = berambisi. Contoh: “an ambitious plan”.", "suspicious = curiga. Contoh: “a suspicious email”.", "cautious = berhati-hati. Contoh: “a cautious driver”."], "tip": "nutrition (n) → nutritious (adj) → nutritional (adj: tentang gizi)."}, {"q": "Raising ____ for meat and milk produces large amounts of greenhouse gas.", "opts": ["harvests", "stockpiles", "livestock", "orchards"], "ans": 2, "why": ["harvest = hasil panen, bukan hewan. Contoh: “a good harvest”.", "stockpile = timbunan persediaan. Contoh: “a stockpile of grain”.", "Benar. livestock = ternak; tak punya bentuk jamak -s. Contoh: “the livestock are grazing”.", "orchard = kebun buah. Contoh: “an apple orchard”."], "tip": "livestock: kata benda tak terhitung yang dipakai dengan kata kerja jamak."}, {"q": "The long drought caused a ____ that left millions of people without enough food.", "opts": ["fortune", "feast", "fashion", "famine"], "ans": 3, "why": ["fortune = kekayaan atau nasib. Contoh: “make a fortune”.", "feast = pesta makan besar, kebalikannya. Contoh: “a wedding feast”.", "fashion = mode. Contoh: “fashion week”.", "Benar. famine = kelaparan massal. Contoh: “famine relief” = bantuan kelaparan."], "tip": "famine (kelaparan) ≠ famous (terkenal)."}, {"q": "Doctors say that too much ____ food, such as sausages and ready meals, is bad for your health.", "opts": ["proceeded", "processed", "protected", "produced"], "ans": 1, "why": ["proceeded = melanjutkan. Contoh: “She proceeded to explain.”", "Benar. processed food = makanan olahan industri. Contoh: “ultra-processed snacks”.", "protected = dilindungi. Contoh: “a protected species”.", "produced = dihasilkan; terlalu umum dan tidak berarti olahan. Contoh: “locally produced cheese”."], "tip": "processed /ˈprɑː.sest/: -ed dibaca /t/."}, {"q": "The cereal is ____ with iron and vitamins, so it is often recommended for children.", "opts": ["fortified", "satisfied", "justified", "classified"], "ans": 0, "why": ["Benar. fortified with = diperkaya dengan. Contoh: “fortified milk” = susu yang diperkaya.", "satisfied = puas. Contoh: “satisfied customers”.", "justified = dibenarkan. Contoh: “a justified complaint”.", "classified = dirahasiakan atau diklasifikasikan. Contoh: “classified documents”."], "tip": "fortified with + zat (iron, vitamin D, calcium)."}, {"q": "The canteen provides meals for different ____ requirements, including vegetarian and halal.", "opts": ["daily", "diary", "dietary", "dairy"], "ans": 2, "why": ["daily = harian; bukan tentang jenis makanan. Contoh: “a daily newspaper”.", "diary = buku harian. Contoh: “keep a diary”.", "Benar. dietary requirements = kebutuhan pola makan. Contoh: “dietary habits” = kebiasaan makan.", "dairy = olahan susu; bunyi mirip tetapi lain arti. Contoh: “dairy products”."], "tip": "dietary (adj) → diet (n); jangan campur dengan diary dan dairy."}, {"q": "Doctors advise adults to reduce their daily salt ____ to less than five grams.", "opts": ["income", "intake", "output", "outcome"], "ans": 1, "why": ["income = pendapatan. Contoh: “a low income”.", "Benar. intake = asupan. Contoh: “calorie intake” = asupan kalori.", "output = keluaran atau produksi. Contoh: “factory output”.", "outcome = hasil akhir. Contoh: “a positive outcome”."], "tip": "intake: daily / salt / calorie intake; lawan arah: output."}, {"q": "Water ____ is making it harder for farmers to grow rice in dry regions.", "opts": ["sincerity", "security", "severity", "scarcity"], "ans": 3, "why": ["sincerity = ketulusan. Contoh: “speak with sincerity”.", "security = keamanan. Contoh: “food security” (ketahanan pangan).", "severity = tingkat keparahan. Contoh: “the severity of the drought”.", "Benar. scarcity = kelangkaan. Contoh: “a scarcity of resources”."], "tip": "scarce (adj) → scarcity (n); scarcely = nyaris tidak."}, {"q": "“She tried to cook for forty guests on her own and bit off more than she could chew.” What does the idiom mean?", "opts": ["She took on a task that was too big for her to manage.", "She ate too much at the party.", "She refused to cook for her guests.", "She cooked a meal that was too spicy."], "ans": 0, "why": ["Benar. bite off more than you can chew = mengambil tugas yang terlalu besar. Contoh: “He bit off more than he could chew with three jobs.”", "Bukan soal makan berlebihan. Contoh: “She ate too much.”", "Ia justru mencoba memasak, bukan menolak. Contoh: “She refused to cook.”", "Tidak berkaitan dengan rasa pedas. Contoh: “a spicy curry”."], "tip": "Idiom ini kiasan: dipakai untuk pekerjaan, bukan hanya makanan."}]}]}, {"id": "isian", "label": "3 · Isian", "blocks": [{"t": "fill", "title": "Isian", "instr": "Ketik jawaban lalu tekan Periksa. Huruf besar/kecil tidak berpengaruh. Soal bertanda kata dalam huruf kapital adalah word formation: ubah bentuk kata itu.", "qs": [{"q": "Children who suffer from ____ in their early years may fall behind at school. (a lack of proper nutrition)", "ans": ["malnutrition"], "show": "<b>malnutrition<\/b>", "e": "malnutrition = malnutrisi. Contoh: “severe malnutrition”.", "hint": "satu kata", "tip": "mal-nu-TRI-tion."}, {"q": "Fresh fish is highly ____, so it should be eaten within two days. (PERISH → adjective)", "ans": ["perishable"], "show": "<b>perishable<\/b>", "e": "perish (v) → perishable (adj) = mudah busuk. Contoh: “perishable goods”.", "hint": "word formation", "tip": "PER-ish-a-ble."}, {"q": "A balanced diet should be rich in ____ food such as vegetables, beans, and fruit. (NUTRITION → adjective)", "ans": ["nutritious"], "show": "<b>nutritious<\/b>", "e": "nutrition (n) → nutritious (adj) = bergizi. Contoh: “a nutritious snack”.", "hint": "word formation", "tip": "nu-TRI-tious."}, {"q": "Farmers hope that the new variety of wheat will improve the crop ____. (the amount produced)", "ans": ["yield"], "show": "<b>yield<\/b>", "e": "crop yield = hasil panen. Contoh: “a high yield per hectare”.", "hint": "satu kata", "tip": "/jiːld/, bukan field."}, {"q": "Eating less meat can help to ____ down on greenhouse gas emissions. (reduce)", "ans": ["cut"], "show": "<b>cut<\/b>", "e": "cut down on = mengurangi. Contoh: “cut down on sugar”.", "hint": "phrasal verb", "tip": "cut DOWN on."}, {"q": "Before the storm, residents rushed to the shops to stock ____ on bread and water. (build up supplies)", "ans": ["up"], "show": "<b>up<\/b>", "e": "stock up on = menimbun persediaan. Contoh: “stock up on tinned food”.", "hint": "phrasal verb", "tip": "stock UP on."}, {"q": "Vegetable peelings and tea leaves can be turned into ____ for the garden. (rotted organic matter)", "ans": ["compost"], "show": "<b>compost<\/b>", "e": "compost = kompos. Contoh: “a compost bin” = tempat kompos.", "hint": "satu kata", "tip": "COM-post (bukan compose)."}, {"q": "The government fears that a ____ of food will push prices up. (SCARCE → noun)", "ans": ["scarcity"], "show": "<b>scarcity<\/b>", "e": "scarce (adj) → scarcity (n) = kelangkaan. Contoh: “water scarcity”.", "hint": "word formation", "tip": "SCAR-ci-ty."}, {"q": "Many breakfast cereals are ____ with vitamins and minerals. (FORTIFY → past participle)", "ans": ["fortified"], "show": "<b>fortified<\/b>", "e": "fortify (v) → fortified (adj) = diperkaya. Contoh: “fortified with iron”.", "hint": "word formation", "tip": "/ˈfɔːr.t̬ə.faɪd/."}, {"q": "Raising ____ for meat, milk, and wool takes up a great deal of agricultural land. (animals kept on farms)", "ans": ["livestock"], "show": "<b>livestock<\/b>", "e": "livestock = ternak; tidak berbentuk jamak. Contoh: “livestock farming”.", "hint": "satu kata", "tip": "LIVE-stock /laɪv/."}]}]}, {"id": "lafal", "label": "4 · Pronunciation", "blocks": [{"t": "html", "html": "<h3 lang=\"id\">Bunyi dan tekanan yang perlu dijaga<\/h3><p class=\"instr\" lang=\"id\">Tiap baris punya audio contoh cara ngomongnya: dengarkan, lalu tirukan saat jeda.<\/p><div class=\"tw\"><table><thead><tr><th>Fitur<\/th><th>Contoh hari ini<\/th><th>Catatan<\/th><\/tr><\/thead><tbody><tr><td>Tekanan tepat sebelum -tion dan -tious<\/td><td>malnutrition, nutritious<\/td><td lang=\"id\">Sebelum -tion/-tious tekanan jatuh pada suku di depannya: mal-nu-TRI-tion, nu-TRI-tious. Akhiran dibaca /ʃən/ dan /ʃəs/, bukan ‘tion’ atau ‘tius’.<br><audio controls preload=\"metadata\" src=\"audio/vocab-47-fitur1.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Tekanan di suku pertama pada kata benda<\/td><td>famine, livestock, intake<\/td><td lang=\"id\">Banyak kata benda dua suku ditekan di awal: FAM-ine, LIVE-stock, IN-take. Suku kedua lemah dan pendek.<br><audio controls preload=\"metadata\" src=\"audio/vocab-47-fitur2.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Akhiran -ed: /t/, /d/, atau /ɪd/<\/td><td>processed, fortified, harvested<\/td><td lang=\"id\">-ed dibaca /t/ sesudah bunyi tak bersuara (processed /prɑː.sest/), /d/ sesudah bunyi bersuara (fortified /ˈfɔːr.t̬ə.faɪd/), dan /ɪd/ sesudah /t/ atau /d/ (harvested).<br><audio controls preload=\"metadata\" src=\"audio/vocab-47-fitur3.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Vokal pendek /æ/ dan /ɪ/<\/td><td>famine, intake, perishable<\/td><td lang=\"id\">/æ/ pada FAM terbuka seperti ‘a’ pada ‘cat’; /ɪ/ pada IN dan PER-ish pendek dan santai. Jangan ganti dengan /e/ atau /a/ Indonesia.<br><audio controls preload=\"metadata\" src=\"audio/vocab-47-fitur4.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Diftong /aɪ/ pada kata diet dan live-<\/td><td>dietary, livestock, fortified<\/td><td lang=\"id\">/aɪ/ muncul pada DI-etary, LIVE-stock, dan -fied. Mulai dari /a/ lalu meluncur ke /ɪ/. Bandingkan dietary dengan diary.<br><audio controls preload=\"metadata\" src=\"audio/vocab-47-fitur5.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Gugus konsonan di awal kata<\/td><td>scarcity, stock up on<\/td><td lang=\"id\">scarcity memulai dengan /sk/ dan stock dengan /st/: dua konsonan cepat tanpa vokal sisipan (bukan ‘sekarsiti’ atau ‘setok’).<br><audio controls preload=\"metadata\" src=\"audio/vocab-47-fitur6.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Bunyi /j/ pada yield<\/td><td>yield, field<\/td><td lang=\"id\">yield diawali /j/ seperti y pada ‘yoga’, lalu /iː/ panjang. Kontras dengan field yang diawali /f/. Latih: yee-eld, tetapi disatukan cepat.<br><audio controls preload=\"metadata\" src=\"audio/vocab-47-fitur7.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Akhiran lemah -able, -ary, dan -ity<\/td><td>perishable, dietary, scarcity<\/td><td lang=\"id\">Suku akhir lemah dan cepat: PER-ish-bul, DI-e-ter-i, SCAR-ci-ty. Jangan menekan suku terakhir. Vokal lemah dibaca /ə/ atau /ɪ/.<br><audio controls preload=\"metadata\" src=\"audio/vocab-47-fitur8.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Penyambungan bunyi pada phrasal verb<\/td><td>cut down on, stock up on<\/td><td lang=\"id\">Konsonan akhir disambung ke vokal berikutnya: cu-DOWN-on, stock-UP-on. Kata kecil on lemah. Tekanan jatuh pada DOWN dan UP.<br><audio controls preload=\"metadata\" src=\"audio/vocab-47-fitur9.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><tr><td>Ritme idiom: kata isi ditekan<\/td><td>bite off more than you can chew<\/td><td lang=\"id\">Pada idiom panjang, kata isi (bite, off, more, chew) ditekan dan kata fungsi (than, you, can) cepat dan lemah. Ritmenya naik turun, bukan datar.<br><audio controls preload=\"metadata\" src=\"audio/vocab-47-fitur10.mp3\" style=\"width:100%;margin-top:6px\"><\/audio><\/td><\/tr><\/tbody><\/table><\/div><p class=\"instr\" lang=\"id\">Pasangan yang sering tertukar hari ini: famine/famous, dietary/diary, compost/compose, yield/field. Latihan ada di bawah.<\/p>"}, {"t": "pron", "title": "Listen and repeat: 15 kata", "instr": "Setiap audio: kata, jeda 2 detik, kata lagi, jeda 2 detik. Tirukan keras-keras.", "items": [{"w": "Semua kata berurutan", "m": "listen and repeat penuh", "n": "Satu file: tiap kata diikuti jeda untuk menirukan.", "a": "audio/vocab-47-semua.mp3"}, {"w": "<b>malnutrition<\/b> /ˌmæl.nuːˈtrɪʃ.ən/", "m": "malnutrisi; kekurangan atau ketidakseimbangan gizi yang merusak kesehatan", "rd": [["malnutrition", "/ˌmæl.nuːˈtrɪʃ.ən/", "malnutrisi; kekurangan atau ketidakseimbangan gizi yang merusak kesehatan"]], "n": "mal-nu-TRI-tion: tekanan utama di TRI (/ɪ/ pendek), tekanan ringan di MAL. -tion dibaca /ʃən/. Kolokasi: suffer from malnutrition; child malnutrition; severe malnutrition.", "a": "audio/vocab-47-w01.mp3"}, {"w": "<b>perishable<\/b> /ˈper.ɪ.ʃə.bəl/", "m": "mudah busuk; tidak dapat disimpan lama", "rd": [["perishable", "/ˈper.ɪ.ʃə.bəl/", "mudah busuk; tidak dapat disimpan lama"]], "n": "PER-ish-a-ble: tekanan di PER (/e/ pendek). Sering diucapkan tiga suku kata (PER-ish-bul). sh = /ʃ/. Kolokasi: perishable goods / food; lawan: non-perishable (tahan lama).", "a": "audio/vocab-47-w02.mp3"}, {"w": "<b>nutritious<\/b> /nuːˈtrɪʃ.əs/", "m": "bergizi; mengandung zat yang dibutuhkan tubuh", "rd": [["nutritious", "/nuːˈtrɪʃ.əs/", "bergizi; mengandung zat yang dibutuhkan tubuh"]], "n": "nu-TRI-tious: tekanan di TRI (/ɪ/ pendek). Akhiran -tious dibaca /ʃəs/. Jangan ucap ‘tius’. Kata terkait: nutrition (n), nutrient (n), nutritional (adj).", "a": "audio/vocab-47-w03.mp3"}, {"w": "<b>livestock<\/b> /ˈlaɪv.stɑːk/", "m": "ternak; hewan yang dipelihara untuk diambil hasilnya", "rd": [["livestock", "/ˈlaɪv.stɑːk/", "ternak; hewan yang dipelihara untuk diambil hasilnya"]], "n": "LIVE-stock: tekanan di LIVE, yang dibaca /laɪv/ (diftong, seperti kata sifat live), bukan /lɪv/. Tidak punya bentuk jamak (livestocks) dan memakai kata kerja jamak: the livestock are …", "a": "audio/vocab-47-w04.mp3"}, {"w": "<b>famine<\/b> /ˈfæm.ɪn/", "m": "kelaparan massal; kekurangan pangan yang parah di suatu wilayah", "rd": [["famine", "/ˈfæm.ɪn/", "kelaparan massal; kekurangan pangan yang parah di suatu wilayah"]], "n": "FAM-ine: tekanan di FAM (/æ/ terbuka). Suku kedua lemah /ɪn/, bukan ‘ain’. Jangan campur dengan famous /ˈfeɪ.məs/. Kolokasi: widespread famine; famine relief.", "a": "audio/vocab-47-w05.mp3"}, {"w": "<b>processed<\/b> /ˈprɑː.sest/", "m": "olahan; telah melalui proses industri (tentang makanan)", "rd": [["processed", "/ˈprɑː.sest/", "olahan; telah melalui proses industri (tentang makanan)"]], "n": "PRO-cessed: tekanan di PRO. Akhiran -ed dibaca /t/ karena bunyi sebelumnya tak bersuara (/s/): /prɑː.sest/, satu suku kata di akhir. Kolokasi: processed food / meat; ultra-processed.", "a": "audio/vocab-47-w06.mp3"}, {"w": "<b>fortified<\/b> /ˈfɔːr.t̬ə.faɪd/", "m": "diperkaya; ditambah vitamin atau mineral", "rd": [["fortified", "/ˈfɔːr.t̬ə.faɪd/", "diperkaya; ditambah vitamin atau mineral"]], "n": "FOR-ti-fied: tekanan di FOR, akhiran -fied dibaca /faɪd/ dengan diftong. Pola: fortified with + zat. Kata kerja: fortify /ˈfɔːr.t̬ə.faɪ/.", "a": "audio/vocab-47-w07.mp3"}, {"w": "<b>dietary<\/b> /ˈdaɪ.ə.ter.i/", "m": "berkaitan dengan makanan yang biasa dimakan; diet", "rd": [["dietary", "/ˈdaɪ.ə.ter.i/", "berkaitan dengan makanan yang biasa dimakan; diet"]], "n": "DI-e-tar-y: tekanan di DI (/aɪ/ diftong). Jangan campur dengan diary /ˈdaɪ.ə.ri/ (buku harian). Kolokasi: dietary requirements / habits / fibre.", "a": "audio/vocab-47-w08.mp3"}, {"w": "<b>intake<\/b> /ˈɪn.teɪk/", "m": "asupan; jumlah yang dimakan atau diminum", "rd": [["intake", "/ˈɪn.teɪk/", "asupan; jumlah yang dimakan atau diminum"]], "n": "IN-take: tekanan di IN (/ɪ/ pendek), bukan di take. take dibaca /teɪk/ dengan diftong. Kolokasi: daily / calorie / salt intake; reduce / increase your intake.", "a": "audio/vocab-47-w09.mp3"}, {"w": "<b>yield<\/b> /jiːld/", "m": "hasil panen; menghasilkan", "rd": [["yield", "/jiːld/", "hasil panen; menghasilkan"]], "n": "YIELD: satu suku kata; diawali /j/ (seperti y pada ‘yoga’) lalu vokal panjang /iː/ dan /ld/ jelas. Jangan baca seperti field /fiːld/. Kolokasi: crop yield; high / low yield.", "a": "audio/vocab-47-w10.mp3"}, {"w": "<b>scarcity<\/b> /ˈsker.sə.t̬i/", "m": "kelangkaan; keadaan sulit didapat karena jumlahnya kurang", "rd": [["scarcity", "/ˈsker.sə.t̬i/", "kelangkaan; keadaan sulit didapat karena jumlahnya kurang"]], "n": "SCAR-ci-ty: tekanan di SCAR (/er/). Gugus /sk/ di awal tanpa vokal sisipan. Jangan campur dengan scarcely /ˈskers.li/. Kolokasi: water / food scarcity; a scarcity of + hal.", "a": "audio/vocab-47-w11.mp3"}, {"w": "<b>compost<\/b> /ˈkɑːm.poʊst/", "m": "kompos; mengomposkan sisa organik", "rd": [["compost", "/ˈkɑːm.poʊst/", "kompos; mengomposkan sisa organik"]], "n": "COM-post: sebagai kata benda tekanan di COM; /pəʊst/ atau /poʊst/ pada akhir. Sebagai kata kerja juga /ˈkɑːm.poʊst/. Jangan campur dengan compose /kəmˈpoʊz/. Kolokasi: compost heap / bin; compost food waste.", "a": "audio/vocab-47-w12.mp3"}, {"w": "<b>cut down on<\/b> /kʌt daʊn ɑːn/", "m": "(phrasal verb) mengurangi konsumsi atau penggunaan sesuatu", "rd": [["cut down on", "/kʌt daʊn ɑːn/", "(phrasal verb) mengurangi konsumsi atau penggunaan sesuatu"]], "n": "cut DOWN on: tekanan di DOWN (/aʊ/ diftong). cut dan down disambung cepat: cuh-DOWN-on. Pola: cut down on + hal. Sinonim formal: reduce, limit.", "a": "audio/vocab-47-w13.mp3"}, {"w": "<b>stock up on<\/b> /stɑːk ʌp ɑːn/", "m": "(phrasal verb) menimbun persediaan sesuatu dalam jumlah banyak", "rd": [["stock up on", "/stɑːk ʌp ɑːn/", "(phrasal verb) menimbun persediaan sesuatu dalam jumlah banyak"]], "n": "stock UP on: tekanan di UP (/ʌ/ pendek). Gugus /st/ di awal tanpa vokal sisipan: stok, bukan ‘setok’. Pola: stock up on + persediaan; stock up for + peristiwa.", "a": "audio/vocab-47-w14.mp3"}, {"w": "<b>bite off more than you can chew<\/b> /baɪt ɔːf mɔːr ðæn juː kæn tʃuː/", "m": "(idiom) mengambil tanggung jawab yang terlalu besar untuk sanggup dikerjakan", "rd": [["bite off more than you can chew", "/baɪt ɔːf mɔːr ðæn juː kæn tʃuː/", "(idiom) mengambil tanggung jawab yang terlalu besar untuk sanggup dikerjakan"]], "n": "bite OFF MORE than you can CHEW: tekanan pada bite, off, more, dan chew; than, you, can lemah (/ðən, jə, kən/). ch = /tʃ/. Bentuk lampau: bit off more than she could chew.", "a": "audio/vocab-47-w15.mp3"}]}, {"t": "pron", "title": "Pasangan bunyi dan tekanan", "instr": "Dengarkan perbedaannya, lalu tirukan.", "items": [{"w": "<b>famine /ˈfæm.ɪn/ vs famous /ˈfeɪ.məs/<\/b>", "m": "kelaparan massal vs terkenal", "rd": [["famine", "/ˈfæm.ɪn/", "kelaparan massal"], ["famous", "/ˈfeɪ.məs/", "terkenal"]], "n": "Awalnya mirip, tetapi vokal pertama berbeda: famine /æ/ terbuka (seperti ‘a’ pada ‘cat’), famous /eɪ/ diftong. Akhiran famine /ɪn/, famous /məs/.", "a": "audio/vocab-47-pair1.mp3"}, {"w": "<b>dietary /ˈdaɪ.ə.ter.i/ vs diary /ˈdaɪ.ə.ri/<\/b>", "m": "berkaitan dengan diet vs buku harian", "rd": [["dietary", "/ˈdaɪ.ə.ter.i/", "berkaitan dengan diet"], ["diary", "/ˈdaɪ.ə.ri/", "buku harian"]], "n": "Dua-duanya ditekan di DI /daɪ/. Dietary punya empat suku kata dan bunyi /ter/ di tengah; diary hanya tiga suku kata, tanpa /ter/.", "a": "audio/vocab-47-pair2.mp3"}, {"w": "<b>compost /ˈkɑːm.poʊst/ vs compose /kəmˈpoʊz/<\/b>", "m": "kompos vs menyusun, menggubah", "rd": [["compost", "/ˈkɑːm.poʊst/", "kompos"], ["compose", "/kəmˈpoʊz/", "menyusun; menggubah"]], "n": "Tekanan berbeda: COM-post ditekan di suku pertama, com-POSE ditekan di suku kedua. Akhir compost /st/ tak bersuara; compose berakhir /z/ bersuara.", "a": "audio/vocab-47-pair3.mp3"}, {"w": "<b>yield /jiːld/ vs field /fiːld/<\/b>", "m": "hasil panen vs ladang", "rd": [["yield", "/jiːld/", "hasil panen"], ["field", "/fiːld/", "ladang"]], "n": "Vokal dan akhiran sama (/iːld/). Bedanya hanya bunyi awal: yield diawali /j/ (bibir melebar, lidah dekat langit-langit), field diawali /f/ (gigi atas menyentuh bibir bawah).", "a": "audio/vocab-47-pair4.mp3"}], "check": ["Saya mengucap tekanan malnutrition di -TRI- dan nutritious di -TRI-.", "Saya membedakan famine /æ/ dan famous /eɪ/, serta dietary dan diary.", "Saya mengucap -ed pada processed sebagai /t/ dan pada fortified sebagai /d/.", "Saya membedakan compost (tekanan di COM-) dan compose (tekanan di -POSE).", "Saya mengucap yield dengan /j/ di awal, berbeda dari field.", "Saya menyambung cut down on dan stock up on dengan lancar.", "Saya bisa mengucap seluruh daftar 15 kata tanpa melihat teks."]}, {"t": "mcq", "title": "Pilihan ganda: pronunciation", "instr": "Pilih satu jawaban.", "qs": [{"q": "Where is the main stress in “nutritious” /nuːˈtrɪʃ.əs/?", "opts": ["on the first syllable: NU-tri-tious", "on the second syllable: nu-TRI-tious", "on the last syllable: nu-tri-TIOUS", "there is no main stress"], "ans": 1, "why": ["NU lemah (/nuː/ tanpa tekanan utama). Contoh: “nutrient” memang NU-tri-ent, tetapi nutritious berbeda.", "Benar. Tekanan di TRI, tepat sebelum -tious. Contoh: “ambitious” = am-BI-tious.", "Akhiran -tious tak pernah ditekan. Contoh: “delicious” = de-LI-cious.", "Kata tiga suku punya satu tekanan utama. Contoh: “banana” = ba-NA-na."], "tip": "Sebelum -tion/-tious/-cious, tekanan jatuh pada suku di depannya."}, {"q": "Which word is stressed on the FIRST syllable?", "opts": ["compose", "nutritious", "malnutrition", "livestock"], "ans": 3, "why": ["compose = com-POSE (suku kedua); bedakan dengan compost = COM-post. Contoh: “report” (verb) = re-PORT.", "nutritious = nu-TRI-tious (suku kedua). Contoh: “delicious” = de-LI-cious.", "malnutrition = mal-nu-TRI-tion (utama di TRI). Contoh: “education” = ed-u-CA-tion.", "Benar. LIVE-stock: tekanan di awal. Contoh: “homework” = HOME-work."], "tip": "Kata majemuk dua bagian sering ditekan di bagian pertama."}, {"q": "How is the ending “-ed” pronounced in “processed” /ˈprɑː.sest/?", "opts": ["as /t/", "as /d/", "as /ɪd/", "it is silent and the s is doubled"], "ans": 0, "why": ["Benar. Setelah bunyi tak bersuara /s/, -ed dibaca /t/. Contoh: “washed” = /wɑːʃt/.", "/d/ dipakai setelah bunyi bersuara. Contoh: “fortified” = /ˈfɔːr.t̬ə.faɪd/.", "/ɪd/ dipakai setelah /t/ atau /d/. Contoh: “harvested” = /ˈhɑːr.vɪ.stɪd/.", "-ed tidak senyap dan huruf s tidak digandakan. Contoh: “missed” = /mɪst/."], "tip": "-ed: /t/ (setelah tak bersuara), /d/ (setelah bersuara), /ɪd/ (setelah t/d)."}, {"q": "What is the difference between “dietary” and “diary”?", "opts": ["they are pronounced in exactly the same way", "dietary is stressed on the second syllable; diary on the first", "dietary has four syllables and the sound /ter/; diary has three", "diary has the sound /iː/ in the first syllable"], "ans": 2, "why": ["Keduanya berbeda: ada /ter/ pada dietary. Contoh: “secretary” /ˈsek.rə.ter.i/.", "Keduanya ditekan di suku pertama (DI-). Contoh: “DI-et”.", "Benar. dietary /ˈdaɪ.ə.ter.i/ empat suku; diary /ˈdaɪ.ə.ri/ tiga suku. Contoh: “library” /ˈlaɪ.brer.i/ juga punya /er/.", "Suku pertama keduanya /daɪ/ (diftong), bukan /iː/. Contoh: “die” /daɪ/."], "tip": "Hitung suku kata: DI-e-tar-y (4) vs DI-a-ry (3)."}, {"q": "Which word begins with the sound /j/ (like the y in “yoga”)?", "opts": ["fortified", "field", "famine", "yield"], "ans": 3, "why": ["fortified diawali /f/. Contoh: “fort” /fɔːrt/.", "field diawali /f/. Contoh: “feel” /fiːl/.", "famine diawali /f/. Contoh: “fan” /fæn/.", "Benar. yield /jiːld/ diawali /j/. Contoh: “yes”, “year”, “yellow”."], "tip": "/j/ pada yield, yes, year; jangan diganti /dʒ/ seperti jield."}, {"q": "In “cut down on”, which word carries the strongest stress?", "opts": ["cut", "down", "on", "all three equally"], "ans": 1, "why": ["cut memang jelas, tetapi bukan yang terkuat. Contoh: “turn OFF”.", "Benar. Pada phrasal verb, partikel sering menjadi tekanan utama: cut DOWN on. Contoh: “give UP”, “stock UP on”.", "on lemah /ɑːn/ dan pendek. Contoh: “rely ON” (ringan).", "Ritme bahasa Inggris tidak rata; ada kata yang lebih kuat. Contoh: “banana” punya satu suku yang kuat."], "tip": "Phrasal verb: partikel (down, up, out) biasanya ditekan; preposisi terakhir (on, of) lemah."}]}]}]}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var LET='ABCD';
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var main=document.getElementById('main'),tabsEl=document.getElementById('tabs');
+var totals={}, scores={}, sumEl=document.getElementById('sumscore');
+function updSum(){var a=0,b=0;Object.keys(totals).forEach(function(k){a+=scores[k]||0;b+=totals[k]});sumEl.textContent='Skor total '+a+' dari '+b}
+function norm(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[\s。，、！？,.!?~'’"“”]+/g,'')}
+function mcq(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q+'</span></p>';
+    var os=el('div','opts');os.style.paddingLeft='0';
+    q.opts.forEach(function(o,i){var bt=el('button','o','<span class="L">'+LET[i]+'</span><span class="ot">'+o+'</span>');bt.type='button';os.appendChild(bt)});
+    qb.appendChild(os);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    os.querySelectorAll('.o').forEach(function(bt,i){bt.addEventListener('click',function(){
+      if(done)return;done=true;dn++;
+      var ok=(i===q.ans);if(ok){sc++;scores[key]=sc}
+      os.children[q.ans].classList.add('good');
+      var h='';
+      if(ok){res.textContent='Benar. Jawaban: '+LET[q.ans]+'.';res.className='res good';
+        h+='<div class="blk"><p class="pill">Kenapa benar</p><p>'+q.why[q.ans]+'</p></div>';
+      }else{os.children[i].classList.add('bad');res.textContent='Kurang tepat. Jawaban yang benar: '+LET[q.ans]+'.';res.className='res bad';
+        h+='<div class="blk"><p class="pill">Kenapa pilihanmu salah ('+LET[i]+')</p><p>'+q.why[i]+'</p></div>';
+        h+='<div class="blk"><p class="pill">Jawaban benar ('+LET[q.ans]+')</p><p>'+q.why[q.ans]+'</p></div>';
+      }
+      if(q.tip)h+='<div class="blk"><p class="pill">Tip</p><p>'+q.tip+'</p></div>';
+      h+='<details class="det"><summary>Alasan semua opsi</summary><ul>'+q.why.map(function(w,k){return '<li><b>'+LET[k]+'.</b> '+w+'</li>'}).join('')+'</ul></details>';
+      qa.innerHTML=h;qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    })});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){mcq(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function fill(card,b,key){
+  var qs=b.qs,sc=0,dn=0;
+  totals[key]=qs.length;scores[key]=0;updSum();
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  if(b.bank)card.appendChild(el('div','bank',b.bank.map(function(w){return '<span>'+w+'</span>'}).join('')));
+  qs.forEach(function(q,qi){
+    var qb=el('div','qb');
+    qb.innerHTML='<p class="qline"><span class="qn">Soal '+(qi+1)+'</span><span class="qx">'+q.q.replace(/___/g,'<span class="blank"></span>')+(q.hint?' <span class="ir">('+q.hint+')</span>':'')+'</span></p>';
+    var row=el('div','fillrow');
+    var inp=el('input');inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','none');inp.setAttribute('aria-label','Jawaban soal '+(qi+1));
+    var bt=el('button','btn','Periksa');bt.type='button';
+    row.appendChild(inp);row.appendChild(bt);qb.appendChild(row);
+    var res=el('span','res','Belum dijawab');res.setAttribute('aria-live','polite');qb.appendChild(res);
+    var qa=el('div','qa');qa.hidden=true;qb.appendChild(qa);
+    var done=false;
+    function check(){
+      if(done)return;if(!inp.value.trim()){res.textContent='Isi jawabannya dulu.';return}
+      done=true;dn++;
+      var ok=q.ans.some(function(a){return norm(a)===norm(inp.value)});
+      if(ok){sc++;scores[key]=sc;res.textContent='Benar.';res.className='res good';inp.className='good'}
+      else{res.textContent='Belum tepat. Jawaban: '+q.ans[0];res.className='res bad';inp.className='bad'}
+      inp.disabled=true;bt.disabled=true;
+      qa.innerHTML='<div class="blk"><p class="pill">Jawaban benar</p><p>'+q.show+'</p></div><div class="blk"><p class="pill">Alasan dan contoh</p><p>'+q.e+'</p></div>'+(ok?'':'<div class="blk"><p class="pill">Tip</p><p>'+(q.tip||'Baca lagi catatan pola di tab sebelumnya, lalu coba ulang.')+'</p></div>');
+      qa.hidden=false;
+      sline.querySelector('.sc').textContent='Skor '+sc+' dari '+qs.length+(dn<qs.length?' ('+dn+' dijawab)':'');
+      updSum();
+    }
+    bt.addEventListener('click',check);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+    card.appendChild(qb);
+  });
+  var sline=el('div','scoreline','<span class="score sc" aria-live="polite">Belum dijawab</span>');
+  var rs=el('button','btn','Ulangi');rs.type='button';rs.addEventListener('click',function(){fill(card,b,key)});
+  sline.appendChild(rs);card.appendChild(sline);
+}
+function pron(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  if(b.instr)card.appendChild(el('p','instr',b.instr));
+  var chk=null;
+  (b.items||[]).forEach(function(it){
+    var r=el('div','prow');
+    var rd=(it.rd||[]).map(function(x){return '<li class="rw"><b>'+x[0]+'</b> <span class="rdr">'+x[1]+'</span>'+(x[2]?' = <span class="rda">'+x[2]+'</span>':'')+'</li>'}).join('');
+    r.innerHTML='<div class="top"><span class="pw">'+it.w+'</span><span class="ir">'+it.m+'</span></div>'+(rd?'<ul class="rd">'+rd+'</ul>':'')+(it.n?'<p class="cn">'+it.n+'</p>':'')+
+      '<audio controls preload="metadata" src="'+it.a+'"></audio><a class="dl" href="'+it.a+'" download>Unduh mp3</a>';
+    card.appendChild(r);
+  });
+  if(b.check){
+    card.appendChild(el('h3',null,'Daftar periksa pelafalan (dicentang sendiri)'));
+    card.appendChild(el('p','instr','Ini penilaian mandiri, bukan penilaian suara otomatis. Dengarkan, tirukan dengan suara keras, lalu centang yang sudah terasa pas.'));
+    chk=el('div','chk');
+    b.check.forEach(function(t,i){var l=el('label',null,'<input type="checkbox"><span>'+t+'</span>');chk.appendChild(l)});
+    card.appendChild(chk);
+    var cnt=el('p','score','0 dari '+b.check.length+' tercentang');
+    chk.addEventListener('change',function(){cnt.textContent=chk.querySelectorAll('input:checked').length+' dari '+b.check.length+' tercentang'});
+    card.appendChild(cnt);
+  }
+}
+function writing(card,b){
+  card.innerHTML='';
+  card.appendChild(el('h3',null,b.title));
+  card.appendChild(el('div','blk','<p class="pill">Tingkat</p><p>'+b.level+'</p>'));
+  card.appendChild(el('div','blk','<p class="pill">Soal</p><p>'+b.prompt+'</p>'));
+  var ta=el('textarea','wr');ta.setAttribute('aria-label','Tulisanmu');ta.placeholder=b.placeholder||'Tulis di sini...';card.appendChild(ta);
+  var cnt=el('p','sub','');card.appendChild(cnt);
+  card.appendChild(el('p','pill','Cek mandiri otomatis (hanya memeriksa hal yang bisa dihitung)'));
+  var ul=el('ul','ck');b.checks.forEach(function(c){ul.appendChild(el('li',null,c.label))});card.appendChild(ul);
+  function sentences(t){return (t.match(/[^.!?。！？]+[.!?。！？]+|[^.!?。！？]+$/g)||[]).filter(function(x){return x.trim()}).length}
+  function words(t){return (t.trim().match(/\S+/g)||[]).length}
+  function run(){
+    var t=ta.value;cnt.textContent=sentences(t)+' kalimat · '+words(t)+' kata · '+t.length+' karakter';
+    b.checks.forEach(function(c,i){
+      var ok=false;
+      if(c.kind==='sent')ok=sentences(t)>=c.min&&sentences(t)<=c.max;
+      else if(c.kind==='re')ok=new RegExp(c.re,'i').test(t);
+      else if(c.kind==='cap'){var ss=(t.match(/[^.!?]+[.!?]*/g)||[]).map(function(x){return x.trim()}).filter(Boolean);ok=ss.length>0&&ss.every(function(x){return /^[A-Z]/.test(x)})}
+      else if(c.kind==='end')ok=/[.!?。！？]\s*$/.test(t.trim());
+      var li=ul.children[i];li.className=t.trim()?(ok?'ok':'no'):'';
+    });
+  }
+  ta.addEventListener('input',run);run();
+  var inst=el('div','summary','<b>Koreksi oleh Claude.</b> Halaman ini tidak bisa mengoreksi tulisan bebas. Tekan tombol di bawah, lalu tempel hasilnya di Project khusus (mis. “Koreksi Writing”) di aplikasi Claude. Claude akan membalas dengan kesalahan beserta alasan, versi perbaikan, skor per kriteria, dan 3 catatan prioritas.');
+  card.appendChild(inst);
+  var cb=el('button','btn','Salin untuk dikoreksi Claude');cb.type='button';
+  var msg=el('p','sub','');msg.setAttribute('aria-live','polite');
+  cb.addEventListener('click',function(){
+    var txt=b.copy.replace('{{ANSWER}}',ta.value.trim()||'(belum ditulis)');
+    function ok(){msg.textContent='Tersalin. Tempel di Project koreksi Writing.'}
+    function fb(){var t=el('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){msg.textContent='Gagal menyalin. Blok teksnya manual.'}document.body.removeChild(t)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb)}else{fb()}
+  });
+  card.appendChild(cb);card.appendChild(msg);
+  var det=el('details','det','<summary>Contoh jawaban model dan rubrik</summary>'+'<div class="mdl" style="margin-top:8px">'+b.model+'</div><div class="blk" style="margin-top:8px"><p class="pill">Rubrik</p><ul>'+b.rubric.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul></div>');
+  card.appendChild(det);
+}
+var tabs=D.tabs;
+tabs.forEach(function(t){
+  var a=el('a',null,t.label);a.href='#'+t.id;a.setAttribute('data-t',t.id);tabsEl.querySelector('.grp').appendChild(a);
+  var pack=el('section','pack');pack.id=t.id;main.appendChild(pack);
+  t.blocks.forEach(function(b,bi){
+    var card=el('div','card');pack.appendChild(card);
+    var key=t.id+'-'+bi;
+    if(b.t==='html')card.innerHTML=b.html;
+    else if(b.t==='mcq')mcq(card,b,key);
+    else if(b.t==='fill')fill(card,b,key);
+    else if(b.t==='pron')pron(card,b);
+    else if(b.t==='writing')writing(card,b);
+  });
+});
+var packs=document.querySelectorAll('.pack'),ta=document.querySelectorAll('#tabs a');
+function show(sc){var id=(location.hash||'').replace('#','');var ok=false;packs.forEach(function(p){if(p.id===id)ok=true});if(!ok)id=tabs[0].id;
+  packs.forEach(function(p){p.hidden=(p.id!==id)});ta.forEach(function(a){if(a.getAttribute('data-t')===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(sc)window.scrollTo(0,0)}
+window.addEventListener('hashchange',function(){show(true)});show(false);
+document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){
+  var c=b.getAttribute('data-tog');var on=document.body.classList.toggle(c);
+  b.setAttribute('aria-pressed',on?'false':'true');b.textContent=b.getAttribute('data-l')+': '+(on?'Off':'On');});});
+updSum();
+})();
+</script>
+</body>
+</html>
