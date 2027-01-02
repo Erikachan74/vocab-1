@@ -56,7 +56,7 @@ Berlaku mulai 30 November 2026. Suara "Erika" dan "Nabila" TIDAK dipakai lagi (R
 - Ambil data sebelum membuat materi (GitHub dapat diakses dari sesi cloud):
   `git clone --depth 1 --filter=blob:none --sparse https://github.com/krmanik/HSK-3.0.git /tmp/hsk && cd /tmp/hsk && git sparse-checkout set "New HSK (2025)/HSK Grammar"` (file `hsk_all_words.json` ada di folder yang sama).
 - `hsk_all_words.json`: kunci `hsk1` (300 kata), `hsk2` (202), `hsk3` (506), dan seterusnya; isinya hanya hanzi, tanpa pinyin atau arti. Pinyin dan arti tetap ditulis sendiri.
-- Target sekarang HSK 1: semua kata yang diajarkan harus ada di `hsk1`, dan kalimat contoh/Listening hanya memakai kata `hsk1` (boleh `hsk2` bila ditandai sebagai kata baru). Cek otomatis dengan skrip kecil sebelum push.
+- Target mulai 2 Januari 2027 (permintaan Reza, berlaku seterusnya): HSK 1-3 dicampur. Kata dan kalimat boleh dari `hsk1`, `hsk2`, dan `hsk3`; tiap kelas mencampur level (kata HSK 2 dan 3 yang baru ditandai levelnya di kartu). Cek otomatis dengan skrip kecil sebelum push: semua kata harus ada di `hsk1`-`hsk3` atau sudah diajarkan, dan kata di atas HSK 3 ditandai 'tambahan'. Grammar: ambil butir dari `HSK Grammar/HSK 1.txt`, `HSK 2.txt`, `HSK 3.txt` dan sebut levelnya. Fase 1 (HSK 1 saja, 30 Nov-31 Des 2026) sudah selesai.
 - Grammar: `HSK Grammar/HSK 1.txt` (atau `json/HSK 1.json`) memuat butir tata bahasa resmi per level. Pilih butir grammar kelas dari daftar itu dan sebut levelnya.
 - Repo itu tidak mencantumkan lisensi data selain tautan ke dokumen resmi Kemendikbud Tiongkok. Pakai sebagai acuan; jangan salin daftar lengkapnya ke repo ini.
 
@@ -180,3 +180,10 @@ Berlaku untuk Listening di ketiga bahasa (Mandarin, Inggris, Jepang); menggantik
 - Bacaan Jepang On/Kun ditulis sendiri lalu dicek ke JMdict/Kanjidic bila dapat diunduh (rilis `scriptin/jmdict-simplified`); bila tidak, catat di laporan akhir. Teks Jepang tetap diberi bacaan romaji (aturan bacaan di atas).
 - Nama file: `vocab-<N>/<YYYY-MM>/vocab-<N>_<hari>_<tgl>_<bln>_<thn>_tulis.pdf` (build_index.py menautkannya sebagai "Lembar tulis"). Jangan commit file .html perantara. Pastikan PDF diraster dan diperiksa (tidak ada kotak kosong, jumlah halaman = jumlah huruf).
 - Drive: unggah ke folder bulan dengan NNN yang sama dengan kelas Vocab itu: `NNN_YYYY-MM-DD_<Bahasa>_Vocab-<N>_Tulis.pdf`. Satu lembar per kelas, bukan per huruf. Tidak menambah skor atau soal.
+
+## Jepang: latihan soal N5 sampai N3 (permintaan Reza 2 Januari 2027, berlaku seterusnya)
+
+- Mulai 2 Januari 2027 kelas Jepang KHUSUS latihan soal ala JLPT (bukan kelas Listening/Vocab/Grammar biasa lagi), naik bertahap N5, lalu N4, lalu N3. Jenis folder: `tryout-N` (Try-out 1 N5, 2 N4, 3 N3 sudah terbit 2 Januari 2027). Latihan berikutnya memakai jenis `latihan-N`, satu set per hari Jepang, level bergilir N5, N4, N3 (bahasa Indonesia untuk pembahasan, soal orisinal).
+- Bagian soal: 文字・語彙, 文法, 読解, dan 聴解 (Kokoro ja(), jf_alpha / jm_kumo / jf_tebukuro; ASR SenseVoice per kalimat). Semua aturan Jepang di atas tetap berlaku: romaji di bawah setiap teks, furigana, highlight warna per kata, pembahasan semua opsi, `cek_markup.py`, PDF.
+- Level dan daftar kosakata: Tanos per level (`n5`, `n4`, `n3` di `Bluskyo/JLPT_Vocabulary`); kata di luar daftar ditandai 'tambahan'. JMdict tidak bisa diunduh dari sesi cloud (403), jadi bacaan dicek dengan pyopenjtalk dan catat di laporan.
+- Jenis soal kanji (membaca/menulis) diganti soal arti kata karena furigana dan romaji selalu tampil.
